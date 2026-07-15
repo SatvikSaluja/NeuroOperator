@@ -1,0 +1,6 @@
+{"name": "mlp", "seed": 11, "train_s": 1.390899850999972, "val": 0.8812890648841858, "epoch": 5, "parameters": 40480, "rss": 630284}
+{"name": "fno", "seed": 11, "train_s": 6.8925561170000265, "val": 0.869987964630127, "epoch": 2, "parameters": 39822, "rss": 644336}
+{"name": "mlp", "seed": 29, "train_s": 1.0329264169999988, "val": 0.8837438821792603, "epoch": 7, "parameters": 40480, "rss": 644336}
+{"name": "fno", "seed": 29, "train_s": 5.746232677000023, "val": 0.8759407997131348, "epoch": 2, "parameters": 39822, "rss": 644716}
+{"name": "mlp", "seed": 67, "train_s": 1.5298277690000077, "val": 0.8802067637443542, "epoch": 6, "parameters": 40480, "rss": 644716}
+{"name": "fno", "seed": 67, "train_s": 6.122501233000037, "val": 0.8811900615692139, "epoch": 1, "parameters": 39822, "rss": 644716}

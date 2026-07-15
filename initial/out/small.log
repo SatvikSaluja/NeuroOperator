@@ -1,0 +1,9 @@
+{"name": "cnn", "seed": 11, "train_s": 7.212820395999984, "val": 0.8856691122055054, "epoch": 3, "parameters": 13422, "rss": 643152}
+{"name": "small", "seed": 11, "train_s": 4.268178894000016, "val": 0.8764150738716125, "epoch": 4, "parameters": 9626, "rss": 645668}
+{"name": "half", "seed": 11, "train_s": 3.3858430909999697, "val": 0.8268103003501892, "epoch": 4, "parameters": 39822, "rss": 647844}
+{"name": "cnn", "seed": 29, "train_s": 4.983887978000041, "val": 0.8885545134544373, "epoch": 10, "parameters": 13422, "rss": 647844}
+{"name": "small", "seed": 29, "train_s": 4.5017933459999995, "val": 0.8833591341972351, "epoch": 4, "parameters": 9626, "rss": 647844}
+{"name": "half", "seed": 29, "train_s": 2.891866551000021, "val": 0.8372738361358643, "epoch": 4, "parameters": 39822, "rss": 648100}
+{"name": "cnn", "seed": 67, "train_s": 4.786959303999993, "val": 0.8799112439155579, "epoch": 5, "parameters": 13422, "rss": 648100}
+{"name": "small", "seed": 67, "train_s": 3.0150059500000452, "val": 0.8729416728019714, "epoch": 5, "parameters": 9626, "rss": 648100}
+{"name": "half", "seed": 67, "train_s": 2.098936158000015, "val": 0.8321713209152222, "epoch": 3, "parameters": 39822, "rss": 648100}

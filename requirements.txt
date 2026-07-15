@@ -1,0 +1,11 @@
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.8
+torch==2.11.0
+NEURON==8.2.7
+h5io==0.2.5
+h5py==3.16.0
+joblib==1.5.3
+scikit-learn==1.8.0
+psutil==7.2.2
+tqdm==4.67.3

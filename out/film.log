@@ -1,0 +1,6 @@
+{"name": "deep", "seed": 11, "train_s": 2.1567955839999513, "val": 0.7253129482269287, "epoch": 29, "parameters": 34400, "rss": 630832}
+{"name": "film", "seed": 11, "train_s": 7.442365362000032, "val": 0.7249979376792908, "epoch": 9, "parameters": 39902, "rss": 646944}
+{"name": "deep", "seed": 29, "train_s": 2.210143478999953, "val": 0.7233276963233948, "epoch": 24, "parameters": 34400, "rss": 646944}
+{"name": "film", "seed": 29, "train_s": 9.310977656999967, "val": 0.7274148464202881, "epoch": 9, "parameters": 39902, "rss": 646944}
+{"name": "deep", "seed": 67, "train_s": 2.2920630400000164, "val": 0.7215165495872498, "epoch": 32, "parameters": 34400, "rss": 646944}
+{"name": "film", "seed": 67, "train_s": 6.57202163799991, "val": 0.7321910262107849, "epoch": 8, "parameters": 39902, "rss": 646944}

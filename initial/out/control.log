@@ -1,0 +1,24 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+338.52064802400065 60.44063395500001
+{"name": "fixedmlp", "seed": 11, "train_s": 0.8598619659999258, "val": 0.28092068433761597, "epoch": 44, "parameters": 40480, "rss": 636244}
+{"name": "fixedmlp", "seed": 29, "train_s": 0.8369854339999847, "val": 0.28361597657203674, "epoch": 44, "parameters": 40480, "rss": 636372}
+{"name": "fixedmlp", "seed": 67, "train_s": 0.8416342090000626, "val": 0.2694930136203766, "epoch": 43, "parameters": 40480, "rss": 636372}
+{"name": "fixedfno", "seed": 11, "train_s": 3.350037810999993, "val": 0.13527531921863556, "epoch": 43, "parameters": 39822, "rss": 650036}
+{"name": "fixedfno", "seed": 29, "train_s": 3.5332071269999688, "val": 0.12983189523220062, "epoch": 44, "parameters": 39822, "rss": 650048}
+{"name": "fixedfno", "seed": 67, "train_s": 3.762301340000022, "val": 0.13044004142284393, "epoch": 43, "parameters": 39822, "rss": 650348}
+{"name": "fixedblind", "seed": 11, "train_s": 3.5416150969999762, "val": 0.37886202335357666, "epoch": 26, "parameters": 39822, "rss": 650348}
+{"name": "fixedblind", "seed": 29, "train_s": 3.2767891749999762, "val": 0.38240960240364075, "epoch": 36, "parameters": 39822, "rss": 650348}
+{"name": "fixedblind", "seed": 67, "train_s": 3.2185707160000447, "val": 0.37990695238113403, "epoch": 28, "parameters": 39822, "rss": 650348}

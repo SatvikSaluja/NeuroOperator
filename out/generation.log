@@ -1,0 +1,36 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"index": 0, "seconds": 0.8408065209999904, "wall": 2.2357003790000363}
+{"index": 32, "seconds": 0.8531824670000105, "wall": 6.563282535999974}
+{"index": 64, "seconds": 0.8881418189999977, "wall": 11.025629966999986}
+{"index": 96, "seconds": 0.7894798549999678, "wall": 15.381374927000024}
+{"index": 128, "seconds": 0.857322196000041, "wall": 19.75454692400001}
+{"index": 160, "seconds": 0.8641946930000586, "wall": 24.44624200999999}
+{"index": 192, "seconds": 0.8738805550000279, "wall": 28.820564149999996}
+{"index": 224, "seconds": 0.8759725159999334, "wall": 33.566441252000004}
+{"index": 256, "seconds": 0.8384410439999783, "wall": 37.93716611299999}
+{"index": 288, "seconds": 0.8519659639999873, "wall": 42.83435869499999}
+{"index": 320, "seconds": 0.9664363489999914, "wall": 48.45618169199997}
+{"index": 352, "seconds": 1.5863309170000548, "wall": 57.488024515000006}
+{"index": 384, "seconds": 1.2008274969999775, "wall": 65.51192141299998}
+{"index": 416, "seconds": 1.4260173989999885, "wall": 73.68852306899998}
+{"index": 448, "seconds": 1.256049417999975, "wall": 81.279766333}
+{"index": 480, "seconds": 0.989940602000047, "wall": 87.693942666}
+{"index": 512, "seconds": 0.8322484809999651, "wall": 92.325487898}
+{"index": 544, "seconds": 1.0603704659999948, "wall": 96.02491196100004}
+{"index": 576, "seconds": 1.1644706370000222, "wall": 96.02501992700002}
+{"index": 608, "seconds": 1.057956259999969, "wall": 96.02505125300002}
+{"index": 640, "seconds": 1.0259455529999855, "wall": 96.02507736300004}
+{"wall": 96.03647480100005}
