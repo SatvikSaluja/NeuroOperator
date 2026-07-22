@@ -1,0 +1,3 @@
+{"config": "B-nom-compact-1024-mse-80", "seed": 11, "step": 760, "val": 0.8521836274745654, "params": 39822, "seconds": 15.191732558000012, "rss": 648600}
+{"config": "B-nom-compact-1024-mse-80", "seed": 29, "step": 640, "val": 0.8540287384795867, "params": 39822, "seconds": 15.160329381999873, "rss": 649748}
+{"config": "B-nom-compact-1024-mse-80", "seed": 67, "step": 720, "val": 0.8557910369592985, "params": 39822, "seconds": 12.899310776999982, "rss": 650388}

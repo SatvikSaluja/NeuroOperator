@@ -1,0 +1,3 @@
+{"config": "A-nom-local-256-mse-80", "seed": 11, "step": 600, "val": 0.6832565198636205, "params": 20450, "seconds": 39.143575273999886, "rss": 648000}
+{"config": "A-pop-local-256-mse-80", "seed": 11, "step": 520, "val": 0.6740665139369945, "params": 20570, "seconds": 33.79421397200008, "rss": 660832}
+{"config": "A-nom-fourier-256-mse-80", "seed": 11, "step": 1200, "val": 0.4369240600986936, "params": 95330, "seconds": 33.64232250000009, "rss": 660832}

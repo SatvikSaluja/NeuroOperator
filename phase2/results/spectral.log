@@ -1,0 +1,2 @@
+{"config": "B-pop-fourier-256-mse-80", "seed": 11, "step": 120, "val": 0.7763824167873355, "params": 95450, "seconds": 32.79570171499995, "rss": 654780}
+{"config": "B-pop-hybrid-256-mse-80", "seed": 11, "step": 160, "val": 0.759760747319111, "params": 50522, "seconds": 26.82166498399988, "rss": 668604}

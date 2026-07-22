@@ -1,0 +1,43 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"stage": "train", "count": 1, "wall": 1.3813799060001202}
+{"stage": "train", "count": 65, "wall": 7.239375551000194}
+{"stage": "train", "count": 129, "wall": 18.909496000000217}
+{"stage": "train", "count": 193, "wall": 33.362018227000135}
+{"stage": "train", "count": 257, "wall": 47.35556199000007}
+{"stage": "train", "count": 321, "wall": 66.57395112800009}
+{"stage": "train", "count": 385, "wall": 89.05559805600001}
+{"stage": "train", "count": 449, "wall": 111.35060941300003}
+{"stage": "train", "count": 513, "wall": 129.92514365400007}
+{"stage": "train", "count": 577, "wall": 146.64261162800017}
+{"stage": "train", "count": 641, "wall": 165.2720951440001}
+{"stage": "train", "count": 705, "wall": 181.39667477900002}
+{"stage": "train", "count": 769, "wall": 195.71437860700007}
+{"stage": "train", "count": 833, "wall": 214.32023513000013}
+{"stage": "train", "count": 897, "wall": 231.87457422900002}
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"stage": "train", "count": 961, "wall": 249.3186642930002}
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"stage": "train", "count": 1024, "wall": 263.19198004300006}

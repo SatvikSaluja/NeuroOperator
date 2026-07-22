@@ -1,0 +1,2 @@
+{"config": "B-pop-compact-1024-mse-80", "seed": 11, "step": 760, "val": 0.7138116805719038, "params": 39922, "seconds": 4.75843794299999, "rss": 689760}
+Exact match for B seed 11, validation history and checkpoint tensors.

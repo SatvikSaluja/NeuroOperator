@@ -1,0 +1,3 @@
+{"config": "B-arrival-hybrid-1024-mse-80", "seed": 11, "step": 720, "val": 0.6583494712431123, "params": 50786, "seconds": 18.92622652299997, "rss": 712200}
+{"config": "B-arrival-hybrid-1024-mse-80", "seed": 29, "step": 760, "val": 0.6561698083314706, "params": 50786, "seconds": 14.296541599999955, "rss": 738768}
+{"config": "B-arrival-hybrid-1024-mse-80", "seed": 67, "step": 720, "val": 0.6637611436521872, "params": 50786, "seconds": 12.59242620200007, "rss": 738900}

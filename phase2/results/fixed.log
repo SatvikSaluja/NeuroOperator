@@ -1,0 +1,3 @@
+{"config": "A-nom-compact-256-mse-80", "seed": 11, "step": 1000, "val": 0.4437103077031275, "params": 39822, "seconds": 21.349347137999985, "rss": 644532}
+{"config": "A-nom-compact-256-deriv-80", "seed": 11, "step": 1120, "val": 0.4493206991049675, "params": 39822, "seconds": 18.327778956000202, "rss": 644896}
+{"config": "A-nom-compact-256-mse-160", "seed": 11, "step": 1200, "val": 0.4324625246336513, "params": 39822, "seconds": 27.310987206999926, "rss": 651528}

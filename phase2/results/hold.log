@@ -1,0 +1,23 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"stage": "hold", "count": 1, "wall": 3.023352939999995}
+{"stage": "hold", "count": 65, "wall": 17.74731451799994}
+{"stage": "hold", "count": 129, "wall": 33.1285351869999}
+{"stage": "hold", "count": 193, "wall": 51.02979415100003}
+{"stage": "hold", "count": 257, "wall": 70.84974247600007}
+{"stage": "hold", "count": 321, "wall": 88.93840532700005}
+{"stage": "hold", "count": 385, "wall": 105.26331037299997}
+{"stage": "hold", "count": 449, "wall": 121.0817824400001}
+{"stage": "hold", "count": 496, "wall": 136.66346970299992}

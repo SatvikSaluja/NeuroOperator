@@ -1,0 +1,2 @@
+{"config": "B-pop-hybrid-1024-mse-80", "seed": 29, "step": 680, "val": 0.6748900538672815, "params": 50522, "seconds": 18.01084598400007, "rss": 689996}
+{"config": "B-pop-hybrid-1024-mse-80", "seed": 67, "step": 800, "val": 0.6804733129346924, "params": 50522, "seconds": 14.068188258999953, "rss": 726324}

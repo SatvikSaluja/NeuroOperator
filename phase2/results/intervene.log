@@ -1,0 +1,18 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+perm agg distance 0.8338261267925013 paired half MSE ratio 0.3187338212996039 [0.2724133  0.37076246]
+perm 0 distance 0.6334340453365241 paired half MSE ratio 0.22713367870098922 [0.19372172 0.26381742]
+perm 1 distance 0.8493211431272252 paired half MSE ratio 0.32524522581367143 [0.27648248 0.38030589]
+round agg distance 0.48051989351220237 paired half MSE ratio 0.11755938199178481 [0.09246662 0.14663734]
+round 0 distance 0.39672838535331917 paired half MSE ratio 0.09201662769689696 [0.0748774  0.11070842]
+round 1 distance 0.48683658760895476 paired half MSE ratio 0.12030847205641448 [0.09380882 0.15061904]

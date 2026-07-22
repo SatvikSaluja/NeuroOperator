@@ -1,0 +1,5 @@
+{"config": "B-pop-local-256-mse-80", "seed": 11, "step": 280, "val": 0.8096805323430629, "params": 20570, "seconds": 27.81328546000009, "rss": 648160}
+{"config": "B-pool-local-256-mse-80", "seed": 11, "step": 280, "val": 0.8990193268560217, "params": 20450, "seconds": 22.128843055999823, "rss": 661984}
+{"config": "B-nom-local-256-mse-80", "seed": 11, "step": 280, "val": 0.9059343745997239, "params": 20450, "seconds": 21.648055511999928, "rss": 661984}
+{"config": "B-cell-local-256-mse-80", "seed": 11, "step": 240, "val": 0.8402464977054699, "params": 21482, "seconds": 23.50830312999983, "rss": 661984}
+{"config": "B-bins-local-256-mse-80", "seed": 11, "step": 280, "val": 0.825877492274343, "params": 20570, "seconds": 17.670639447999974, "rss": 661984}

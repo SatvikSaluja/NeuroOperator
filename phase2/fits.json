@@ -1,0 +1,111 @@
+{
+  "A-nom-compact-256-deriv-80": [
+    11
+  ],
+  "A-nom-compact-256-mse-160": [
+    11
+  ],
+  "A-nom-compact-256-mse-80": [
+    11
+  ],
+  "A-nom-compact-512-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "A-nom-fourier-256-mse-80": [
+    11
+  ],
+  "A-nom-fourier-512-long-80": [
+    11
+  ],
+  "A-nom-local-256-mse-80": [
+    11
+  ],
+  "A-pop-local-256-mse-80": [
+    11
+  ],
+  "B-arrival-hybrid-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "B-bins-local-256-mse-80": [
+    11
+  ],
+  "B-cell-hybrid-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "B-cell-local-256-mse-80": [
+    11
+  ],
+  "B-nom-compact-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "B-nom-compact-256-mse-80": [
+    11
+  ],
+  "B-nom-local-256-mse-80": [
+    11
+  ],
+  "B-pool-local-256-mse-80": [
+    11
+  ],
+  "B-pop-compact-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "B-pop-compact-256-deriv-80": [
+    11
+  ],
+  "B-pop-compact-256-equal-80": [
+    11
+  ],
+  "B-pop-compact-256-mse-160": [
+    11
+  ],
+  "B-pop-compact-256-mse-80": [
+    11
+  ],
+  "B-pop-compact-256-multi-80": [
+    11
+  ],
+  "B-pop-compact-256-spectral-80": [
+    11
+  ],
+  "B-pop-compact-512-mse-80": [
+    11
+  ],
+  "B-pop-fourier-256-mse-80": [
+    11
+  ],
+  "B-pop-hybrid-1024-long-80": [
+    11,
+    29,
+    67
+  ],
+  "B-pop-hybrid-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "B-pop-hybrid-256-mse-80": [
+    11
+  ],
+  "B-pop-local-256-mse-80": [
+    11
+  ],
+  "B-radius-hybrid-1024-mse-80": [
+    11,
+    29,
+    67
+  ],
+  "select-pop-compact-512-mse-80": [
+    11
+  ]
+}

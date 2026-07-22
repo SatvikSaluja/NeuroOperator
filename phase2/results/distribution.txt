@@ -1,0 +1,2 @@
+new variance fraction 0.7279673009027815 nominal excess 0.025342994874855033
+variance discrepancy empirical independent halves 0.510413110273494

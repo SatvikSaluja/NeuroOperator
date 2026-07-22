@@ -1,0 +1,3 @@
+{"config": "B-pop-compact-1024-mse-80", "seed": 11, "step": 760, "val": 0.7138116805719038, "params": 39922, "seconds": 11.773680644000024, "rss": 689224}
+{"config": "B-pop-compact-1024-mse-80", "seed": 29, "step": 800, "val": 0.7166029855516065, "params": 39922, "seconds": 12.987192493999828, "rss": 720140}
+{"config": "B-pop-compact-1024-mse-80", "seed": 67, "step": 800, "val": 0.7094876756646136, "params": 39922, "seconds": 10.250372747000029, "rss": 720140}
