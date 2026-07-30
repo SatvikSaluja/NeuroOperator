@@ -1,0 +1,2 @@
+{"model": "graph", "seed": 11, "seconds": 13.266600306000328, "params": 26669, "best": 0.8452612161636353, "step": 800, "rss": 693488}
+Graph seed 11 exact weights and history

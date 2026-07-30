@@ -1,0 +1,18 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+{"n": 1, "wall": 1.5892069589999664}
+{"n": 65, "wall": 14.544361953000134}
+{"n": 129, "wall": 34.26445151300004}
+{"n": 193, "wall": 49.34869185600019}
+{"n": 257, "wall": 60.82536299499998}
+{"n": 320, "wall": 71.68275682300009}

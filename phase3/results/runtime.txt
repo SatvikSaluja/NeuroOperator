@@ -1,0 +1,10 @@
+solver 0.025 median ms 558.1245339999441 IQR [548.34992225 564.59999925]
+solver 0.05 median ms 315.6516435001322 IQR [311.91471225 318.24490825]
+graph batch, timestamps, ms 1 True 3.3130450001408462
+graph batch, timestamps, ms 1 False 8.10526450004545
+graph batch, timestamps, ms 16 True 1.153232125005843
+graph batch, timestamps, ms 16 False 5.353175968750179
+residual overhead ms 0.5084034999072173
+fits 33 seconds 1264.1315974529994 KiB 695180
+simulations 1872 1818.6157068669972 85048.0
+shuffled relative operator change 0.3321124315261841

@@ -1,0 +1,3 @@
+{"model": "shuffled", "seed": 11, "seconds": 55.16784901400024, "params": 26669, "best": 0.8473698496818542, "step": 800, "rss": 691172}
+{"model": "shuffled", "seed": 29, "seconds": 58.158793396999954, "params": 26669, "best": 0.7739027142524719, "step": 760, "rss": 692232}
+{"model": "shuffled", "seed": 67, "seconds": 39.12032151499989, "params": 26669, "best": 0.7825751304626465, "step": 800, "rss": 692232}

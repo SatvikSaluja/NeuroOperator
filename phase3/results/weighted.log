@@ -1,0 +1,3 @@
+{"model": "weighted", "seed": 11, "seconds": 43.08226560200001, "params": 26669, "best": 0.7853191494941711, "step": 800, "rss": 689960}
+{"model": "weighted", "seed": 29, "seconds": 53.8619028170001, "params": 26669, "best": 0.8065425157546997, "step": 720, "rss": 691128}
+{"model": "weighted", "seed": 67, "seconds": 51.12023859400006, "params": 26669, "best": 0.7670743465423584, "step": 800, "rss": 691128}

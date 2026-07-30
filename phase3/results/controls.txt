@@ -1,0 +1,6 @@
+linear {'rel': np.float64(0.3096198191238244), 'rmse': np.float64(0.0006748625096246086), 'mae': np.float64(0.0003898538796947104), 'r': np.float64(0.9475212059507574), 'nrmse': np.float64(0.31173533055847236), 'L2': np.float64(0.1885712868347733), 'L5': np.float64(0.3154211814914546), 'peak': np.float64(0.11357340647946992), 'latency': np.float64(6.5), 'power': np.float64(0.11805966074524245), 'freq': np.float64(11.5234375), 'coupling': np.float64(0.034479337501419974), 'velocity': np.float64(0.4755685847152138), 'phase_rad': np.float64(0.25157836072815554), 'early': np.float64(0.22039202462454816), 'late': np.float64(0.36022061558467544), 'pre_rms': np.float64(9.784635361104332e-05), 'traj_length': np.float64(0.11519305076210193), 'lo': np.float64(0.29059990820928655), 'hi': np.float64(0.3298397154969218), 'success': np.float64(0.875)}
+coarse skill interval [0.62868439 0.70665534]
+constrained skill interval [0.77396982 0.82917539]
+graph skill interval [-0.00781518  0.00378614]
+skill increase interval [0.11117917 0.16067537]
+hidden ratio CI [0.26134032 0.35760742]

@@ -1,0 +1,3 @@
+{"model": "secant", "seed": 11, "seconds": 58.328242601000056, "params": 26669, "best": 0.8648749589920044, "step": 720, "rss": 694672}
+{"model": "secant", "seed": 29, "seconds": 56.333119881999664, "params": 26669, "best": 0.7807382345199585, "step": 800, "rss": 695180}
+{"model": "secant", "seed": 67, "seconds": 38.254774559, "params": 26669, "best": 0.8034589886665344, "step": 760, "rss": 695180}

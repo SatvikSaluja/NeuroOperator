@@ -1,0 +1,3 @@
+{"model": "instant", "seed": 11, "seconds": 52.360018238000066, "params": 26669, "best": 0.8588365316390991, "step": 800, "rss": 692948}
+{"model": "instant", "seed": 29, "seconds": 52.984484737, "params": 26669, "best": 0.7750483155250549, "step": 760, "rss": 692948}
+{"model": "instant", "seed": 67, "seconds": 38.56679532099997, "params": 26669, "best": 0.8030713200569153, "step": 800, "rss": 692948}
