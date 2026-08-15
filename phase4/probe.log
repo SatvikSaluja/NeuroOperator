@@ -1,0 +1,8 @@
+{"model": "original", "seed": 11, "seconds": 11.225849506000031, "params": 26669, "best": 0.9057298898696899, "step": 400, "rss": 710240}
+{"model": "original", "seed": 29, "seconds": 9.589920011999766, "params": 26669, "best": 0.8685308694839478, "step": 400, "rss": 710240}
+{"model": "kinetics", "seed": 11, "seconds": 9.465649163000307, "params": 26669, "best": 0.8974651098251343, "step": 400, "rss": 809804}
+{"model": "trace", "seed": 11, "seconds": 9.69506852800032, "params": 26669, "best": 0.883780837059021, "step": 400, "rss": 809804}
+{"model": "loop", "seed": 11, "seconds": 11.633390350999889, "params": 26669, "best": 0.8712968826293945, "step": 400, "rss": 809804}
+{"model": "kinetics", "seed": 29, "seconds": 10.249042068000108, "params": 26669, "best": 0.8436836004257202, "step": 400, "rss": 809804}
+{"model": "trace", "seed": 29, "seconds": 10.196450390999871, "params": 26669, "best": 0.8405851125717163, "step": 400, "rss": 809804}
+{"model": "loop", "seed": 29, "seconds": 13.493173334999938, "params": 26669, "best": 0.8431151509284973, "step": 400, "rss": 809804}

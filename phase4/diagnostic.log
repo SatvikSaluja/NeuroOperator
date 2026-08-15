@@ -1,0 +1,5 @@
+{"model": "subset", "seed": 11, "seconds": 7.793921351000336, "params": 26669, "best": 0.9239471554756165, "step": 280, "rss": 745984}
+{"model": "subset", "seed": 29, "seconds": 8.114903114999834, "params": 26669, "best": 0.8625718951225281, "step": 400, "rss": 746432}
+subset 0.8508607862562 {'skill': np.float64(-0.0010376570485075565), 'amplitude': np.float64(0.056783400966223314), 'cosine': np.float64(0.03422719019901653), 'direction': np.float64(0.4939759036144578), 'hidden': np.float64(0.31631712198204204), 'risk': np.float64(0.7306760280843716)}
+original 0.8474064566924483 {'skill': np.float64(-0.0017092830297882333), 'amplitude': np.float64(0.0554725123787394), 'cosine': np.float64(0.014653723882686672), 'direction': np.float64(0.4974182444061962), 'hidden': np.float64(0.31631712198204204), 'risk': np.float64(0.7191663014859321)}
+graph 0.7626425466380264 {'skill': np.float64(0.003414116131465472), 'amplitude': np.float64(0.07348288384506795), 'cosine': np.float64(0.06709539690872524), 'direction': np.float64(0.5438898450946644), 'hidden': np.float64(0.31631712198204204), 'risk': np.float64(0.5836875008944052)}
