@@ -1,0 +1,6 @@
+/store/
+/models/
+/logs/
+*.tmp
+*.lock
+__pycache__/

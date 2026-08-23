@@ -1,0 +1,1 @@
+{"version":1,"max_simulations":46000,"max_workers":5,"min_free_gib":4,"disk_reserve_gib":45,"simulation_hours":4,"training_hours":4,"max_store_gib":15,"max_model_gib":4,"max_training_threads":1,"stop_temp_c":88,"max_failures":3,"resume_on_battery":false,"worker_lifetime":128,"max_running_seconds_per_batch":300}
