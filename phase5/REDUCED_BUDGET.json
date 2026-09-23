@@ -1,0 +1,12 @@
+{
+ "description": "Additional fixed-circuit numerical experiments, independent of the 38624-record HNN v1 queue. One auxiliary solver and one low-priority network trainer at most. All include anti-duplicate locks.",
+ "max_aux_trajectories": 40000,
+ "max_aux_storage_GiB": 8,
+ "max_aux_wall_hours": 5,
+ "max_training_group_hours": 3,
+ "max_parallel_processes_including_base": 8,
+ "preliminary": {"matched_reference":256,"gate_sweep":1024,"closure_sweep":1896,"spatial_HNN":240},
+ "grid_screen": {"training_count":48,"validation_count":128,"n":[10,16,20,25,30,32,36],"pretrained_n":[16,20,30],"subevent_modes_at_half_step":[1,2,3]},
+ "learn": {"pilot_count":512,"primary_count":2048,"validation":128,"seeds":[11,29,67]},
+ "heldout": "deferred until selection"
+}

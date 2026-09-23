@@ -9,7 +9,17 @@ from common import LOG, ROOT, lock, log, path, resources
 from engine import run
 
 
-def case(split, i, n, lib="cable", kind="full", variant="base", second=0, ref=None):
+def case(
+    split,
+    i,
+    n,
+    lib="cable",
+    kind="full",
+    variant="base",
+    method="exact",
+    density=0,
+    ref=None,
+):
     with np.load(path(split, i, ref or n, variant)) as d:
         p = d["p"]
         tic = time.perf_counter()
@@ -20,7 +30,8 @@ def case(split, i, n, lib="cable", kind="full", variant="base", second=0, ref=No
             e=d["events"] if variant == "swap" else None,
             variant=variant,
             lib=lib,
-            second=second,
+            method=method,
+            density=density,
         )
         elapsed = time.perf_counter() - tic
         y = d["y"]

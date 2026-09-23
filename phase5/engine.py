@@ -7,6 +7,7 @@ from functools import lru_cache
 import numpy as np
 from common import MODELS, ROOT, path
 from events import events
+from flow import activation
 
 
 @lru_cache(maxsize=12)
@@ -17,11 +18,18 @@ def anatomy(kind):
 
 @lru_cache(maxsize=2)
 def engine(lib="cable"):
-    m = ct.CDLL(str((MODELS / (lib + ".so")).absolute())).simulate
+    library = ct.CDLL(str((MODELS / (lib + ".so")).absolute()))
+    m = library.simulate
+    m._library = library
     integer = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
     real = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
     m.argtypes = (
-        [ct.c_int] * 3 + [integer] * 3 + [real] * 6 + [integer] * 2 + [ct.c_int] * 3
+        [ct.c_int] * 3
+        + [integer] * 3
+        + [real] * 6
+        + [integer] * 2
+        + [ct.c_int] * 3
+        + [real]
     )
     m.restype = ct.c_int
     return m
@@ -36,7 +44,9 @@ def run(
     lib="cable",
     calcium=0,
     delivery=0,
-    second=0,
+    correct=(1.0, 0.0, 0.0),
+    density=0,
+    method="exact",
 ):
     assert 10 <= n <= 80 and len(p) == 6
     fn = engine(lib)
@@ -52,10 +62,11 @@ def run(
             1.0 + 0.15 * (variant == "nmda"),
             1.0,
             1.0 + 0.15 * (variant == "gabab"),
+            *correct,
         ],
         "d",
     )
-    assert np.isfinite(gain).all()
+    assert gain.shape == (9,) and np.isfinite(gain).all()
     T = 80 * n
     # The C++ entry point only accepts the trusted pinned geometry.
     assert (
@@ -84,9 +95,10 @@ def run(
         v,
         spikes,
         ng,
-        second,
+        density,
         delivery,
         calcium,
+        activation(n, method, density),
     )
     if rc:
         raise ValueError(rc)
