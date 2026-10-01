@@ -1,0 +1,13 @@
+{
+ "reason":"After the first 38624 HNN jobs finished, authorize additional local comparisons within the same hardware envelope. Each line is a maximum, not a target.",
+ "cpu_threads":6, "min_free_GiB":4, "disk_reserve_GiB":45, "limit_C":88,
+ "parallelism":{"numerical_development":2,"single_thread_trainers":3,"archive_or_qa":1,"validation":5},
+ "additional_numeric_development":32000,
+ "additional_hnn_development":4000,
+ "additional_numeric_validation_and_inversion":36000,
+ "additional_hnn_independent_validation":1200,
+ "additional_disk_GiB":20,
+ "max_duration_per_queue_minutes":120,
+ "initial_adaptive_acquisition":["random",2048],
+ "description":"Run one iteration at a time, resume on process loss. No hardware polling is available for temperatures on this WSL host. Pause on low RAM, power loss, STOP or thermal warning where available. Do not train on confirmation, calibration, final or shifted cohorts."
+}

@@ -24,7 +24,17 @@ class Sum(torch.nn.Module):
         return self.model(x, g).sum(2)
 
 
-def train(cfg, stop):
+def construct(cfg):
+    return Cells(
+        cfg["n"],
+        mode=cfg["mode"],
+        spectral=cfg["spectral"],
+        width=cfg.get("width", 16),
+        depth=cfg.get("depth", 3),
+    )
+
+
+def train(cfg, stop, provider=data):
     p = MODELS / (cfg["name"] + ".pt")
     current = torch.load(p, weights_only=True) if p.exists() else None
     if current:
@@ -33,12 +43,13 @@ def train(cfg, stop):
             return
     seed = cfg["seed"]
     n = cfg["n"]
-    (x, g, y), (v, d, u) = data(n, cfg["count"])
+    (x, g, y), (v, d, u) = provider(n, cfg["count"])
     torch.manual_seed(seed)
-    m = Cells(n, mode=cfg["mode"], spectral=cfg["spectral"])
-    opt = torch.optim.AdamW(m.parameters(), lr=0.003)
+    m = construct(cfg)
+    lr = cfg.get("lr", 0.003)
+    opt = torch.optim.AdamW(m.parameters(), lr=lr)
     steps = cfg["steps"]
-    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00015)
+    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=lr / 20)
     hist = []
     best = None
     start = 0
@@ -54,11 +65,18 @@ def train(cfg, stop):
         sec = current["seconds"]
     else:
         m.normalize(x, y)
+        m.local_scale.mul_(cfg.get("residual", 1.0))
     before = time.perf_counter()
     for step in range(start + 1, steps + 1):
         m.train()
         idx = torch.randint(len(y), (8,))
-        loss = m.objective(x[idx], g[idx], y[idx], cfg["aux"])
+        loss = m.objective(
+            x[idx],
+            g[idx],
+            y[idx],
+            cfg["aux"] * cfg.get("residual", 1.0) ** 2,
+            cfg.get("loss", "relative"),
+        )
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)

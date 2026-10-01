@@ -98,14 +98,18 @@ def guard(deadline):
         raise Pause("time, resource or STOP limit")
 
 
-def fit(c, goal, destination, deadline, checkpoint=40, notify=None):
+def fit(c, goal, destination, deadline, checkpoint=40, notify=None, datasets=None):
     cfg = c["cfg"]
     n = cfg["n"]
     rep = cfg["rep"]
     seed = c["seed"]
     assert 0 < goal <= c["maxstep"] and goal % checkpoint == 0
-    train = training(c["split"], c["train"], n, rep)
-    val = validation(n, rep)
+    if datasets is None:
+        train = training(c["split"], c["train"], n, rep)
+        val = validation(n, rep)
+    else:
+        train, val = datasets
+        assert len(train[0]) == c["train"] and len(val[0]) == Q["validation"]
     x, g, y = train
     torch.manual_seed(seed)
     m = Patch(cfg, x.shape[2])

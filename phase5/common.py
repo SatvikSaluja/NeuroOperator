@@ -20,7 +20,7 @@ CAP = json.loads((ROOT / "RESOURCE_BUDGET.json").read_text())
 
 
 def atomic(path, data):
-    tmp = path.with_suffix(".tmp")
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(data, indent=1, allow_nan=False) + "\n")
     tmp.replace(path)
 

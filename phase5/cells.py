@@ -91,7 +91,15 @@ def features(z, n, variant="base"):
 
     dip = blocks(z["cell"])
     v = blocks(z["volt"].reshape(2, 12, -1)[:, 3:])
-    extra = conductance(z["gids"], z["times"], n, z["p"], variant)
+    gids, times = z["gids"], z["times"]
+    if z["p"][5]:
+        # HNN allocates prox1 before dist in a two-pulse run. Use the canonical
+        # [prox0,dist,prox1] order from the pre-integration event record.
+        events = z["events"]
+        ix = np.flatnonzero(events >= 0)
+        times = np.r_[times[gids < 24], events[ix]]
+        gids = np.r_[gids[gids < 24], ix + 24]
+    extra = conductance(gids, times, n, z["p"], variant)
     return np.concatenate([dip, v, extra], axis=2).astype("f")
 
 
@@ -167,9 +175,9 @@ class Cells(nn.Module):
         q = self.out(z).view(b, 2, 9, 80)
         return x[:, :, :, 0] + q * self.local_scale
 
-    def objective(self, x, g, y, weight):
+    def objective(self, x, g, y, weight, kind="relative"):
         q = self(x, g)
         return (
-            loss_fn(self, q.sum(2), y.sum(2), "relative")
+            loss_fn(self, q.sum(2), y.sum(2), kind)
             + weight * ((q - y) / self.local_scale).square().mean()
         )
