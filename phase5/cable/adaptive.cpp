@@ -27,6 +27,7 @@ struct Mesh {
   std::array<int, maxcell> sites{};
   std::array<std::vector<Event>, frames> schedule;
   int K = 1;
+  bool untouched = true;
 };
 struct Settings {
   int maximum;
@@ -160,6 +161,18 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
     // step, before allowing larger steps. Fixed-step controls keep their grid.
     cells[g].K = policy.fixed ? policy.next(g, 0., -100., sample_ticks) : 1;
   }
+#ifdef FAST
+  // A single calcium clearance time is verified from the pinned anatomy.
+  double cad[9]{};
+  for (int l = 1; l <= 8; l *= 2)
+    cad[l] = 1. - std::exp(-l * refdt / 20.);
+  for (int j = 0; j < N; j++)
+    if (nodes[29 * j] >= 15 && nodes[29 * j + 5] && nodes[29 * j + 26] != 20.)
+      return -9;
+  // Per group, use one trajectory for identically initialized cells until
+  // their first input. No trace is carried over from a previous call.
+  int silent[frames][3]{};
+#endif
   // Causality: all recurrent delays are >= 1 ms. An emission generated during
   // this frame can therefore never change an input within the same frame.
   for (int frame = 0; frame < frames; frame++)
@@ -167,6 +180,30 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
       auto &m = cells[g];
       auto &v = m.v;
       auto &queue = m.schedule[frame];
+#ifdef FAST
+      if (!queue.empty())
+        m.untouched = false;
+      if (m.untouched) {
+        int &id = silent[frame][g % 12 < 3 ? 0 : (g < 12 ? 1 : 2)];
+        if (id && ng[id - 1] == 0 && ng[g] == 0) {
+          const auto &other = cells[id - 1];
+          if (other.n != m.n)
+            return -10;
+          m.K = other.K;
+          std::copy_n(other.v.begin(), m.n, m.v.begin());
+          // Only states of the same, entirely unforced cell class qualify.
+          std::copy_n(other.nodes.begin(), m.n, m.nodes.begin());
+          int from = (id - 1) * 400 + 5 * frame, to = g * 400 + 5 * frame;
+          std::copy_n(output + from, 5, output + to);
+          std::copy_n(voltage + from, 5, voltage + to);
+          std::copy_n(activity + 2 * from, 10, activity + 2 * to);
+          std::copy_n(steps + (id - 1) * 9, 9, steps + g * 9);
+          continue;
+        }
+        if (!id)
+          id = g + 1;
+      }
+#endif
       std::stable_sort(queue.begin(), queue.end(),
                        [](auto a, auto b) { return a.tick < b.tick; });
       int event = 0;
@@ -251,18 +288,32 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
         for (int j = m.n - 1; j > 0; j--) {
           const auto &a = m.nodes[j];
           int p = a.parent;
+#ifdef FAST
+          diag[j] = 1. / diag[j];
+          double f = a.p.axial * diag[j];
+#else
           double f = a.p.axial / diag[j];
+#endif
           diag[p] -= f * a.p.axial;
           rhs[p] += f * rhs[j];
         }
+#ifdef FAST
+        diag[0] = 1. / diag[0];
+        const double inv_theta = 1. / theta;
+#endif
         double dv = 0., peak = -1.e6;
         for (int j = 0; j < m.n; j++) {
           const auto &a = m.nodes[j];
           int p = a.parent;
           if (p >= 0)
             rhs[j] += a.p.axial * rhs[p];
+#ifdef FAST
+          rhs[j] *= diag[j];
+          v[j] += rhs[j] * inv_theta;
+#else
           rhs[j] /= diag[j];
           v[j] += rhs[j] / theta;
+#endif
           dv = std::max(dv, std::abs(rhs[j]));
           peak = std::max(peak, v[j]);
         }
@@ -295,9 +346,25 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
           if (!deep)
             continue;
           update.distal.advance(w, c.ma, c.mt, c.ht, false);
+#ifdef FAST
+          c.cai +=
+              cad[K] * (.0001 + 20. * std::max(0., -ica[j] * ca_drive) - c.cai);
+          // Integrate the exponential potassium relaxation with a sixth-order
+          // Taylor polynomial on [0,0.01]. Use the exact formula elsewhere.
+          double a = .01 * c.cai, rate = a + .02, z = dt * adj * rate;
+          double phi =
+              z < .01
+                  ? dt * adj *
+                        (1. - z * (.5 - z * (1. / 6. -
+                                             z * (1. / 24. -
+                                                  z * (1. / 120. - z / 720.)))))
+                  : -std::expm1(-z) / rate;
+          c.nc += phi * (a - rate * c.nc);
+#else
           c.cai += (1. - std::exp(-dt / c.taur)) *
                    (.0001 + c.taur * std::max(0., -ica[j] * ca_drive) - c.cai);
           evolve(c.nc, gate(.01 * c.cai, .02, adj), dt);
+#endif
           c.eca = ca_scale * std::log(2. / c.cai);
         }
         m.K = next;

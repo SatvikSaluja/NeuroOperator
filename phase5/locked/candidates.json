@@ -1,0 +1,290 @@
+{
+ "C16": {
+  "kind": "raw",
+  "models": [],
+  "source": "C16"
+ },
+ "C20": {
+  "kind": "raw",
+  "models": [],
+  "source": "C20"
+ },
+ "C20cell": {
+  "kind": "cells",
+  "models": [
+   "local-full-1-11-2048-3200",
+   "local-full-1-29-2048-3200",
+   "local-full-1-67-2048-3200"
+  ],
+  "source": "C20"
+ },
+ "C20long": {
+  "kind": "cells",
+  "models": [
+   "sustain-20-2048-9600-11"
+  ],
+  "source": "C20"
+ },
+ "C25": {
+  "kind": "raw",
+  "models": [],
+  "source": "C25"
+ },
+ "C30": {
+  "kind": "raw",
+  "models": [],
+  "source": "C30"
+ },
+ "C32": {
+  "kind": "raw",
+  "models": [],
+  "source": "C32"
+ },
+ "D20": {
+  "kind": "raw",
+  "models": [],
+  "source": "D20"
+ },
+ "D20linear": {
+  "kind": "ridge",
+  "models": [
+   "ridge-20-1024"
+  ],
+  "source": "D20"
+ },
+ "D20net": {
+  "kind": "cells",
+  "models": [
+   "refined-20-8192-9600-11",
+   "refined-20-8192-9600-29",
+   "refined-20-8192-9600-67"
+  ],
+  "source": "D20"
+ },
+ "D20patch": {
+  "kind": "patch",
+  "models": [
+   "adapt16-20-1024-2400-11"
+  ],
+  "source": "D20"
+ },
+ "D20small": {
+  "kind": "cells",
+  "models": [
+   "refined-20-2048-3200-11",
+   "refined-20-2048-3200-29",
+   "refined-20-2048-3200-67"
+  ],
+  "source": "D20"
+ },
+ "P2event": {
+  "kind": "B",
+  "models": [],
+  "source": "prior"
+ },
+ "P2hybrid": {
+  "kind": "H",
+  "models": [],
+  "source": "prior"
+ },
+ "P2nom": {
+  "kind": "C",
+  "models": [],
+  "source": "prior"
+ },
+ "P3": {
+  "kind": "constrained",
+  "models": [],
+  "source": "C20"
+ },
+ "P4": {
+  "kind": "memory",
+  "models": [],
+  "source": "C20"
+ },
+ "P4fast": {
+  "kind": "fast",
+  "models": [],
+  "source": "C16"
+ },
+ "gainloss": {
+  "kind": "cells",
+  "models": [
+   "contrast-11-0.05",
+   "contrast-29-0.05",
+   "contrast-67-0.05"
+  ],
+  "source": "D20"
+ },
+ "grid": {
+  "kind": "patch",
+  "models": [
+   "h00"
+  ],
+  "source": "C20"
+ },
+ "linear": {
+  "kind": "linear",
+  "models": [],
+  "source": "C20"
+ },
+ "loose4": {
+  "kind": "raw",
+  "models": [],
+  "source": "loose4"
+ },
+ "loose4linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-loose4-2048"
+  ],
+  "source": "loose4"
+ },
+ "loose4net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-loose4-full-10-2048-3200-11",
+   "adaptive-loose4-full-10-2048-3200-29",
+   "adaptive-loose4-full-10-2048-3200-67"
+  ],
+  "source": "loose4"
+ },
+ "mid8": {
+  "kind": "raw",
+  "models": [],
+  "source": "mid8"
+ },
+ "mid8linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-mid8-2048"
+  ],
+  "source": "mid8"
+ },
+ "mid8net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-mid8-full-5-2048-3200-11",
+   "adaptive-mid8-full-5-2048-3200-29",
+   "adaptive-mid8-full-5-2048-3200-67"
+  ],
+  "source": "mid8"
+ },
+ "p34": {
+  "kind": "raw",
+  "models": [],
+  "source": "p34"
+ },
+ "p54": {
+  "kind": "raw",
+  "models": [],
+  "source": "p54"
+ },
+ "p54linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-p54-2048"
+  ],
+  "source": "p54"
+ },
+ "p54net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-p54-full-5-2048-3200-11",
+   "adaptive-p54-full-5-2048-3200-29",
+   "adaptive-p54-full-5-2048-3200-67"
+  ],
+  "source": "p54"
+ },
+ "p57": {
+  "kind": "raw",
+  "models": [],
+  "source": "p57"
+ },
+ "p57linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-p57-2048"
+  ],
+  "source": "p57"
+ },
+ "p57net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-p57-full-5-2048-3200-11",
+   "adaptive-p57-full-5-2048-3200-29",
+   "adaptive-p57-full-5-2048-3200-67"
+  ],
+  "source": "p57"
+ },
+ "paired": {
+  "kind": "cells",
+  "models": [
+   "contrast-11-0",
+   "contrast-29-0",
+   "contrast-67-0"
+  ],
+  "source": "D20"
+ },
+ "patch": {
+  "kind": "patch",
+  "models": [
+   "curve8192"
+  ],
+  "source": "C20"
+ },
+ "patch32": {
+  "kind": "patch",
+  "models": [
+   "num32-16"
+  ],
+  "source": "C32"
+ },
+ "rapid4": {
+  "kind": "raw",
+  "models": [],
+  "source": "rapid4"
+ },
+ "rapid4linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-rapid4-2048"
+  ],
+  "source": "rapid4"
+ },
+ "rapid4net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-rapid4-full-10-2048-3200-11",
+   "adaptive-rapid4-full-10-2048-3200-29",
+   "adaptive-rapid4-full-10-2048-3200-67"
+  ],
+  "source": "rapid4"
+ },
+ "reference": {
+  "kind": "raw",
+  "models": [],
+  "source": "reference"
+ },
+ "tight8": {
+  "kind": "raw",
+  "models": [],
+  "source": "tight8"
+ },
+ "tight8linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-tight8-1024"
+  ],
+  "source": "tight8"
+ },
+ "tight8net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-tight8-full-5-1024-3200-11",
+   "adaptive-tight8-full-5-1024-3200-29",
+   "adaptive-tight8-full-5-1024-3200-67"
+  ],
+  "source": "tight8"
+ }
+}

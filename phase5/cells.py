@@ -152,7 +152,7 @@ class Cells(nn.Module):
         self.local_scale.copy_(y.square().mean((0, 2, 3), keepdim=True).sqrt())
         self.scale.copy_(y.sum(2).square().mean((0, 2), keepdim=True).sqrt())
 
-    def forward(self, x, g):
+    def encode(self, x, g):
         b = len(x)
         s = self.samples
         v = (x - self.mean) / self.sd
@@ -171,7 +171,11 @@ class Cells(nn.Module):
             g[:, 1].view(-1, 1, 1, 1, 1) * layer,
         ]
         h = torch.cat([v] + [a.expand(b, 2, 9, 1, 80) for a in extra], 3)
-        z = self.layers(self.lift(h.reshape(b * 18, -1, 80)))
+        return self.layers(self.lift(h.reshape(b * 18, -1, 80)))
+
+    def forward(self, x, g):
+        b = len(x)
+        z = self.encode(x, g)
         q = self.out(z).view(b, 2, 9, 80)
         return x[:, :, :, 0] + q * self.local_scale
 

@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import numpy as np
 from common import MODELS, ROOT, path
-from events import events
+from solver_inputs import external
 from flow import activation
 
 
@@ -52,7 +52,7 @@ def run(
     fn = engine(lib)
     cnt, soma, order, a, edges = anatomy(kind)
     if e is None:
-        e = events(p)
+        e = external(p, variant)
     e = np.ascontiguousarray(e, dtype="d")
     assert e.shape == (69,) and np.isfinite(e).all()
     gain = np.array(
@@ -102,6 +102,16 @@ def run(
     )
     if rc:
         raise ValueError(rc)
+    # Keep the historical end-of-step ticks as features for old checkpoints.
+    # Also expose the actual interpolated emission used to schedule contacts.
+    sent = spikes.astype(float) / n
+    if delivery >= 3:
+        g, j = np.nonzero(spikes)
+        k = spikes[g, j]
+        left = v[g, k - 1]
+        fraction = -left / (v[g, k] - left)
+        K = 40 // n
+        sent[g, j] = ((k - 1) * K + np.ceil(fraction * K).clip(1, K)) * 0.025
     cell = raw.reshape(2, 12, T)[:, 3:] * 1.0e-6
     # NEURON advances time in two half increments. t=0 is the initial sample.
     t = np.zeros(T)
@@ -115,6 +125,7 @@ def run(
         "cell": cell,
         "volt": v,
         "spikes": spikes,
+        "emission": sent,
         "counts": ng,
     }
 
