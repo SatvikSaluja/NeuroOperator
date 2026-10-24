@@ -1,0 +1,29 @@
+{
+ "D20one": {
+  "kind": "cells",
+  "models": [
+   "multitask-one-2048-2400-11",
+   "multitask-one-2048-2400-29",
+   "multitask-one-2048-2400-67"
+  ],
+  "source": "D20"
+ },
+ "D20shift": {
+  "kind": "cells",
+  "models": [
+   "multitask-transport-gated-8192-9600-11",
+   "multitask-transport-gated-8192-9600-29",
+   "multitask-transport-gated-8192-9600-67"
+  ],
+  "source": "D20"
+ },
+ "D20shiftShort": {
+  "kind": "cells",
+  "models": [
+   "multitask-transport-gated-2048-2400-11",
+   "multitask-transport-gated-2048-2400-29",
+   "multitask-transport-gated-2048-2400-67"
+  ],
+  "source": "D20"
+ }
+}

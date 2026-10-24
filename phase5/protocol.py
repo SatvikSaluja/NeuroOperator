@@ -58,6 +58,18 @@ def catalogue():
         d[name + "net"] = spec(
             name, "adaptive", [f"adaptive-{name}-full-{n}-{k}-3200-{s}" for s in SEEDS]
         )
+    # Additional non-primary transport controls were specified with no
+    # confirmation or final outcomes opened, after passing the 3% criterion.
+    for label, arm, count, steps in [
+        ("D20one", "one", 2048, 2400),
+        ("D20shiftShort", "transport-gated", 2048, 2400),
+        ("D20shift", "transport-gated", 8192, 9600),
+    ]:
+        d[label] = spec(
+            "D20",
+            "cells",
+            [f"multitask-{arm}-{count}-{steps}-{seed}" for seed in SEEDS],
+        )
     return d
 
 
@@ -132,5 +144,10 @@ if __name__ == "__main__":
     if "--lock" in sys.argv:
         freeze()
     else:
-        persist(ARCHIVE / "candidates.json", catalogue())
+        original = json.loads((ARCHIVE / "candidates.json").read_text())
+        assert all(catalogue()[k] == v for k, v in original.items())
+        persist(
+            ARCHIVE / "supplement.json",
+            {k: v for k, v in catalogue().items() if k not in original},
+        )
         print("registered", len(catalogue()))

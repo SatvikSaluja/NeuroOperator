@@ -28,3 +28,7 @@ Treat measurement selection as exploratory, gated by mean test error <.05, reass
 ## Limits and stopping
 
 Use the bounded queues in the repository. The 38,624 detailed records include multiple step sizes, not 38,624 independent training inputs. Flat fixed-budget size curves and inferior active acquisition justify pausing data growth at 10,240 training pairs. Stop extending architecture families after the current multiscale, time-translation, voltage-supervised and sensitivity controls unless a >3% pilot advantage is replicated. Check numeric stability, replay and archived state. Publish limitations even if an aspirational accuracy threshold is reached.
+
+### Secondary experiment after the transport pilot
+
+Before opening any withheld outcomes, the explicitly specified >3% gate passed on each of the three seeds on val[:128]. Relative error at 2,400 updates fell from .02508, .02516 and .02532 to .02398, .02381 and .02376 with bounded first-order time translation, dense dipole supervision and an auxiliary voltage objective. Register the matched control, the 2,400-update transport arm and its 8,192-pair, 9,600-update extension as secondary comparisons. Use both the gated and ungated pilot rows in interpretation. No change to primary endpoints.
