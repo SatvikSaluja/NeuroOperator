@@ -1,0 +1,124 @@
+{
+ "arms": {
+  "C20": {
+   "kind": "raw",
+   "models": [],
+   "source": "C20"
+  },
+  "C20cell": {
+   "kind": "cells",
+   "models": [
+    "local-full-1-11-2048-3200",
+    "local-full-1-29-2048-3200",
+    "local-full-1-67-2048-3200"
+   ],
+   "source": "C20"
+  },
+  "D20": {
+   "kind": "raw",
+   "models": [],
+   "source": "D20"
+  },
+  "D20net": {
+   "kind": "cells",
+   "models": [
+    "refined-20-8192-9600-11",
+    "refined-20-8192-9600-29",
+    "refined-20-8192-9600-67"
+   ],
+   "source": "D20"
+  },
+  "P3": {
+   "kind": "constrained",
+   "models": [],
+   "source": "C20"
+  },
+  "P4": {
+   "kind": "memory",
+   "models": [],
+   "source": "C20"
+  },
+  "linear": {
+   "kind": "linear",
+   "models": [],
+   "source": "C20"
+  },
+  "mid8": {
+   "kind": "raw",
+   "models": [],
+   "source": "mid8"
+  },
+  "mid8net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-mid8-full-5-2048-3200-11",
+    "adaptive-mid8-full-5-2048-3200-29",
+    "adaptive-mid8-full-5-2048-3200-67"
+   ],
+   "source": "mid8"
+  },
+  "p54": {
+   "kind": "raw",
+   "models": [],
+   "source": "p54"
+  },
+  "p54net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-p54-full-5-2048-3200-11",
+    "adaptive-p54-full-5-2048-3200-29",
+    "adaptive-p54-full-5-2048-3200-67"
+   ],
+   "source": "p54"
+  },
+  "p57net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-p57-full-5-2048-3200-11",
+    "adaptive-p57-full-5-2048-3200-29",
+    "adaptive-p57-full-5-2048-3200-67"
+   ],
+   "source": "p57"
+  },
+  "tight8": {
+   "kind": "raw",
+   "models": [],
+   "source": "tight8"
+  }
+ },
+ "comparisons": [
+  [
+   "D20",
+   "C20"
+  ],
+  [
+   "D20net",
+   "D20"
+  ],
+  [
+   "mid8net",
+   "mid8"
+  ],
+  [
+   "mid8net",
+   "P4"
+  ]
+ ],
+ "sha": {
+  "adaptive-mid8-full-5-2048-3200-11": "2cfb67f2ce180f8dfe94cfd5912ce704b60904e1061117ff16624f105a092fd2",
+  "adaptive-mid8-full-5-2048-3200-29": "c3ab401aa4389a663b88856e0fc0e6c9f5ca20f7ef5951633c783ab47024a3df",
+  "adaptive-mid8-full-5-2048-3200-67": "975b80f0f8e5622a009c7a8f20c56a05f3571819a80e96878bbf1cdf029f13b9",
+  "adaptive-p54-full-5-2048-3200-11": "33176c1011c09c77cc689c195797701913f0d998a8940e80ca9de661f4abca73",
+  "adaptive-p54-full-5-2048-3200-29": "bb121b974ad4edba20076a8032cdd97823c69304e99ed5e5e2c80f13fdd4c9c9",
+  "adaptive-p54-full-5-2048-3200-67": "04f362085536db6c31214576d48f303ea82bccde4833024d96cf8e10d82a1bd7",
+  "adaptive-p57-full-5-2048-3200-11": "8a263f1988edd73025a0f4824e861568f65536420547238bef0a245e1de811f6",
+  "adaptive-p57-full-5-2048-3200-29": "5c1e8629c153fa7cea4dffcbdcc4d72a9ac41c16d404d740cc230237219a8404",
+  "adaptive-p57-full-5-2048-3200-67": "1bb7eaa21cfa03ce066e85beaf575904f54100b9df9c2374ffc0f835c3973062",
+  "local-full-1-11-2048-3200": "81a5d0adba781e6f3f3b59dc431dacec9f3ab07e6d1070206996b23c9b88fac6",
+  "local-full-1-29-2048-3200": "57091d536f4bdbc3dfcbd6cf765770263d9c2c2083aeba4fc5be4e8c3012c9e9",
+  "local-full-1-67-2048-3200": "eec55589c65d255ee0dab854378d9fea3ac5e8c7c13e55d0aa3ecbc23e96c8cc",
+  "refined-20-8192-9600-11": "7543329b1a412d3061941d70b6117c494ca9ae54e3d5e3baa2414e2ec81067ef",
+  "refined-20-8192-9600-29": "9f37d52911ee6aedf09f4f95b1d099a9a6b30e0099149a272d363a0db60a88fb",
+  "refined-20-8192-9600-67": "7f9340867cd0cbdf912ef43ab047b69f5e357747f88a9d314e4af5ae3422b76d"
+ }
+}

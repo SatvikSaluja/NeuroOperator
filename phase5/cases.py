@@ -1,9 +1,8 @@
 """Frozen observations, grid, perturbations and file conventions. No torch or NEURON import."""
 
-import json
 from functools import lru_cache
 import numpy as np
-from common import STORE, ROOT
+from common import STORE
 from plan import load, parameters
 from protocol import ARCHIVE, CONTRASTS, SETS, sha
 

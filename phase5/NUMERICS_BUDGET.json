@@ -1,0 +1,9 @@
+{
+ "reason": "Discovery-set HNN errors of 0.22 between 40 and 80 steps/ms and a calibrated k=2 improvement from .0480 to .0142 justify a separate bounded transfer and numerical closure study.",
+ "independent_reference_schedules":64,
+ "seed":831500, "event_seed0":1500000000, "reference_grids":[20,40,80,160,320],
+ "additional_HNN":324, "additional_compiled_development":20000, "additional_compiled_evaluation":9000,
+ "max_extra_GiB":6, "max_workers_including_other_queues":6,
+ "queue_hours":2, "refresh":false,
+ "search": "train cases only for calibration, 2 fixed ratios, validation screens and 3 runs per neural correction. Do not expand further unless the independent problem changes. No testing of withheld outcomes until final settings are committed."
+}

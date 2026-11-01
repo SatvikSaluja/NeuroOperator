@@ -11,3 +11,6 @@ compile_kernel() {
 compile_kernel cable step
 compile_kernel adaptive adaptive
 compile_kernel swift adaptive -DFAST -ffp-contract=fast -funroll-loops
+for ticks in 80 160 320; do
+  compile_kernel "swift$ticks" adaptive -DFAST "-DREFERENCE_TICKS=$ticks" -ffp-contract=fast -funroll-loops
+done

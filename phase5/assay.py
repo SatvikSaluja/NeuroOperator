@@ -2,7 +2,6 @@
 
 import sys
 import time
-from functools import lru_cache
 import numpy as np
 from common import path
 from protocol import locked, catalogue, STEPS
@@ -21,6 +20,9 @@ INVERSE = [
     "C20cell",
     "D20",
     "D20net",
+    "D20shift",
+    "F20",
+    "F20net",
     "D20small",
     "gainloss",
     "paired",
@@ -30,7 +32,19 @@ INVERSE = [
     "p54net",
     "reference",
 ]
-LOCAL = ["C20", "P4", "D20", "D20net", "mid8", "mid8net", "p54", "p54net", "reference"]
+LOCAL = [
+    "F20",
+    "F20net",
+    "C20",
+    "P4",
+    "D20",
+    "D20net",
+    "mid8",
+    "mid8net",
+    "p54",
+    "p54net",
+    "reference",
+]
 
 
 def spike_info(z, origin):
@@ -74,6 +88,10 @@ def evaluate(table, params, variant, source_data, diagnostics, accelerated=False
             t, c = zip(*(spike_info(r, name) for r in z))
             predictions["spike_" + name] = np.array(t)
             predictions["count_" + name] = np.array(c, dtype="i2")
+            from risk import RISK, risk_score
+
+            if name in RISK:
+                predictions["risk_" + name] = risk_score(name, z)
             if "steps" in z[0]:
                 predictions["work_" + name] = np.stack([r["steps"] for r in z])
         for label, method in table.items():

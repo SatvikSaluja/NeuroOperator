@@ -1,8 +1,12 @@
-// Per-cell integration on a common reference event clock of 40 ticks per ms.
+// Per-cell integration on a common reference event clock in integer ticks.
 // No inputs from the reference simulation. No future membrane state is queried.
 #include "core.h"
 namespace {
-constexpr int ticks = 40, T = 80 * ticks, frames = 80, sample_ticks = 8;
+#ifndef REFERENCE_TICKS
+#define REFERENCE_TICKS 40
+#endif
+constexpr int ticks = REFERENCE_TICKS, T = 80 * ticks, frames = 80,
+              sample_ticks = ticks / 5;
 constexpr int maxcell = 70;
 struct Transition {
   Flow fast, slow, distal;
@@ -208,13 +212,19 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
                        [](auto a, auto b) { return a.tick < b.tick; });
       int event = 0;
       bool is_basket = (g % 12 < 3), deep = (g >= 15);
+      const double *closure = config + 7 + (deep ? 2 : 0);
       for (int t = frame * ticks; t < (frame + 1) * ticks;) {
         int K = m.K;
         steps[g * 9 + K]++;
         // Interval diagnostics, recorded from the adaptive path itself.
         int record = g * (T / sample_ticks) + t / sample_ticks;
         activity[2 * record] += 1.;
-        const double theta = .5 + .5 / K, dt = K * refdt;
+        // Corrections vanish for a reference step. Compiler and policy
+        // variants with all-zero closure coefficients share an identical law.
+        const double factor = (K - 1. / K) / 1.5;
+        const double theta = .5 + .5 / K + factor * closure[0], dt = K * refdt;
+        if (theta < .5 || theta > 1.25)
+          return -11;
         const double beta = 1. / (theta * K);
         double diag[maxcell], rhs[maxcell], ica[maxcell];
         double soma0 = v[m.soma];
@@ -338,7 +348,7 @@ extern "C" int adaptive(int N, int E, const int *soma, const int *order,
           auto &c = m.nodes[j].p;
           if (!c.area)
             continue;
-          double w = v[j];
+          double w = v[j] - (factor * closure[1] / theta) * rhs[j];
           update.fast.advance(w, c.m, c.h, c.n, false);
           if (is_basket)
             continue;

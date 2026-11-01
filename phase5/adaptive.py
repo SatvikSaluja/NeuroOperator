@@ -22,11 +22,11 @@ def interface(lib="adaptive"):
 
 
 @lru_cache(maxsize=4)
-def transitions(method, density):
+def transitions(method, density, ticks=40):
     return np.ascontiguousarray(
         np.stack(
             [
-                activation(80 / k, method, density)
+                activation((2 * ticks) / k, method, density)
                 for k in [2, 3, 4, 5, 6, 8, 9, 10, 12, 16]
             ]
         )
@@ -48,7 +48,17 @@ def integrate(
     v="base",
     e=None,
     lib="adaptive",
+    closure=(0.0, 0.0, 0.0, 0.0),
+    ticks=40,
 ):
+    assert (
+        ticks in (40, 80, 160, 320)
+        and len(closure) == 4
+        and lib in ("adaptive", "swift")
+    )
+    if ticks != 40:
+        assert lib == "swift"
+        lib = "swift" + str(ticks)
     if e is None:
         e = external(p, v)
     e = np.ascontiguousarray(e, "d")
@@ -66,7 +76,9 @@ def integrate(
     gain = np.array(
         [*p[:2], 1.0, 1.0 + 0.15 * (v == "nmda"), 1.0, 1.0 + 0.15 * (v == "gabab")], "d"
     )
-    policy = np.array([maximum, slow, fast, potential, fixed, stagger, baskets], "d")
+    policy = np.array(
+        [maximum, slow, fast, potential, fixed, stagger, baskets, *closure], "d"
+    )
     assert np.isfinite(gain).all() and np.isfinite(policy).all()
     u = np.empty((24, 400))
     voltage = np.empty_like(u)
@@ -74,7 +86,8 @@ def integrate(
     counts = np.zeros(24, "i")
     steps = np.zeros((24, 9), "i")
     activity = np.zeros((24, 400, 2))
-    tables = transitions(method, density)
+    assert policy.shape == (11,)
+    tables = transitions(method, density, ticks)
     assert tables.shape == (10, (1040 * density + 3), 9)
     rc = interface(lib)(
         len(order),
@@ -97,14 +110,15 @@ def integrate(
     )
     if rc:
         raise ValueError(f"integrator status {rc}")
-    assert (steps @ np.arange(9) == 3200).all()
+    assert (steps @ np.arange(9) == 80 * ticks).all()
     assert (
         np.all(activity[:, :, 0].sum(1) == steps.sum(1)) and np.isfinite(activity).all()
     )
     assert np.isfinite(u).all() and np.isfinite(voltage).all()
     cell = u.reshape(2, 12, 400)[:, 3:] * 1.0e-6
     t = np.zeros(400)
-    t[1:] = np.cumsum(np.full(2 * 8 * 399, 0.0125))[15::16]
+    stride = 2 * ticks // 5
+    t[1:] = np.cumsum(np.full(stride * 399, 0.5 / ticks))[stride - 1 :: stride]
     cell[0] -= 0.0443e-6
     cell[1] -= np.where(t <= 37.0, -49.0502, 0.0034770508 * t - 51.231085) * 1.0e-6
     native = cell.sum(1)
@@ -117,13 +131,14 @@ def integrate(
         cell=cell,
         volt=voltage,
         gids=np.r_[gids, ix + 24].astype("i2"),
-        times=np.r_[actual / 40 + 1.0e-10, e[ix]],
+        times=np.r_[actual / ticks + 1.0e-10, e[ix]],
         events=e,
         spikes=spikes,
         counts=counts,
         steps=steps,
         activity=activity.astype("f"),
-        n=40 // maximum,
+        n=ticks // maximum,
+        ticks=ticks,
         p=np.asarray(p),
         variant=v,
     )

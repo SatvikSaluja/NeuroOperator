@@ -1,6 +1,6 @@
 """Small bounded batches with a single writer per atomic result, and fail-fast reporting."""
 
-import json, os, time, traceback
+import os, time, traceback
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from multiprocessing import get_context
 from common import LOG, ROOT, atomic, lock, log, resources

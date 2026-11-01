@@ -8,7 +8,7 @@ import sys
 from functools import lru_cache
 import numpy as np
 import torch
-from common import MODELS
+from common import MODELS, LOG
 from adapt_train import adaptive_input
 from adaptive import integrate
 from adapt_screen import configs
@@ -27,6 +27,17 @@ sys.path.insert(1, "phase4")
 
 def shifts(p, v="base", e=None):
     return external(p, v) if e is None else e
+
+
+@lru_cache(maxsize=1)
+def fitted():
+    from protocol import ARCHIVE
+    import json
+
+    p = ARCHIVE / "layer_coefficients.json"
+    return json.loads(
+        (p if p.exists() else LOG / "layer_coefficients.json").read_text()
+    )
 
 
 def chemistry(p, kind, v="base", e=None):
@@ -64,7 +75,10 @@ def chemistry(p, kind, v="base", e=None):
         for k in ["cell", "volt"]:
             z[k] = z[k].astype("f")
         return z
-    cfg = policies[kind] if kind in policies else configs()[kind]
+    if kind in ("F20", "F10", "Fvar"):
+        cfg = fitted()[kind]
+    else:
+        cfg = policies[kind] if kind in policies else configs()[kind]
     z = integrate(p, v=v, e=e, lib="swift", **cfg)
     for k in ["cell", "volt", "dense"]:
         z[k] = z[k].astype("f")

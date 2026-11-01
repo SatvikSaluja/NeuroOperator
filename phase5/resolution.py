@@ -6,8 +6,7 @@ or biological adequacy of the equations is outside this experiment.
 
 import time
 import numpy as np
-from common import STORE, LOG, path, atomic, lock, log
-from hybrid import guard
+from common import STORE, LOG, path, atomic, lock
 from plan import load, parameters
 from runner import run_jobs
 from solver_inputs import external

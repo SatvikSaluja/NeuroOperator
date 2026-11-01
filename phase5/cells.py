@@ -41,7 +41,7 @@ def incoming():
     return np.array(edges).T
 
 
-def conductance(gids, times, n, gains, variant):
+def conductance(gids, times, n, gains, variant, clock=40):
     # Propagate continuous AMPA/NMDA/GABA-A/B kernels after numerical delivery.
     # Only source events of this paid coarse solve are used. The hybrid control changes
     # the rounding of external arrivals, whose continuous times are known a priori.
@@ -77,13 +77,13 @@ def conductance(gids, times, n, gains, variant):
 
     u = trace(tau2) - trace(tau1)
     ext = source[rows] >= 24
-    dx = np.where(ext, phase - np.floor(40 * a + 0.5) / 40, 0.0)
+    dx = np.where(ext, phase - np.floor(clock * a + 0.5) / clock, 0.0)
     quant = np.zeros((18, 2, 81))
     np.add.at(quant, (target, rec % 2, sample), dx * gain[rows])
     return np.concatenate([u, quant[:, :, :80]], 1).reshape(2, 9, 6, 80)
 
 
-def features(z, n, variant="base"):
+def features(z, n, variant="base", clock=40):
     assert int(z["n"]) == n
 
     def blocks(a):
@@ -99,7 +99,7 @@ def features(z, n, variant="base"):
         ix = np.flatnonzero(events >= 0)
         times = np.r_[times[gids < 24], events[ix]]
         gids = np.r_[gids[gids < 24], ix + 24]
-    extra = conductance(gids, times, n, z["p"], variant)
+    extra = conductance(gids, times, n, z["p"], variant, clock)
     return np.concatenate([dip, v, extra], axis=2).astype("f")
 
 

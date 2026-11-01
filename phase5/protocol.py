@@ -9,7 +9,17 @@ SETS = {"cal": 192, "final": 256, "timing": 96, "extrap": 96, "double": 96}
 CONTRASTS = ["a+", "a-", "b+", "b-", "swap", "nmda", "gabab"]
 MAIN = [("D20", "C20"), ("D20net", "D20"), ("mid8net", "mid8"), ("mid8net", "P4")]
 STEPS = ["C16", "C20", "C25", "C30", "C32"]
-ADAPT = ["mid8", "loose4", "rapid4", "tight8", "p54", "p57", "p34", "reference"]
+FITTED = ["F20", "F10", "Fvar"]
+ADAPT = FITTED + [
+    "mid8",
+    "loose4",
+    "rapid4",
+    "tight8",
+    "p54",
+    "p57",
+    "p34",
+    "reference",
+]
 ARCHIVE = ROOT / "locked"
 RESULT = ROOT / "results"
 for d in (ARCHIVE, RESULT):
@@ -49,9 +59,9 @@ def catalogue():
         )
     for tag, weight in [("paired", "0"), ("gainloss", "0.05")]:
         d[tag] = spec("D20", "cells", [f"contrast-{s}-{weight}" for s in SEEDS])
-    for name in ["mid8", "tight8", "loose4", "rapid4", "p54", "p57"]:
+    for name in FITTED + ["mid8", "tight8", "loose4", "rapid4", "p54", "p57"]:
         k = 1024 if name == "tight8" else 2048
-        n = 10 if name in ("rapid4", "loose4") else 5
+        n = 20 if name == "F20" else 10 if name in ("rapid4", "loose4", "F10") else 5
         d[name + "linear"] = spec(
             name, "adaptive_ridge", [f"adaptive-ridge-{name}-{k}"]
         )
@@ -109,7 +119,44 @@ def freeze():
             assert ck["step"] == ck["config"]["maxstep"] or s == "h00"
         else:
             assert ck["step"] == ck["cfg"]["steps"]
+    persist(
+        ARCHIVE / "layer_coefficients.json",
+        json.loads((LOG / "layer_coefficients.json").read_text()),
+    )
+    from risk import RISK, dest
+
+    thresholds = json.loads((LOG / "risk_fit.json").read_text())
+    assert set(thresholds) == set(RISK)
+    persist(ARCHIVE / "risk_thresholds.json", thresholds)
     deps = [
+        *(dest(k) for k in RISK),
+        ARCHIVE / "risk_thresholds.json",
+        ROOT / "risk.py",
+        ROOT / "engine.py",
+        ROOT / "adapt_train.py",
+        ROOT / "adapt_screen.py",
+        ROOT / "cell_search.py",
+        ROOT / "assay.py",
+        ROOT / "cases.py",
+        ARCHIVE / "layer_coefficients.json",
+        ARCHIVE / "measurements.json",
+        ARCHIVE / "reference_schedules.json",
+        ARCHIVE / "candidates.json",
+        ARCHIVE / "supplement.json",
+        ARCHIVE / "numerical.json",
+        ROOT / "NUMERICS_BUDGET.json",
+        ROOT / "protocol.py",
+        ROOT / "cells.py",
+        ROOT / "learn.py",
+        ROOT / "multitask.py",
+        ROOT / "flow.py",
+        ROOT / "adaptive.py",
+        ROOT / "predict5.py",
+        ROOT / "solver_inputs.py",
+        ROOT / "cable" / "adaptive.cpp",
+        ROOT / "cable" / "step.cpp",
+        ROOT / "cable" / "core.h",
+        ROOT / "cable" / "flow.h",
         ROOT / "PROTOCOL.md",
         ROOT / "SIMULATION_QUEUE.json",
         ROOT / "cable" / "policies.json",
@@ -145,9 +192,10 @@ if __name__ == "__main__":
         freeze()
     else:
         original = json.loads((ARCHIVE / "candidates.json").read_text())
+        original.update(json.loads((ARCHIVE / "supplement.json").read_text()))
         assert all(catalogue()[k] == v for k, v in original.items())
         persist(
-            ARCHIVE / "supplement.json",
+            ARCHIVE / "numerical.json",
             {k: v for k, v in catalogue().items() if k not in original},
         )
         print("registered", len(catalogue()))

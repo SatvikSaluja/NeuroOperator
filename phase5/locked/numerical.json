@@ -1,0 +1,65 @@
+{
+ "F10": {
+  "kind": "raw",
+  "models": [],
+  "source": "F10"
+ },
+ "F10linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-F10-2048"
+  ],
+  "source": "F10"
+ },
+ "F10net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-F10-full-10-2048-3200-11",
+   "adaptive-F10-full-10-2048-3200-29",
+   "adaptive-F10-full-10-2048-3200-67"
+  ],
+  "source": "F10"
+ },
+ "F20": {
+  "kind": "raw",
+  "models": [],
+  "source": "F20"
+ },
+ "F20linear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-F20-2048"
+  ],
+  "source": "F20"
+ },
+ "F20net": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-F20-full-20-2048-3200-11",
+   "adaptive-F20-full-20-2048-3200-29",
+   "adaptive-F20-full-20-2048-3200-67"
+  ],
+  "source": "F20"
+ },
+ "Fvar": {
+  "kind": "raw",
+  "models": [],
+  "source": "Fvar"
+ },
+ "Fvarlinear": {
+  "kind": "adaptive_ridge",
+  "models": [
+   "adaptive-ridge-Fvar-2048"
+  ],
+  "source": "Fvar"
+ },
+ "Fvarnet": {
+  "kind": "adaptive",
+  "models": [
+   "adaptive-Fvar-full-5-2048-3200-11",
+   "adaptive-Fvar-full-5-2048-3200-29",
+   "adaptive-Fvar-full-5-2048-3200-67"
+  ],
+  "source": "Fvar"
+ }
+}
