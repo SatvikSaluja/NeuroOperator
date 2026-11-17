@@ -50,6 +50,23 @@ def lock(key):
         yield
 
 
+def mains(battery, sysfs=Path("/sys/class/power_supply")):
+    """psutil may miss AC1 and report an unknown state on a full WSL battery."""
+    if battery is None:
+        return True
+    try:
+        online = [
+            (p / "online").read_text().strip()
+            for p in sysfs.glob("*")
+            if (p / "type").read_text().strip() == "Mains"
+        ]
+        if online:
+            return "1" in online
+    except OSError:
+        pass
+    return battery.power_plugged is True
+
+
 def resources():
     b = psutil.sensors_battery()
     t = [
@@ -62,7 +79,7 @@ def resources():
     ram = psutil.virtual_memory().available / 2**30
     disk = shutil.disk_usage(ROOT).free / 2**30
     temp = max(t, default=None)
-    ac = b is None or b.power_plugged
+    ac = mains(b)
     workers = min(CAP["max_workers"], max(1, len(os.sched_getaffinity(0)) - 2))
     busy = psutil.cpu_percent()
     if busy > 90:

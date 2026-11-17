@@ -10,7 +10,7 @@ if [[ ${1:-} == status ]];then
 from pathlib import Path
 import json,fcntl
 L=Path('phase5/logs')
-for key in ('aux','resolution','grid_transfer','adtrain','multitask','neural','risk','release','full','inverse','perturb'):
+for key in ('powered','recovery','aux','resolution','grid_transfer','adtrain','multitask','neural','risk','release','full','inverse','perturb'):
  p=L/(key+'.lock')
  if not p.exists():continue
  with p.open() as f:

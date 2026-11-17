@@ -39,4 +39,9 @@ stage replay_results "$ML" -u phase5/decoding.py replay
 stage clock_forecast "$ML" -u phase5/transfer_clock.py "$workers"
 stage clock_results "$ML" -u phase5/transfer_clock.py evaluate
 stage convergence "$SIM" -u phase5/convergence.py
+stage trials "$ML" -u phase5/registry.py
+stage stock_clock "$SIM" -u phase5/bench5.py stock
+stage compiled_clock "$ML" -u phase5/bench5.py compiled
+stage cost_results "$ML" -u phase5/bench5.py summary
+stage replication "$ML" -u phase5/recheck.py
 echo "complete" | tee -a phase5/logs/release.log

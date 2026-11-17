@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "total": 38624,
+ "by_split": {
+  "train": 25216,
+  "random": 4096,
+  "val": 2208,
+  "cal": 1152,
+  "final": 4224,
+  "timing": 576,
+  "extrap": 576,
+  "double": 576
+ },
+ "old_manifests_verified": 4
+}

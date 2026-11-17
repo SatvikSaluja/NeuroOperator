@@ -1,0 +1,27 @@
+{
+ "pid": 14101,
+ "total": 38624,
+ "initial": 12,
+ "start": 1797286693.6356137,
+ "manifest": "fcf00ded38b6331a4900d345d5d19476c4ca834946856c8f23d70f0af28ebbe9",
+ "done": 38624,
+ "failed": 0,
+ "attempted": 38612,
+ "pending": 0,
+ "reason": "complete",
+ "elapsed": 6142.2,
+ "bytes": 2486861635,
+ "updated": 1797293028.3631327,
+ "workers": 5,
+ "temp": null,
+ "ac": true,
+ "freeGB": 25.8,
+ "diskGB": 695.2,
+ "cpu": 47.6,
+ "last": [
+  "final",
+  63,
+  16,
+  "gabab"
+ ]
+}
