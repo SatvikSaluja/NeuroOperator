@@ -1,0 +1,505 @@
+{
+ "models": {
+  "C16": {
+   "kind": "raw",
+   "models": [],
+   "source": "C16"
+  },
+  "C20": {
+   "kind": "raw",
+   "models": [],
+   "source": "C20"
+  },
+  "C20cell": {
+   "kind": "cells",
+   "models": [
+    "local-full-1-11-2048-3200",
+    "local-full-1-29-2048-3200",
+    "local-full-1-67-2048-3200"
+   ],
+   "source": "C20"
+  },
+  "C20long": {
+   "kind": "cells",
+   "models": [
+    "sustain-20-2048-9600-11"
+   ],
+   "source": "C20"
+  },
+  "C25": {
+   "kind": "raw",
+   "models": [],
+   "source": "C25"
+  },
+  "C30": {
+   "kind": "raw",
+   "models": [],
+   "source": "C30"
+  },
+  "C32": {
+   "kind": "raw",
+   "models": [],
+   "source": "C32"
+  },
+  "D20": {
+   "kind": "raw",
+   "models": [],
+   "source": "D20"
+  },
+  "D20linear": {
+   "kind": "ridge",
+   "models": [
+    "ridge-20-1024"
+   ],
+   "source": "D20"
+  },
+  "D20net": {
+   "kind": "cells",
+   "models": [
+    "refined-20-8192-9600-11",
+    "refined-20-8192-9600-29",
+    "refined-20-8192-9600-67"
+   ],
+   "source": "D20"
+  },
+  "D20one": {
+   "kind": "cells",
+   "models": [
+    "multitask-one-2048-2400-11",
+    "multitask-one-2048-2400-29",
+    "multitask-one-2048-2400-67"
+   ],
+   "source": "D20"
+  },
+  "D20patch": {
+   "kind": "patch",
+   "models": [
+    "adapt16-20-1024-2400-11"
+   ],
+   "source": "D20"
+  },
+  "D20shift": {
+   "kind": "cells",
+   "models": [
+    "multitask-transport-gated-8192-9600-11",
+    "multitask-transport-gated-8192-9600-29",
+    "multitask-transport-gated-8192-9600-67"
+   ],
+   "source": "D20"
+  },
+  "D20shiftShort": {
+   "kind": "cells",
+   "models": [
+    "multitask-transport-gated-2048-2400-11",
+    "multitask-transport-gated-2048-2400-29",
+    "multitask-transport-gated-2048-2400-67"
+   ],
+   "source": "D20"
+  },
+  "D20small": {
+   "kind": "cells",
+   "models": [
+    "refined-20-2048-3200-11",
+    "refined-20-2048-3200-29",
+    "refined-20-2048-3200-67"
+   ],
+   "source": "D20"
+  },
+  "F10": {
+   "kind": "raw",
+   "models": [],
+   "source": "F10"
+  },
+  "F10linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-F10-2048"
+   ],
+   "source": "F10"
+  },
+  "F10net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-F10-full-10-2048-3200-11",
+    "adaptive-F10-full-10-2048-3200-29",
+    "adaptive-F10-full-10-2048-3200-67"
+   ],
+   "source": "F10"
+  },
+  "F20": {
+   "kind": "raw",
+   "models": [],
+   "source": "F20"
+  },
+  "F20linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-F20-2048"
+   ],
+   "source": "F20"
+  },
+  "F20net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-F20-full-20-2048-3200-11",
+    "adaptive-F20-full-20-2048-3200-29",
+    "adaptive-F20-full-20-2048-3200-67"
+   ],
+   "source": "F20"
+  },
+  "Fvar": {
+   "kind": "raw",
+   "models": [],
+   "source": "Fvar"
+  },
+  "Fvarlinear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-Fvar-2048"
+   ],
+   "source": "Fvar"
+  },
+  "Fvarnet": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-Fvar-full-5-2048-3200-11",
+    "adaptive-Fvar-full-5-2048-3200-29",
+    "adaptive-Fvar-full-5-2048-3200-67"
+   ],
+   "source": "Fvar"
+  },
+  "P2event": {
+   "kind": "B",
+   "models": [],
+   "source": "prior"
+  },
+  "P2hybrid": {
+   "kind": "H",
+   "models": [],
+   "source": "prior"
+  },
+  "P2nom": {
+   "kind": "C",
+   "models": [],
+   "source": "prior"
+  },
+  "P3": {
+   "kind": "constrained",
+   "models": [],
+   "source": "C20"
+  },
+  "P4": {
+   "kind": "memory",
+   "models": [],
+   "source": "C20"
+  },
+  "P4fast": {
+   "kind": "fast",
+   "models": [],
+   "source": "C16"
+  },
+  "gainloss": {
+   "kind": "cells",
+   "models": [
+    "contrast-11-0.05",
+    "contrast-29-0.05",
+    "contrast-67-0.05"
+   ],
+   "source": "D20"
+  },
+  "grid": {
+   "kind": "patch",
+   "models": [
+    "h00"
+   ],
+   "source": "C20"
+  },
+  "linear": {
+   "kind": "linear",
+   "models": [],
+   "source": "C20"
+  },
+  "loose4": {
+   "kind": "raw",
+   "models": [],
+   "source": "loose4"
+  },
+  "loose4linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-loose4-2048"
+   ],
+   "source": "loose4"
+  },
+  "loose4net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-loose4-full-10-2048-3200-11",
+    "adaptive-loose4-full-10-2048-3200-29",
+    "adaptive-loose4-full-10-2048-3200-67"
+   ],
+   "source": "loose4"
+  },
+  "mid8": {
+   "kind": "raw",
+   "models": [],
+   "source": "mid8"
+  },
+  "mid8linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-mid8-2048"
+   ],
+   "source": "mid8"
+  },
+  "mid8net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-mid8-full-5-2048-3200-11",
+    "adaptive-mid8-full-5-2048-3200-29",
+    "adaptive-mid8-full-5-2048-3200-67"
+   ],
+   "source": "mid8"
+  },
+  "p34": {
+   "kind": "raw",
+   "models": [],
+   "source": "p34"
+  },
+  "p54": {
+   "kind": "raw",
+   "models": [],
+   "source": "p54"
+  },
+  "p54linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-p54-2048"
+   ],
+   "source": "p54"
+  },
+  "p54net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-p54-full-5-2048-3200-11",
+    "adaptive-p54-full-5-2048-3200-29",
+    "adaptive-p54-full-5-2048-3200-67"
+   ],
+   "source": "p54"
+  },
+  "p57": {
+   "kind": "raw",
+   "models": [],
+   "source": "p57"
+  },
+  "p57linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-p57-2048"
+   ],
+   "source": "p57"
+  },
+  "p57net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-p57-full-5-2048-3200-11",
+    "adaptive-p57-full-5-2048-3200-29",
+    "adaptive-p57-full-5-2048-3200-67"
+   ],
+   "source": "p57"
+  },
+  "paired": {
+   "kind": "cells",
+   "models": [
+    "contrast-11-0",
+    "contrast-29-0",
+    "contrast-67-0"
+   ],
+   "source": "D20"
+  },
+  "patch": {
+   "kind": "patch",
+   "models": [
+    "curve8192"
+   ],
+   "source": "C20"
+  },
+  "patch32": {
+   "kind": "patch",
+   "models": [
+    "num32-16"
+   ],
+   "source": "C32"
+  },
+  "rapid4": {
+   "kind": "raw",
+   "models": [],
+   "source": "rapid4"
+  },
+  "rapid4linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-rapid4-2048"
+   ],
+   "source": "rapid4"
+  },
+  "rapid4net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-rapid4-full-10-2048-3200-11",
+    "adaptive-rapid4-full-10-2048-3200-29",
+    "adaptive-rapid4-full-10-2048-3200-67"
+   ],
+   "source": "rapid4"
+  },
+  "reference": {
+   "kind": "raw",
+   "models": [],
+   "source": "reference"
+  },
+  "tight8": {
+   "kind": "raw",
+   "models": [],
+   "source": "tight8"
+  },
+  "tight8linear": {
+   "kind": "adaptive_ridge",
+   "models": [
+    "adaptive-ridge-tight8-1024"
+   ],
+   "source": "tight8"
+  },
+  "tight8net": {
+   "kind": "adaptive",
+   "models": [
+    "adaptive-tight8-full-5-1024-3200-11",
+    "adaptive-tight8-full-5-1024-3200-29",
+    "adaptive-tight8-full-5-1024-3200-67"
+   ],
+   "source": "tight8"
+  }
+ },
+ "primary": [
+  [
+   "D20",
+   "C20"
+  ],
+  [
+   "D20net",
+   "D20"
+  ],
+  [
+   "mid8net",
+   "mid8"
+  ],
+  [
+   "mid8net",
+   "P4"
+  ]
+ ],
+ "source_sha": {
+  "phase5/NUMERICS_BUDGET.json": "ae8468f421dbb85781fc2234cf6c8824c670bbc3cc15e1d3554b50f7d8c812a0",
+  "phase5/PROTOCOL.md": "6ff7ad3154f34e45cb3f06744778f7a867d38f8f7db440945944d34b8bf31cb7",
+  "phase5/SIMULATION_QUEUE.json": "fcf00ded38b6331a4900d345d5d19476c4ca834946856c8f23d70f0af28ebbe9",
+  "phase5/TRAINING_QUEUE.json": "1dcb44bba47a2a4fb4e94c70cd7b1b35b6f0bdeb4cbb26233e6900cfb079aa34",
+  "phase5/adapt_screen.py": "0890ccc682ed5680354ee1807c0e889ee28b367011fdaa1d91f17ff36838c629",
+  "phase5/adapt_train.py": "973f43e0e58aa80b89408a001cc36d5db71ae2ebfcc31f72969c65702724ade0",
+  "phase5/adaptive.py": "35407582c5c1ed1c2c3653ad74aee61a672ebe24bf091d8f3599bbb75c9e37a6",
+  "phase5/assay.py": "eb38889fcc6a2bcb198117d4bfbe3c863f290309b58f931188589bc187d1f68b",
+  "phase5/cable/adaptive.cpp": "897a49a1390dc6263d597f49fb3cbd3d77b523f1e3d71d9f1737ee5dd2ae8d24",
+  "phase5/cable/core.h": "b46d12333793e3a9205e49910c5510a5622fdc2f9da5b9ca4e941b489121622e",
+  "phase5/cable/flow.h": "92686db08a4596411f2009d4540b89008b9a1354c834f3e0fef6e75572779969",
+  "phase5/cable/full.npz": "1f3971bfecbb3ac39782efb8d0ea465eee61d4a59c90fa8f0999ed55b7424d2c",
+  "phase5/cable/packed.npz": "ef73a39ee8bedf5ee9706e11de60a0b9838532e5b1e7358f88b8689b288cd8bb",
+  "phase5/cable/policies.json": "9374b79ccde0a3474eb5da9b02e6ce45beb9f00e52957ad369c5a6b7519ea79e",
+  "phase5/cable/step.cpp": "d779adee46a277dfd33da8a37c5a3a5825768c3e2b51f5e37de777e91ef24d17",
+  "phase5/cases.py": "509fd3a1847b8184c5327adf7c36906290cb69ac2d37bf192718cb2052e99416",
+  "phase5/cell_search.py": "a2d638fc39bc78c27f667cb9c586a00a485e233dcfe2763fe56ee52e64319608",
+  "phase5/cells.py": "82e6dad981d2bfe22e8c22542813fd0bef6d04955b46ea8deb08d04a2d5ce455",
+  "phase5/engine.py": "196a89a1097aab5283e261b68397f904aeb8d83ad77c1cdb767e7833c3cd917d",
+  "phase5/flow.py": "cd7ea52d1fa7ab1586fdda59c14feb7a5d7dd1912ab45baec36a5a99a970e8c6",
+  "phase5/learn.py": "0e887862f56258c303a3033964afc2b6e3663015ecbaed2c114477ae52f7290d",
+  "phase5/locked/candidates.json": "ec244b1e74997fd02e1acc8a3f5b49fcc80860a9bd4673cad31e99540c7016a6",
+  "phase5/locked/layer_coefficients.json": "a02808242cb6897f11282b2ccf2add04f95a2f22d316be5e705b413a0778e344",
+  "phase5/locked/measurements.json": "e55a487681f9cbcd7ae9f128f6774dca60c42022f2e3e8d0a6183d881978f96d",
+  "phase5/locked/numerical.json": "5e0261120a956d34bbf4cc2fe16c679cd360c5ef96aa97db23f84d145ee7b254",
+  "phase5/locked/reference_schedules.json": "518cc2a9d71505adf2830d5d74346817cc7a449a01a161b10656eae0ddf6f9a5",
+  "phase5/locked/risk_thresholds.json": "f785b9bdcd9a3ef774f0cb3067f5dbe77ec44b145c619475b44c18d3ccc870a6",
+  "phase5/locked/supplement.json": "b7866c446fab80227ed1d60731be2d9ba133ef361efa1cae137d44633d9d297c",
+  "phase5/models/adapt16-20-1024-2400-11.pt": "9e6bd0cb1f613070e0236acb5bf3459bbb4743f667c0143808ac091d1fee2103",
+  "phase5/models/adaptive-F10-full-10-2048-3200-11.pt": "b2abd9ff85f430e18ace179fedeb4af3b05f5da6afc035c55116b60ce0dfe104",
+  "phase5/models/adaptive-F10-full-10-2048-3200-29.pt": "ca686e0ac1133741c966d6e5a8d4b4c75ff771b1b8f0b9c1887541d37b60e4c8",
+  "phase5/models/adaptive-F10-full-10-2048-3200-67.pt": "2ab297e25a08d445eb67f1c6263e97bdfa71aa4b687345118686f2e4731c1c86",
+  "phase5/models/adaptive-F20-full-20-2048-3200-11.pt": "60fd825080a4e92be32ae8c5850947d27dc92b7b408ee68423da04a9c6d5aa3a",
+  "phase5/models/adaptive-F20-full-20-2048-3200-29.pt": "b7a55ee3857caf9fbfa5dd91f25ba26233ab8d1f0b55ffa3eb2dcd9fc2ae140e",
+  "phase5/models/adaptive-F20-full-20-2048-3200-67.pt": "3f396087dae9dc0fce30b24046f34034c2200b4283fc92619d1ef331d64efaa0",
+  "phase5/models/adaptive-Fvar-full-5-2048-3200-11.pt": "e17faeb7e0e6e2662c04a0f62a41f8ea58c0717236495ad8e094ca9418b206c8",
+  "phase5/models/adaptive-Fvar-full-5-2048-3200-29.pt": "70d526728d37c95681851356f0b54b9052f5256efd2c81f757baa4644aeeaa9f",
+  "phase5/models/adaptive-Fvar-full-5-2048-3200-67.pt": "d8c5be9afe430fd950911b3f6bce7b8025c90d9750b619e1b6b19ba969460cb9",
+  "phase5/models/adaptive-loose4-full-10-2048-3200-11.pt": "56b961644b44a99541c92d86e287e4db96740a87213b2caf796f6cdbf9a1a355",
+  "phase5/models/adaptive-loose4-full-10-2048-3200-29.pt": "26769e5e2f91134ff9f712a7de54f6725f82c5828845bcc653560ee8b30f6c73",
+  "phase5/models/adaptive-loose4-full-10-2048-3200-67.pt": "493515f0131b543ad87e04d691cdae3f71999034a33ad831299e6d54ca6ec929",
+  "phase5/models/adaptive-mid8-full-5-2048-3200-11.pt": "2cfb67f2ce180f8dfe94cfd5912ce704b60904e1061117ff16624f105a092fd2",
+  "phase5/models/adaptive-mid8-full-5-2048-3200-29.pt": "c3ab401aa4389a663b88856e0fc0e6c9f5ca20f7ef5951633c783ab47024a3df",
+  "phase5/models/adaptive-mid8-full-5-2048-3200-67.pt": "975b80f0f8e5622a009c7a8f20c56a05f3571819a80e96878bbf1cdf029f13b9",
+  "phase5/models/adaptive-p54-full-5-2048-3200-11.pt": "33176c1011c09c77cc689c195797701913f0d998a8940e80ca9de661f4abca73",
+  "phase5/models/adaptive-p54-full-5-2048-3200-29.pt": "bb121b974ad4edba20076a8032cdd97823c69304e99ed5e5e2c80f13fdd4c9c9",
+  "phase5/models/adaptive-p54-full-5-2048-3200-67.pt": "04f362085536db6c31214576d48f303ea82bccde4833024d96cf8e10d82a1bd7",
+  "phase5/models/adaptive-p57-full-5-2048-3200-11.pt": "8a263f1988edd73025a0f4824e861568f65536420547238bef0a245e1de811f6",
+  "phase5/models/adaptive-p57-full-5-2048-3200-29.pt": "5c1e8629c153fa7cea4dffcbdcc4d72a9ac41c16d404d740cc230237219a8404",
+  "phase5/models/adaptive-p57-full-5-2048-3200-67.pt": "1bb7eaa21cfa03ce066e85beaf575904f54100b9df9c2374ffc0f835c3973062",
+  "phase5/models/adaptive-rapid4-full-10-2048-3200-11.pt": "f44ffd9355a70c3c5d5e506bf00679cfd823415329b19bfc396a6c4b3553f51c",
+  "phase5/models/adaptive-rapid4-full-10-2048-3200-29.pt": "5bdd5cdeda28496764dace47d4069ad57d90c0835ca0580a97dfda25fdcb85b1",
+  "phase5/models/adaptive-rapid4-full-10-2048-3200-67.pt": "a2018c224465beb002319ddc1ade2c6328afd88b9f6a44d4c73e9161fb0062ac",
+  "phase5/models/adaptive-ridge-F10-2048.npz": "3c5734340e804c27fca2cf71fba910a84a3351998a289cfdbbc743fd0161440f",
+  "phase5/models/adaptive-ridge-F20-2048.npz": "4d7a5bd13ba6b505dd22f95a762b8b366d3587809c066a4717b50ffeb4a21cee",
+  "phase5/models/adaptive-ridge-Fvar-2048.npz": "61c3e827902c66317e579709c0d414707567cc62928ea6457b1bbf65ed0b6661",
+  "phase5/models/adaptive-ridge-loose4-2048.npz": "48a00ed4d5fb3b678346674593f6603be3084269a61f7be5fcdb9f47ffc1920e",
+  "phase5/models/adaptive-ridge-mid8-2048.npz": "ae96ce9cb4b2a900e91216af5d7ea38554d7facd57e3f2648107c63622f5757b",
+  "phase5/models/adaptive-ridge-p54-2048.npz": "26d62eb9dddb155e303ea5e16a51fa9ade069126a4f03ec7ed8de4b44db86154",
+  "phase5/models/adaptive-ridge-p57-2048.npz": "c332efb569ec83cba8869d765d5e99d1d83059d269bb0ff4eb18a93d437515dc",
+  "phase5/models/adaptive-ridge-rapid4-2048.npz": "4bd763bbe24293b6a5ac070f7a3fc449b50f8f9c10b3c55bc3205adcb3fbfbd2",
+  "phase5/models/adaptive-ridge-tight8-1024.npz": "afa76c8c11e9de4895185c3e68288b627a6330a7b62400c06b9d40f0fe4a642e",
+  "phase5/models/adaptive-tight8-full-5-1024-3200-11.pt": "a5a3619ebef76d3955fd8f6cfed2f19d89d4d931dab2b83daa04ecfc8c11ca6a",
+  "phase5/models/adaptive-tight8-full-5-1024-3200-29.pt": "91f4f6062a3a5fe0efef726758ab6bcf063cabd86e7d96aeaa665cbae2615660",
+  "phase5/models/adaptive-tight8-full-5-1024-3200-67.pt": "aa8d8ccaa40b2d9a40dc9a8486ab43aba19d3ada0bf109e28d1315f14334dfda",
+  "phase5/models/contrast-11-0.05.pt": "27e7f00447b2d616a0403e13f295ad9c4b9409dd9c763556e2adb200d797e71c",
+  "phase5/models/contrast-11-0.pt": "c5a822b5ea1f52eee8a0c3f05be9bae655963bf6776caeae0eab0d5ec99ccc7d",
+  "phase5/models/contrast-29-0.05.pt": "843616c6900c043743d498961c4c764744fac991317eeaa6091a6499d77e8bcf",
+  "phase5/models/contrast-29-0.pt": "51c059be9562661d5d98cd1533545eff0156ad2666e24672e0a3c243761b1b65",
+  "phase5/models/contrast-67-0.05.pt": "b1b933c27da0b5c22ba7463cc7c26b39086559bde611cb7e28d0c8e878bff67f",
+  "phase5/models/contrast-67-0.pt": "1a4407a00638c06307025d43c1dd3674ecef68995e1100a29dc9c1ab486917e8",
+  "phase5/models/curve8192.pt": "18b6524e1b064c687839a0015fc045488ce998a2e98e9e3833c034667610e080",
+  "phase5/models/h00.pt": "36eee684cdfddb19e6b072f7cf95d2a41a746707e9d225fea4a50637b807c137",
+  "phase5/models/local-full-1-11-2048-3200.pt": "81a5d0adba781e6f3f3b59dc431dacec9f3ab07e6d1070206996b23c9b88fac6",
+  "phase5/models/local-full-1-29-2048-3200.pt": "57091d536f4bdbc3dfcbd6cf765770263d9c2c2083aeba4fc5be4e8c3012c9e9",
+  "phase5/models/local-full-1-67-2048-3200.pt": "eec55589c65d255ee0dab854378d9fea3ac5e8c7c13e55d0aa3ecbc23e96c8cc",
+  "phase5/models/multitask-one-2048-2400-11.pt": "faba3a7f63bcd67bca881ad78b604a33d1e2cf703c1207d52975bd91b9d390fc",
+  "phase5/models/multitask-one-2048-2400-29.pt": "fad28f7006961c9782b0fa8e45427798c219e6ec5c47e8390c5613e104d6cef0",
+  "phase5/models/multitask-one-2048-2400-67.pt": "dd7ae4e8bc2c5664701c8554a06638d15026643b50779f98539388cec0ca0468",
+  "phase5/models/multitask-transport-gated-2048-2400-11.pt": "18bb3c044895bb6afba12e317f7e07ead8d6d614c1b3237b5eee59a204ea94a0",
+  "phase5/models/multitask-transport-gated-2048-2400-29.pt": "3a96a8ef6fd7994c2c86418bc9a22e2b853d9c16e1e50afa3a4d72dd336b0fa4",
+  "phase5/models/multitask-transport-gated-2048-2400-67.pt": "349cd309ee4410de194d8a0bc5173552583f2c04084eb37bc6e2a76098de6d03",
+  "phase5/models/multitask-transport-gated-8192-9600-11.pt": "a724e174ff0dd4d73634c9e9e74f85367fee432fb84df41c5fec5e41752a12cd",
+  "phase5/models/multitask-transport-gated-8192-9600-29.pt": "ecfd8f23b40937505742189a4d237a00c76a43fd4cf14844894b0335098e098d",
+  "phase5/models/multitask-transport-gated-8192-9600-67.pt": "57e1a8fdbb704c236fffebf5a00f17acdee9bb5c9a599b3e0196b47ec58c81aa",
+  "phase5/models/num32-16.pt": "2cd0fbc924f121548a39c9ef99b26a07f6f2aafb6e197d030b274157f9ee8789",
+  "phase5/models/refined-20-2048-3200-11.pt": "5035a3ad42689362cd8aed5cf93b467e8cbf285f7c3f1135b832077a3af1c1e6",
+  "phase5/models/refined-20-2048-3200-29.pt": "8cb3a2bf2ee1f6bbbc3e0ad6c5cd98406ca9f1fa0f2002f47ba19af7515b96d2",
+  "phase5/models/refined-20-2048-3200-67.pt": "9007aa789517f76c897f138a1e81396fca3aea9d72b60f66858a23d9c1cc3625",
+  "phase5/models/refined-20-8192-9600-11.pt": "7543329b1a412d3061941d70b6117c494ca9ae54e3d5e3baa2414e2ec81067ef",
+  "phase5/models/refined-20-8192-9600-29.pt": "9f37d52911ee6aedf09f4f95b1d099a9a6b30e0099149a272d363a0db60a88fb",
+  "phase5/models/refined-20-8192-9600-67.pt": "7f9340867cd0cbdf912ef43ab047b69f5e357747f88a9d314e4af5ae3422b76d",
+  "phase5/models/ridge-20-1024.npz": "8c40ef78d5fa3d447004d21ad30dfe6a4a26b6ee3960bace8f3ba4d6224433cf",
+  "phase5/models/risk_F10.joblib": "4ca344c6fe789d3f1a54a88201f870c8b7196063b7700a2f640be50f28b35e68",
+  "phase5/models/risk_Fvar.joblib": "062b10e58c5c5f35821e522e786a5ed25a6694c9c2e3bd9d1d4b6453f01578ce",
+  "phase5/models/risk_mid8.joblib": "af63cc415227f7e701a672ee93574d21281223339216aa1e889c9dcc8994c7ef",
+  "phase5/models/risk_p54.joblib": "da5cada11505da1cad0eb826adbaad2c026c9b82fd217ce7b1ba8c7b6e848ade",
+  "phase5/models/sustain-20-2048-9600-11.pt": "42db192dba7e4b95b81a227c549e3fd63a155d6ce3ff3d1f8d42c870cba70a52",
+  "phase5/multitask.py": "481be30b147d9be115d6cc22ba8f9105a4bc49dcf4d84b7a38c4808934913b05",
+  "phase5/predict5.py": "e60e739012fb0ca56d652d541ac4199878434dd55effe381b4a11a431afafffa",
+  "phase5/protocol.py": "6572250c216d0b9b7e7cc3477c5643d4687ec98e23d13d063bd2d28b29e3f6c9",
+  "phase5/risk.py": "488572b1ecd811569374c688e07459d356207f6eb6b68054e2b9ee6d2997af6d",
+  "phase5/solver_inputs.py": "9a367025858e28922765483182800b00bf4030b7897bbebf1afb445549eea2c7"
+ }
+}
