@@ -80,7 +80,7 @@ def run(stage):
                 assert err[key] < 1e-11, (key, err[key])
                 continue
             if key == "prior":
-                z = {"p": p, "events": external(p)}
+                z = {"p": p, "events": external(p, "base")}
             else:
                 z = chemistry(
                     p, {"D20": "D20swift", "D20original": "D20"}.get(key, key)
@@ -91,7 +91,7 @@ def run(stage):
                 duration[key] = elapsed
                 score[key] = z["y"]
             for k, q in table.items():
-                if q["source"] != key:
+                if ("D20original" if k in ("D20patch","D20linear") else q["source"]) != key:
                     continue
                 now = CLOCK()
                 a = predict(q, [z]).mean(0, dtype=float)[0]

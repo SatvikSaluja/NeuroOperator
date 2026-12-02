@@ -372,6 +372,32 @@
   "residual": 0.12,
   "lr": 0.002
  },
+ "adaptive-F10-full-10-2048-3200-29": {
+  "n": 10,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 29,
+  "name": "adaptive-F10-full-10-2048-3200-29",
+  "numerical": "F10",
+  "residual": 0.12,
+  "lr": 0.002
+ },
+ "adaptive-F10-full-10-2048-3200-67": {
+  "n": 10,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 67,
+  "name": "adaptive-F10-full-10-2048-3200-67",
+  "numerical": "F10",
+  "residual": 0.12,
+  "lr": 0.002
+ },
  "adaptive-F10-full-10-512-1200-11": {
   "n": 10,
   "count": 512,
@@ -398,6 +424,32 @@
   "residual": 0.04,
   "lr": 0.002
  },
+ "adaptive-F20-full-20-2048-3200-29": {
+  "n": 20,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 29,
+  "name": "adaptive-F20-full-20-2048-3200-29",
+  "numerical": "F20",
+  "residual": 0.04,
+  "lr": 0.002
+ },
+ "adaptive-F20-full-20-2048-3200-67": {
+  "n": 20,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 67,
+  "name": "adaptive-F20-full-20-2048-3200-67",
+  "numerical": "F20",
+  "residual": 0.04,
+  "lr": 0.002
+ },
  "adaptive-F20-full-20-512-1200-11": {
   "n": 20,
   "count": 512,
@@ -420,6 +472,32 @@
   "spectral": true,
   "seed": 11,
   "name": "adaptive-Fvar-full-5-2048-3200-11",
+  "numerical": "Fvar",
+  "residual": 0.05,
+  "lr": 0.002
+ },
+ "adaptive-Fvar-full-5-2048-3200-29": {
+  "n": 5,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 29,
+  "name": "adaptive-Fvar-full-5-2048-3200-29",
+  "numerical": "Fvar",
+  "residual": 0.05,
+  "lr": 0.002
+ },
+ "adaptive-Fvar-full-5-2048-3200-67": {
+  "n": 5,
+  "count": 2048,
+  "steps": 3200,
+  "mode": "full",
+  "aux": 1,
+  "spectral": true,
+  "seed": 67,
+  "name": "adaptive-Fvar-full-5-2048-3200-67",
   "numerical": "Fvar",
   "residual": 0.05,
   "lr": 0.002

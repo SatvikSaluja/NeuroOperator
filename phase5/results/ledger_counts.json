@@ -1,6 +1,6 @@
 {
- "trials": 167,
- "wall_seconds_sum": 9001.898944312006,
+ "trials": 173,
+ "wall_seconds_sum": 9581.084499142007,
  "primary_hnn_seconds_sum": 23086.206013000014,
  "events": {
   "sim_start": 2,
@@ -12,7 +12,7 @@
   "mesh_done": 1,
   "cable_checked": 1,
   "flow_sweep": 1,
-  "cell_fit": 91,
+  "cell_fit": 99,
   "closure": 3,
   "grid_screen": 5,
   "grid_training_data": 16,
@@ -25,13 +25,15 @@
   "adaptive_data": 17,
   "adaptive_ridge": 19,
   "step_policy_search": 4,
-  "multitask": 12,
+  "multitask": 13,
   "validation_policy_data": 8,
-  "begin": 3,
+  "begin": 20,
   "theta_postcheck": 1,
-  "end": 3,
-  "learn_closure": 2,
-  "fitted_data": 12
+  "end": 20,
+  "learn_closure": 4,
+  "fitted_data": 24,
+  "risk_fit": 4,
+  "transport_test": 1
  },
- "checkpoints": 143
+ "checkpoints": 152
 }
