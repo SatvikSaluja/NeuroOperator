@@ -73,7 +73,7 @@ def main():
      'Keeping only low spread cases increased ID error.'),
     ('Use the simulator for design decisions',None,'Off-grid gain MAE   •   HNN 0.090    Fixed FNO 0.109    Random-seed FNO 0.163',
      'Next test explicit event inputs, independent circuits and noise-aware likelihoods.')]
-    with PdfPages('Faculty.pdf') as pdf:
+    with PdfPages('archive/exports/Faculty.pdf') as pdf:
         for j,(title,img,caption,end) in enumerate(slides):
             fig=plt.figure(figsize=(12.8,7.2))
             fig.text(.055,.925,f'NEUROOPERATOR     /     {j+1:02}     •     SIMULATION STUDY',color=blue,weight='bold',size=12)

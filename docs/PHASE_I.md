@@ -2,7 +2,7 @@
 
 A CPU study of forward prediction, uncertainty and inverse recovery in a reduced HNN cortical network. The main result is negative. Prediction was cheap, but neural operators missed the waveform accuracy target and distorted evidence about inhibition.
 
-Start with the [paper](REPORT.md), [faculty presentation](Faculty.pdf), [teaching guide](GUIDE.md), [methods](METHODS.md), [literature matrix](REVIEW.md), [decision gates](PLAN.md) and [CV text](CV.md). The reference run includes all 1,444 simulation records and 36 neural checkpoints. initial/ keeps superseded results for audit only.
+Start with the [paper](REPORT.md), [teaching guide](GUIDE.md), [methods](../METHODS.md), [literature matrix](REVIEW.md), [decision gates](PLAN.md) and [CV text](CV.md). The reference run includes all 1,444 simulation records and 36 neural checkpoints. initial/ keeps superseded results for audit only.
 
 ## Execution
 
@@ -26,7 +26,7 @@ bash run.sh
 
 The vendor archive contains tracked HNN package sources and license at 47f411e4f7110d382416055730a4e0aa6647ac56. setup.sh compiles mechanisms into the isolated .local directory and sets import precedence through env.sh. The original workspace run used the matching prebuilt mechanisms. A separate rebuild matched pilot 0 exactly. Keep .local out of source control. GPU, macOS, Windows and a fresh pip installation have not been tested.
 
-run.sh resumes unchanged configurations, skipping existing simulation files after parameter checks and completed fit checkpoints by name. It recomputes the pilot, logs, metrics and plots. An interrupted fit restarts that seed. For a clean replicate, copy the top-level scripts, requirements and vendor directory to an empty directory and run there. Never mix modified configurations with old files. Cohort definitions and seeds are versioned directly in generate.py, control.py, repeats.py and offgrid.py. The main fit configuration is in train.py, models.py and fit.sh. Set thread limits before importing numerical libraries. Six simulator workers and up to four training processes were used. The original interactive schedule overlapped some stages. Timing logs will differ.
+run.sh resumes unchanged configurations, skipping existing simulation files after parameter checks and completed fit checkpoints by name. It recomputes the pilot, logs, metrics and plots. An interrupted fit restarts that seed. For a clean replicate, copy the top-level scripts, requirements and vendor directory to an empty directory and run there. Never mix modified configurations with old files. Cohort definitions and seeds are versioned directly in generate.py, control.py, repeats.py and offgrid.py. The main fit configuration is in train.py, models.py and archive/scripts/fit.sh. Set thread limits before importing numerical libraries. Six simulator workers and up to four training processes were used. The original interactive schedule overlapped some stages. Timing logs will differ.
 
 ## Artifact map
 
@@ -65,4 +65,4 @@ During verification, inspection of HNN drives.py showed seed plus drive-cell off
 
 ## Distribution
 
-The local Git bundle can be cloned with `git clone NeuroOperator.bundle study`. SHA256SUMS covers code, documents, vendor archive, corrected data and results, and the historical run. Verify from the clone with `sha256sum -c SHA256SUMS`. The interactive scheduling scratch script under initial/ is retained as provenance only. Use run.sh for reproduction. Optional document export with Pandoc uses bash publish.sh. The research document combines REPORT.md, METHODS.md and REVIEW.md. Its numerical narrative is static and describes this archived snapshot.
+The local Git bundle can be cloned with `git clone NeuroOperator.bundle study`. SHA256SUMS covers code, documents, vendor archive, corrected data and results, and the historical run. Verify from the clone with `sha256sum -c SHA256SUMS`. The interactive scheduling scratch script under initial/ is retained as provenance only. Use run.sh for reproduction. Optional document export with Pandoc uses bash archive/scripts/publish.sh. The research document combines REPORT.md, METHODS.md and REVIEW.md. Its numerical narrative is static and describes this archived snapshot.

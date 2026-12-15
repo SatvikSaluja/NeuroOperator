@@ -1,6 +1,6 @@
 # Literature and transfer audit
 
-This update supplements the [Phase I matrix](../REVIEW.md). Searches covered HNN dipole surrogates, population current and LFP predictors, event-conditioned operators, neural electrophysiology, stochastic supervision, inverse problems and recent work by the named researchers. Findings below distinguish full methods inspected from adjacent work located. This was a targeted search through December 2026, not a systematic review.
+This update supplements the [Phase I matrix](../docs/REVIEW.md). Searches covered HNN dipole surrogates, population current and LFP predictors, event-conditioned operators, neural electrophysiology, stochastic supervision, inverse problems and recent work by the named researchers. Findings below distinguish full methods inspected from adjacent work located. This was a targeted search through December 2026, not a systematic review.
 
 ## What transferred
 

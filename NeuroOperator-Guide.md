@@ -1,6 +1,6 @@
 # NeuroOperator | From cortical events to mechanistic inference
 
-A guide to five experimental phases • Independent computational study • Results snapshot efa3cb9
+A guide to five experimental phases • Independent computational study • Results snapshot 5cc069d
 
 ## The answer in one experiment
 
@@ -93,7 +93,7 @@ The same hybrid scored 0.00676 with unseen timing, 0.01005 under gain extrapolat
 
 ## Cost and the meaning of fidelity
 
-![Orange marks net-suffix neural corrections. Teal highlights selected numerical solvers. Gray marks other comparisons. Timing uses 24 schedules.](NeuroOperator-cost.png)
+![Orange marks net-suffix neural corrections. Teal highlights selected numerical solvers. Gray marks other comparisons. Timing uses 24 schedules.](docs/NeuroOperator-cost.png)
 
 Warm single-schedule CPU timing used 24 schedules. Stock HNN took 499.9 ms. D20net took 33.9 ms, mid8net 49.0 ms, tight8net 53.7 ms, numerical p34 50.9 ms and the optimized grid reference 55.1 ms. The latter scored about 5.16 × 10⁻⁸. For high accuracy p34 was both faster and more accurate than tight8net. Against the optimized reference, tight8net speed was 1.028× with 95% interval [0.978, 1.078]. Most acceleration came from specializing the simulation. The comparisons include warm inference costs and exclude development, training and cold initialization.
 
@@ -130,7 +130,7 @@ The work connects operator learning, biophysical neuron modeling and cortical di
 - [Tolley and colleagues on biophysical simulation-based inference](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011108) connects Jones's cortical modeling to practical identifiability. Here a low-dimensional likelihood grid made posterior behavior and replay directly inspectable.
 - [Conformal operator prediction](https://arxiv.org/abs/2402.01960) informs the distinction between coverage and useful width. [Solver-in-the-loop](https://arxiv.org/abs/2007.00016) provides context for combining numerical dynamics and learned corrections.
 
-The source checkout has no configured Git remote. No public NeuroOperator URL was verified. The local Git bundle preserves versioned history. The results archive includes the original phase reports and tables. Large raw simulation caches, external environments and untracked model files are separate from Git history.
+[Public repository](https://github.com/SatvikSaluja/NeuroOperator) · [Phase V results](phase5/results/) · [Experimental protocol](phase5/PROTOCOL.md). Large raw simulation caches and untracked checkpoints are separate from the public repository.
 
 ## Appendix | All Phase V forward methods
 

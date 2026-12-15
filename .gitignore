@@ -4,3 +4,6 @@ __pycache__/
 *.tmp
 *.partial.npz
 *.bundle
+archive/exports/NeuroOperator-Guide.*
+archive/exports/NeuroOperator-results.zip
+archive/exports/Faculty.pdf

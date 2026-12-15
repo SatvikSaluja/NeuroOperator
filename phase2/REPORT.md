@@ -10,7 +10,7 @@ We added 2,198 HNN-Core integrations and 47 trained networks to an existing stud
 
 A cortical simulator generates a particular trial. A model given only a nominal schedule can average over the unobserved trial. This creates two separate questions. How much response variation is predictable from the supplied information? How effectively does a fitted model exploit that information?
 
-The [Phase I study](../REPORT.md) used two gains in a 24-cell Jones circuit. We retained the simulator, parameters, split membership and all prior artifacts. The new intervention asks which details of exogenous events determine the aggregate waveform. The second question, motivated by NeuroTwinBench, is whether accurate response prediction preserves evidence about the circuit.
+The [Phase I study](../docs/REPORT.md) used two gains in a 24-cell Jones circuit. We retained the simulator, parameters, split membership and all prior artifacts. The new intervention asks which details of exogenous events determine the aggregate waveform. The second question, motivated by NeuroTwinBench, is whether accurate response prediction preserves evidence about the circuit.
 
 ## Related work and boundaries
 

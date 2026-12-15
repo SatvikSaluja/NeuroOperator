@@ -16,7 +16,7 @@ Li and Kovachki and colleagues developed shared operator weights across discreti
 
 The simulator produces two layer traces $Y=S(\theta,u,\epsilon)$, where $\theta=(a,b)$ scales incoming proximal AMPA and recurrent L5 basket-to-pyramidal GABA-A weights. Two time-dependent curves $u$ describe nominal event envelopes. Randomness $\epsilon$ determines cell-specific drive times. The network estimates $G(\theta,u)$ by layer-normalized squared error. A sum gives the aggregate. The best unrestricted squared-error predictor is the conditional mean. Its single-trial residual variance need not vanish.
 
-For sparse readings $z=HY+\eta$ with independent Gaussian noise, use a uniform prior on 64 gain pairs. At fixed seed the candidate log weights are $-\|z-HF_i\|^2/(2\sigma^2)$ up to a constant. Compare HNN and learned banks $F$ at the same candidates. The posterior mean estimates gains. The highest probability candidate is replayed using its stored HNN waveform. Continuous gradient estimates receive fresh HNN simulations. [Full methods](METHODS.md) specify masks, losses, schedules, timing, numerics and all evaluation criteria.
+For sparse readings $z=HY+\eta$ with independent Gaussian noise, use a uniform prior on 64 gain pairs. At fixed seed the candidate log weights are $-\|z-HF_i\|^2/(2\sigma^2)$ up to a constant. Compare HNN and learned banks $F$ at the same candidates. The posterior mean estimates gains. The highest probability candidate is replayed using its stored HNN waveform. Continuous gradient estimates receive fresh HNN simulations. [Full methods](../METHODS.md) specify masks, losses, schedules, timing, numerics and all evaluation criteria.
 
 ## Experimental setup
 
@@ -24,7 +24,7 @@ A four-run pilot on a 3 by 3 pyramidal mesh took 0.90–1.02 s per run. Lowering
 
 The randomized study used 256 training cases, 40 validation, 48 calibration and 48 independent-design ID cases. Each shift used 32 new settings. A paired seed cohort reused the 48 ID settings. We subsequently added six more repeats per case and a common-randomness control. Independent here refers to separate split designs. Cases within each Latin hypercube are stratified. Simulations used .025 ms steps. Models trained on 80 samples at 1 ms spacing. The fine test used 160 observations from the same underlying integration. Three optimization seeds per neural architecture shared the data. Scores below use ensemble means.
 
-An audit identified overlapping cell-level random streams within the first design. We regenerated affected simulations with separated seed ranges and refit all randomized models. We also standardized validation selection to aggregate relative error. The original FNO ID error was .894 versus .890 for the MLP. The direction changed, and neither comparison clearly separated the methods. All subsequent results use the corrected design. This is an exploratory analysis. The [audit record](README.md) describes the retained first run.
+An audit identified overlapping cell-level random streams within the first design. We regenerated affected simulations with separated seed ranges and refit all randomized models. We also standardized validation selection to aggregate relative error. The original FNO ID error was .894 versus .890 for the MLP. The direction changed, and neither comparison clearly separated the methods. All subsequent results use the corrected design. This is an exploratory analysis. The [audit record](PHASE_I.md) describes the retained first run.
 
 ## Results
 
@@ -49,7 +49,7 @@ Mean aggregate relative L2 error, lower is better. A prediction identically zero
 
 The full FNO ID case-bootstrap interval was [.823, .887]. Its difference from ridge was −.028 [−.050, −.003], and from the MLP −.013 [−.030, .002]. **H1 failed the absolute accuracy gate.** H2 received conditional support. Compared with MLP, delayed-drive error decreased by .177 [decrease .089–.273] and double-pulse error by .226 [.162–.293]. Fine-grid advantage over interpolated MLP was unclear [−.029, .003]. DeepONet transferred poorly to shifted inputs despite a flexible output basis. High-gain relative error can fall when the denominator grows. These contrasts do not establish unrestricted extrapolation.
 
-![Forward error by regime and direct simulator inversion with case bootstrap intervals. Grid denotes exact prior support and off denotes continuous test gains.](figures/comparison.png)
+![Forward error by regime and direct simulator inversion with case bootstrap intervals. Grid denotes exact prior support and off denotes continuous test gains.](../figures/comparison.png)
 
 ### Ablations and failure diagnosis
 
@@ -65,7 +65,7 @@ The full randomized FNO had aggregate correlation .506, RMSE .00191 nA m, L2/3 r
 
 In the fixed control seven FNO predictions met the individual .25 error threshold. One missed peak time by over 2 ms. Case 8 scored .215 yet missed by 11 ms. This illustrates H3, with too few good cases to estimate failure prevalence reliably. No inference about population spike geometry follows from two dipoles.
 
-![Selected case 8, with nominal timing on the left and the common-seed control on the right.](figures/traces.png)
+![Selected case 8, with nominal timing on the left and the common-seed control on the right.](../figures/traces.png)
 
 ### H4 — Parameter recovery
 
@@ -86,13 +86,13 @@ Matched HNN off-grid MAE was .090 [.075, .107]. Excitation error was .043 and in
 
 In 10.9% of off-grid HNN posterior-mode replays, waveform error was below .25 while mean absolute gain error exceeded .15. This joint frequency counts all truth/noise combinations. The thresholds are descriptive. The deliberately selected grid pair below differs by .10 in excitation and .30 in inhibition. Its symmetric relative waveform distance was .123 at distal timing 52 ms and .094 at 32 ms. H4 is supported as a practical failure mode, without establishing structural nonidentifiability.
 
-![Closest separated pair on the first protocol. Labels show excitation and inhibition multipliers.](figures/ambiguity.png)
+![Closest separated pair on the first protocol. Labels show excitation and inhibition multipliers.](../figures/ambiguity.png)
 
 ### H5 — Uncertainty
 
 The validation-selected four-mode model achieved ID coverage .500, .813, .938 and .958 at nominal .50, .80, .90 and .95. Its 90% whole-curve radius .00916 nA m exceeded the median absolute peak .00692. Coverage was 30/32 for delayed drives, 32/32 for high gains, 25/32 for double pulses and 44/48 for fresh seeds. Retaining the least-disagreeing half increased ID error from .857 to .878. The full FNO covered 43/48 at .90, with half-retained risk .881 versus .855 overall. Fixed-seed FNO covered 48/48 with radius .00574. The ID coverage gate passed. Selective reliability and inverse calibration did not. This matters because a broad forward band gives no direct guarantee about likelihood ratios.
 
-![Empirical whole-curve coverage and selective risk for the validation-selected model.](figures/uncertainty.png)
+![Empirical whole-curve coverage and selective risk for the validation-selected model.](../figures/uncertainty.png)
 
 ### H6 — A simulator-only comparison of measurement choices
 
@@ -116,4 +116,4 @@ The next experiment should condition on actual event trains and compare against 
 
 ## References and evidence
 
-The [annotated references](REVIEW.md) include the operator, neuron, HNN, SBI, uncertainty and experimental design sources. [Methods](METHODS.md) and [repository guide](README.md) specify reproduction. Numerical sources include [forward results](out/forward.csv), [fixed control](out/fixed.csv), [inverse results](out/inverse.csv), [coverage](out/coverage.csv), [paired contrasts](out/statistics.txt) and [verification](out/verification.txt).
+The [annotated references](REVIEW.md) include the operator, neuron, HNN, SBI, uncertainty and experimental design sources. [Methods](../METHODS.md) and [repository guide](PHASE_I.md) specify reproduction. Numerical sources include [forward results](../out/forward.csv), [fixed control](../out/fixed.csv), [inverse results](../out/inverse.csv), [coverage](../out/coverage.csv), [paired contrasts](../out/statistics.txt) and [verification](../out/verification.txt).

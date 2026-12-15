@@ -7,6 +7,6 @@ bash setup.sh
 "$SIM" control.py simulate >out/control.log 2>&1
 "$SIM" offgrid.py >out/off.log 2>&1
 "$SIM" repeats.py >out/repeats.log 2>&1
-bash fit.sh
+bash archive/scripts/fit.sh
 "$ML" control.py fit >>out/control.log
-bash finish.sh
+bash archive/scripts/finish.sh
