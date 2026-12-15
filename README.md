@@ -22,4 +22,4 @@ bash verify.sh
 # Expected final line: Seed 11 FNO history and weights matched exactly
 ```
 
-[Illustrated study](NeuroOperator-Guide.md) · [Methods](METHODS.md) · [Results](phase5/results/forward.csv) · [Timings](phase5/results/timing.csv)
+[Interactive results](https://satviksaluja.github.io/NeuroOperator/) · [Illustrated study](NeuroOperator-Guide.md) · [Methods](METHODS.md) · [Results](phase5/results/forward.csv) · [Timings](phase5/results/timing.csv)
