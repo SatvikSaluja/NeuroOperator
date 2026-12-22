@@ -1,0 +1,42 @@
+{
+  "id": "morph-v1",
+  "seed": 62219,
+  "dt": 0.025,
+  "bin": 0.5,
+  "samples": 128,
+  "cells": [
+    "E",
+    "I"
+  ],
+  "stimuli": [
+    "step",
+    "ramp",
+    "noise",
+    "synaptic"
+  ],
+  "splits": {
+    "train": 48,
+    "validation": 12,
+    "test": 32,
+    "shift": 16
+  },
+  "seeds": [
+    11,
+    29,
+    67
+  ],
+  "models": [
+    "gru"
+  ],
+  "epochs": 40,
+  "batch": 32,
+  "width": 24,
+  "delay_bins": 4,
+  "coupling": [
+    0.007,
+    0.022
+  ],
+  "hours": 2,
+  "h": 0.04,
+  "per_cell": 16
+}
