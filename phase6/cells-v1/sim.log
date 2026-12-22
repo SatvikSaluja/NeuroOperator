@@ -1,0 +1,56 @@
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+pilot 0 0.030667196999957014 [48.20604413 36.22873691]
+pilot 1 0.029959448999989036 [ 47.93509078 -58.60468774]
+pilot 2 0.03461482399984561 [45.97797304 38.4507493 ]
+pilot 3 0.029042980999975043 [46.16435235 39.3800672 ]
+train 512
+validation 96
+calibration 96
+test 128
+novel 96
+pair 48
+sensitivity 32
+bank 12
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+pilot 0 0.02117313799999465 [48.20604413 36.22873691]
+pilot 1 0.01623587399990356 [ 47.93509078 -58.60468774]
+pilot 2 0.016934993999939252 [45.97797304 38.4507493 ]
+pilot 3 0.017977335999830757 [46.16435235 39.3800672 ]
+train 512
+validation 96
+calibration 96
+test 128
+novel 96
+pair 48
+sensitivity 32
+bank 12
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+pilot 0 0.01745533799999066 [48.20604413 36.22873691]
+pilot 1 0.016741649999858055 [ 47.93509078 -58.60468774]
+pilot 2 0.01592663199994604 [45.97797304 38.4507493 ]
+pilot 3 0.017021055999975943 [46.16435235 39.3800672 ]
+train 512
+validation 96
+calibration 96
+test 128
+novel 96
+pair 48
+sensitivity 32
+bank 12
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+pilot 0 0.016783471000053396 [48.20604413 36.22873691]
+pilot 1 0.016166954000027545 [ 47.93509078 -58.60468774]
+pilot 2 0.016388217999974586 [45.97797304 38.4507493 ]
+pilot 3 0.017022144999828015 [46.16435235 39.3800672 ]
+train 512
+validation 96
+calibration 96
+test 128
+novel 96
+pair 48
+sensitivity 32
+bank 12

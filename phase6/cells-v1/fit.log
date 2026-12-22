@@ -1,0 +1,70 @@
+0-fno-11-24-512-all 10.9 19.35
+0-deep-11-24-512-all 1.8 23.7
+0-tcn-11-24-512-all 12.7 15.95
+1-fno-11-24-512-all 8.6 16.68
+1-deep-11-24-512-all 1.6 20.5
+1-tcn-11-24-512-all 7.1 13.93
+0-gru-11-24-512-all 10.8 10.98
+1-gru-11-24-512-all 11.2 9.02
+0-fno-29-24-512-all 5.2 20.09
+0-deep-29-24-512-all 0.9 23.96
+0-tcn-29-24-512-all 7.1 15.58
+1-fno-29-24-512-all 4.9 16.82
+1-deep-29-24-512-all 0.9 20.71
+1-tcn-29-24-512-all 7.0 13.79
+0-gru-29-24-512-all 11.1 11.5
+1-gru-29-24-512-all 10.8 8.8
+0-fno-67-24-512-all 5.0 19.59
+0-deep-67-24-512-all 0.9 24.06
+0-tcn-67-24-512-all 6.9 15.39
+1-fno-67-24-512-all 5.2 16.43
+1-deep-67-24-512-all 0.9 20.48
+1-tcn-67-24-512-all 7.4 13.84
+0-gru-67-24-512-all 11.2 12.36
+1-gru-67-24-512-all 11.4 9.36
+0-fno-11-12-512-all 3.9 19.81
+0-fno-11-48-512-all 10.8 19.47
+1-fno-11-12-512-all 3.9 16.81
+1-fno-11-48-512-all 10.3 16.81
+0-fno-11-24-64-all 0.8 23.71
+0-fno-11-24-128-all 1.5 22.96
+0-fno-11-24-256-all 2.8 21.52
+1-fno-11-24-64-all 1.0 19.6
+1-fno-11-24-128-all 1.5 18.66
+1-fno-11-24-256-all 2.7 17.72
+0-fno-11-24-512-steps 1.4 17.03
+0-fno-11-24-512-no_noise 3.8 18.17
+0-fno-11-24-512-no_syn 3.9 19.57
+Traceback (most recent call last):
+  File "/home/satvik/Neurooperator/phase6/fit.py", line 102, in <module>
+    fit(q,tr,va)
+
+  File "/home/satvik/Neurooperator/phase6/fit.py", line 100, in main
+    for q in jobs:
+
+  File "/home/satvik/Neurooperator/phase6/base.py", line 45, in load
+    for i in range(cfg['splits']['train' if s=='deriv' else s]):
+                   ^^^^^^^^^^^^^^^^
+KeyError: 'deriv'
+Traceback (most recent call last):
+  File "/home/satvik/Neurooperator/phase6/fit.py", line 103, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/satvik/Neurooperator/phase6/fit.py", line 102, in main
+    fit(q,tr,va)
+  File "/home/satvik/Neurooperator/phase6/fit.py", line 64, in fit
+    f=file(q);s=torch.load(f,weights_only=True) if f.exists() else {}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/satvik/Learn/pop/lib/python3.12/site-packages/torch/serialization.py", line 1578, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if you trust the source of the checkpoint.
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy._core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy._core.multiarray.scalar])` or the `torch.serialization.safe_globals([numpy._core.multiarray.scalar])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+0-fno-11-24-512-derivative 13.9 19.23
+1-fno-11-24-512-steps 1.3 16.56
+1-fno-11-24-512-no_noise 3.8 16.46
+1-fno-11-24-512-no_syn 3.9 17.62
+1-fno-11-24-512-derivative 14.1 16.6

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroOperator · Closed-loop cell study</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;background:#f5f6f2;color:#16383f;margin:4% auto;max-width:960px;padding:0 5%}h1{font:normal clamp(36px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-1.2px;margin:12px 0}h2{font-size:23px}small{color:#156c69;letter-spacing:1px}p{max-width:780px}article{border-top:1px solid #b0c5c2;margin-top:34px;padding-top:15px}select,input{display:block;max-width:100%;padding:9px;border-radius:6px;background:white;color:inherit;border:1px solid #b0c5c2;font-size:15px}section{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}figure{margin:20px 0;background:white;border-radius:12px;padding:15px}svg,img{display:block;width:100%;height:auto}figcaption{font-size:15px}a{color:#075858}strong{color:#b13f17}
+</style>
+<small>NEUROOPERATOR &nbsp; / &nbsp; PHASE VI &nbsp; / &nbsp; SINGLE-CELL TRANSFER</small>
+<h1>Can individually trained neurons work together?</h1>
+<p>Compare predicted voltages with a NEURON simulation of a connected pair or a four-cell ring. Only the learned cells’ own predicted spikes drive feedback. Switch off their connections to see whether feedback helps.</p>
+<section><label>Model<select id="model"></select></label><label>Circuit<select id="circuit"><option value="pair">E–I pair</option><option value="four">Four-cell ring</option></select></label><label>Cell<select id="cell"></select></label><label>Schedule<select id="sample"></select></label></section>
+<figure><figcaption><b>━━ NEURON</b> &nbsp; <strong>━━ Learned feedback</strong> &nbsp; <label><input type="checkbox" id="ignore" style="display:inline"> Show disconnected prediction</label></figcaption>
+<svg viewBox="0 0 820 330" role="img" aria-label="NEURON and predicted membrane voltage"></svg>
+<div id="metrics" aria-live="polite"></div></figure>
+<p>All held-out circuit schedules are selectable. Voltages in mV are sampled every 0.5 ms. The time axis is in ms. E is a layer 2 pyramidal cell and I a basket cell. A sampled upward crossing of 0 mV triggers a delayed synaptic event. The chart shows seed SEED_PLACEHOLDER. The tables include all trained seeds.</p>
+<article><h2>Training size and circuit size</h2><img src="cells.png" alt="Learning curves and closed-loop error"><p><a href="composition.csv">Circuit errors</a> · <a href="effects.csv">Response changes</a> · <a href="performance.csv">Single-cell accuracy</a> · <a href="sensitivity.csv">Sensitivity</a> · <a href="recovery.csv">Recovery</a> · <a href="calibration.csv">Calibration</a></p></article>
+<article><h2>Does a frozen correction survive finer integration?</h2><p>This separate experiment reuses 64 cortical dipole schedules from Phase V. All four methods use integration, with the reference grid changing across the horizontal axis. Scaling the learned correction substantially improves transfer over leaving it unchanged.</p><img src="../transfer.png" alt="Errors across reference resolutions"></article>
+<script>
+const data=ARCHIVE_DATA;
+const [model,circuit,cell,sample]=document.querySelectorAll('select'),svg=document.querySelector('svg'),box=document.querySelector('#ignore');
+for(const m of ['gru','tcn'])if(data[m+'pair'])model.add(new Option(m.toUpperCase(),m));
+data[model.value+'pair'][0].forEach((_,i)=>sample.add(new Option(i+1,i)));
+function draw(){
+ const group=data[model.value+circuit.value];
+ if(cell.length!==group[0][0].length){cell.length=0;group[0][0].forEach((_,i)=>cell.add(new Option((i%2?'I':'E')+(1+Math.floor(i/2)),i)))}
+ const lines=group.map(a=>a[sample.value][cell.value]),X=i=>53+i*5.8,Y=v=>32+(60-v)*1.55;
+ let mark='';
+ for(const v of [-100,-50,0,50]) mark+='<path stroke="#ddd" d="M53 '+Y(v)+'h742"/><text x="8" y="'+(Y(v)+5)+'">'+v+'</text>';
+ for(let i=0;i<=128;i+=16)mark+='<text x="'+(X(i)-8)+'" y="310">'+i/2+'</text>';
+ for(const j of (box.checked?[2,0,1]:[0,1]))mark+='<polyline stroke="'+['#133c44','#be4e23','#9a9ab7'][j]+'" stroke-width="2.5" fill="none" points="'+lines[j].map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
+ svg.innerHTML=mark;
+ const rms=j=>Math.sqrt(lines[0].reduce((s,v,i)=>s+(v-lines[j][i])**2,0)/128).toFixed(2);
+ document.getElementById('metrics').textContent='Voltage RMSE with feedback '+rms(1)+' mV · without feedback '+rms(2)+' mV';
+}
+document.addEventListener('change',draw);draw();
+</script></html>
