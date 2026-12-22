@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Across integration grids · NeuroOperator</title>
+<style>
+body{margin:auto;max-width:900px;background:#fcfbf6;color:#122e38;font:17px/1.55 system-ui;padding:5vw}
+h1{font:clamp(36px,6vw,64px)/1.05 Georgia;margin:.4em 0}header,small{color:#42646a}
+header{letter-spacing:.15em;font-size:13px;font-weight:bold}p{max-width:72ch}select{font:inherit;background:white;color:#173844;padding:7px;border:1px solid #aac2c4;border-radius:6px;max-width:100%}
+nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}label{display:grid;gap:4px;font-size:15px}article{padding:18px;background:#eaf3f0;border-radius:10px}
+svg{width:100%;display:block;margin:10px auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #c7d4d3;padding:8px 0}td:first-child,th:first-child{text-align:left}a{color:#12665a}h2{font:30px Georgia}#caption{min-height:3em}
+@media(max-width:550px){td,th{font-size:13px}body{padding:16px}nav{gap:10px}}
+</style>
+<header>NEUROOPERATOR / 24-CELL CIRCUIT</header>
+<h1>Can a correction transfer to a finer simulation?</h1>
+<p>The neural models learned from 40 and 160 integration steps per millisecond. At each grid, a coarse solve runs at half the reference step count. All models predict the same 80 dipole samples.</p>
+<nav><label>Reference steps per ms<select id=grid><option>40</option><option>80</option><option>160</option><option selected>320</option></select></label>
+<label>Neural correction<select id=method><option value=clock>Clock as input</option><option value=scaled>Quadratic scaling</option><option value=blind>No clock</option></select></label>
+<label>Compare with<select id=ref><option>F20Scaled</option><option>Q2</option></select></label></nav>
+<article id=caption aria-live=polite></article>
+<h2>Every test schedule</h2>
+<small>Bar height shows log₂(neural error / comparison error). Green below zero favors the neural model. Rust above zero favors the comparison. Sorted by ratio.</small>
+<svg id=plot viewBox="0 0 800 250" role=img aria-label="Paired errors over 64 schedules"></svg>
+<label>Inspect schedule by ID<select id=which></select></label><p id=inspect></p>
+<table><thead><tr><th>Model</th><th>Mean error</th><th>95th pct.</th><th>ms / case</th></tr></thead><tbody id=rows></tbody></table>
+<p>Q2 is the uncorrected solver. F20Scaled adjusts numerical coefficients with the integration step. Mean error is aggregate relative L2, averaged over seeds after scoring. Time includes the coarse solve and amortized neural processing. Concurrent CPU workloads affect these estimates.</p>
+<p>Only clock as input versus F20Scaled at 320 was the primary comparison. Other intervals are descriptive. Reference waveforms come from HNN-Core simulations.</p>
+<a href="summary.csv">Metrics</a> · <a href="cases.csv">All cases</a> · <a href="plan.md">Protocol</a>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=x=>Number(x).toPrecision(4);
+for(let i=120;i<184;i++)el('which').add(new Option(i,i));
+function render(){
+const n=+el('grid').value,m=el('method').value,b=el('ref').value;
+let stats=data.paired.find(r=>r.grid==n&&r.model==m&&r.control==b);
+el('caption').textContent='The neural model has lower error on '+stats.wins+' of 64 schedules. Mean paired difference (neural minus '+b+') is '+fmt(stats.delta)+' with a 95% bootstrap interval of '+fmt(stats.low)+' to '+fmt(stats.high)+'.';
+let samples=data.cases.filter(r=>r.grid==n),a=samples.find(r=>r.index==el('which').value);
+el('inspect').textContent='Neural error '+fmt(a[m])+' · '+b+' error '+fmt(a[b])+'. The Q2 spike count '+(a.spike_count_diff?'differs from':'matches')+' the reference.';
+const ratio=r=>Math.log2(r[m]/r[b]), lim=Math.max(1,...samples.map(r=>Math.abs(ratio(r))));
+el('plot').innerHTML='<path d="M 0 125 H 800" stroke="#789"/>'+samples.sort((u,v)=>ratio(u)-ratio(v)).map((r,i)=>{
+let h=ratio(r)*118/lim;return '<rect x="'+(i*12.5+1)+'" y="'+(125-Math.max(0,h))+'" width="10" height="'+Math.max(.2,Math.abs(h))+'" fill="'+(h>0?'#b4502e':'#138173')+'" stroke="'+(r==a?'#102a36':'none')+'"><title>'+r.index+' · ratio '+fmt(r[m]/r[b])+'</title></rect>'}).join('');
+el('rows').innerHTML=data.summary.filter(r=>r.grid==n).map(r=>'<tr><td>'+r.model+'</td><td>'+fmt(r.mean)+'</td><td>'+fmt(r.p95)+'</td><td>'+(1000*r.seconds).toFixed(1)+'</td></tr>').join('');
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=render);render();
+</script></html>

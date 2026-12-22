@@ -1,6 +1,6 @@
 """Fixed-pulse control. Independent draws without centering on case-specific thresholds."""
 
-from base import root, sys, np, save, T, guard, load, cfg
+from base import T, cfg, guard, load, np, root, save, sys
 
 d = root / "onset-v1"
 
@@ -28,9 +28,12 @@ if __name__ == "__main__" and sys.argv[2] == "generate":
 
 
 def evaluate():
+    import csv
+
+    import torch
     from train2 import model
+
     from evaluate import forecast
-    import torch, csv
 
     torch.set_grad_enabled(False)
     tr = load("train")

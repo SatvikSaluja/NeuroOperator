@@ -2,8 +2,9 @@
 
 import csv
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 d = Path(__file__).parent / "rings-v1"
 with (d / "ring_case.csv").open() as f:
