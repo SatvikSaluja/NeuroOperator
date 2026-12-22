@@ -1,0 +1,22 @@
+{"utc": 1797973013.101053, "event": "generated", "split": "train", "n": 48}
+{"utc": 1797973019.832432, "event": "generated", "split": "validation", "n": 12}
+{"utc": 1797973038.9525476, "event": "generated", "split": "test", "n": 32}
+{"utc": 1797973052.1681962, "event": "generated", "split": "shift", "n": 16}
+{"utc": 1797973052.6719975, "event": "fit", "method": "blind", "seed": 29, "validation": 17.65028190612793, "seconds": 25.50170690699997}
+{"utc": 1797973053.2514102, "event": "fit", "method": "blind", "seed": 11, "validation": 17.472166061401367, "seconds": 26.028777573999832}
+{"utc": 1797973053.2885883, "event": "fit", "method": "blind", "seed": 67, "validation": 17.577865600585938, "seconds": 26.063109557999724}
+{"utc": 1797973076.703833, "event": "fit", "method": "physical", "seed": 29, "validation": 12.345946311950684, "seconds": 24.57954044899998}
+{"utc": 1797973077.3827717, "event": "fit", "method": "physical", "seed": 11, "validation": 11.826308250427246, "seconds": 24.684108840000135}
+{"utc": 1797973078.1565917, "event": "fit", "method": "physical", "seed": 67, "validation": 12.41494369506836, "seconds": 25.409362190999673}
+{"utc": 1797973100.591819, "event": "fit", "method": "probe", "seed": 29, "validation": 12.706241607666016, "seconds": 24.382590592999804}
+{"utc": 1797973101.0521755, "event": "fit", "method": "probe", "seed": 11, "validation": 12.742891311645508, "seconds": 24.164767010000105}
+{"utc": 1797973102.183873, "event": "fit", "method": "probe", "seed": 67, "validation": 13.190314292907715, "seconds": 24.513306016000115}
+{"utc": 1797973123.8829517, "event": "fit", "method": "proxy", "seed": 29, "validation": 14.568734169006348, "seconds": 23.820956954000394}
+{"utc": 1797973124.2721667, "event": "fit", "method": "proxy", "seed": 11, "validation": 13.802026748657227, "seconds": 23.74776084699988}
+{"utc": 1797973125.5431383, "event": "fit", "method": "proxy", "seed": 67, "validation": 14.333532333374023, "seconds": 23.88929631999963}
+{"utc": 1797973186.439137, "event": "morph_eval", "arms": ["blind", "physical", "probe", "proxy"]}
+{"utc": 1797973463.107054, "event": "generated", "split": "train", "n": 48}
+{"utc": 1797973463.4754937, "event": "generated", "split": "validation", "n": 12}
+{"utc": 1797973463.8717213, "event": "generated", "split": "test", "n": 32}
+{"utc": 1797973464.242133, "event": "generated", "split": "shift", "n": 16}
+{"utc": 1797973474.0675068, "event": "morph_eval", "arms": ["blind", "physical", "probe", "proxy"]}

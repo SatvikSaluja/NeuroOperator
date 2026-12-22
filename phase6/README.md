@@ -1,5 +1,7 @@
 # Phase VI | Composing learned cells
 
+[Follow-up experiments on spike prediction, cell profiles and eight-cell feedback](ROUND2.md)
+
 [Study and results](REPORT.md) · [Interactive viewer](cells-v1/index.html) · [Protocol](protocol.md)
 
 After the repository setup (bash install.sh on a clean Linux checkout), run `bash phase6/run.sh` from the repository root. The pipeline uses the existing NEURON and PyTorch environments, saves data and checkpoints in cells-v1 and resumes on the same command. For a new run copy config.json, change id and pass the new file as the first argument. Keep a separate ID when modifying scientific code. Runs are single-threaded with a two-hour default cap. Create phase6/STOP for a cooperative stop. The initial launch history is documented in [incident.md](cells-v1/incident.md).
