@@ -20,20 +20,46 @@ def file(i, n, which):
     return data / f"{which}-{i}-{n}.npz"
 
 
-def make(i, n, which):
-    f = file(i, n, which)
-    if f.exists():
+def make(i, n, which, variant="base"):
+    f = file(i, n, which if variant == "base" else which + "-" + variant)
+    if f.exists() and variant == "base":
         with np.load(f) as z:
             np.testing.assert_array_equal(z["p"], params[i])
         return
-    p = params[i]
+    p = params[i].copy()
+    if variant in ("Eplus", "Eminus", "Iplus", "Iminus"):
+        p[int(variant.startswith("I"))] += 0.04 if variant.endswith("plus") else -0.04
+    if f.exists():
+        with np.load(f) as z:
+            np.testing.assert_array_equal(z["p"], p)
+        return
+    drive = "swap" if variant == "swap" else "base"
     if which == "ref":
         from circuit import h, network
         from solver_inputs import external
 
         t = time.perf_counter()
         net = network(*p)
-        d = h.simulate_dipole(net, tstop=80, dt=1 / n, n_trials=1, verbose=False)[0]
+        from unittest.mock import patch
+
+        orig = type(net)._instantiate_drives
+
+        def assign(obj, tstop, n_trials):
+            orig(obj, tstop, n_trials)
+            events = external(p, drive)
+            for key, a, b in [("prox0", 0, 24), ("dist", 24, 45)]:
+                obj.external_drives[key]["events"][0][:] = [
+                    [float(x)] for x in events[a:b]
+                ]
+
+        from contextlib import nullcontext
+
+        with (
+            patch.object(type(net), "_instantiate_drives", assign)
+            if drive == "swap"
+            else nullcontext()
+        ):
+            d = h.simulate_dipole(net, tstop=80, dt=1 / n, n_trials=1, verbose=False)[0]
         y = np.stack([d.data[k][::n][:80] for k in ["L2", "L5"]])
         r = dict(y=y, seconds=time.perf_counter() - t)
         np.testing.assert_allclose(d.times[::n], np.arange(81), atol=1e-7, rtol=0)
@@ -41,7 +67,7 @@ def make(i, n, which):
         g = np.array(net.cell_response.spike_gids[0], int)
         np.testing.assert_array_equal(
             np.asarray(net.cell_response.spike_times[0])[g >= 24],
-            external(p, "base")[g[g >= 24] - 24],
+            external(p, drive)[g[g >= 24] - 24],
         )
         r["spikes"] = sum(g < 24)
     else:
@@ -56,7 +82,7 @@ def make(i, n, which):
         r = {}
         for k, o in [("q", dict(maximum=2, fixed=True, baskets=False)), ("f", opt)]:
             t = time.perf_counter()
-            a = integrate(p, lib="swift", ticks=n, **o)
+            a = integrate(p, lib="swift", ticks=n, v=drive, **o)
             r[k] = a["y"]
             r[k + "_s"] = time.perf_counter() - t
             r[k + "_count"] = sum(a["gids"] < 24)
