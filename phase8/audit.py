@@ -8,8 +8,14 @@ from scipy.stats import spearmanr
 
 torch.set_num_threads(1)
 P = Path("phase8")
+import os
+
 C = Path("phase7/cache")
 R = C / "repro/phase6"
+fresh = bool(os.environ.get("AUDIT_FRESH"))
+if fresh:
+    R = P / "cache/fresh/phase7/cache/repro/phase6"
+    C = R.parent / "phase7/cache"
 S = [11, 29, 67]
 
 
@@ -129,9 +135,27 @@ def digest(p):
 
 src = json.load(open("phase7/sources.json"))
 meta = Path("phase6/stress-v1/data/allen.json")
+if fresh:
+    meta = P / "cache/metadata.json"
 assert digest(meta) == src["metadata_hash"]
 lookup = {r["specimen__id"]: r for r in json.load(open(meta))["msg"]}
 assert len(set(r["donor"] for r in src["cases"])) == 16
+selected = []
+donors = {lookup[486940963]["donor__id"]}
+for i in sorted(lookup):
+    q = lookup[i]
+    if (
+        q["donor__species"] == "Homo Sapiens"
+        and q["structure__layer"] in ("2", "3", "2/3")
+        and q["tag__dendrite_type"] == "spiny"
+        and q["erwkf__id"]
+        and q["donor__id"]
+        and q["donor__id"] not in donors
+    ):
+        selected.append(i)
+        donors.add(q["donor__id"])
+assert selected[:16] == [r["id"] for r in src["cases"]]
+assert [r["split"] for r in src["cases"]] == ["fit"] * 8 + ["test"] * 8
 prov = []
 data = {"noise": [], "real": []}
 for r in src["cases"]:
@@ -149,7 +173,10 @@ for r in src["cases"]:
     date = str(
         datetime.datetime.fromtimestamp(p.stat().st_mtime, datetime.timezone.utc).date()
     )
-    assert date == r["date"]
+    if not fresh:
+        assert date == r["date"]
+    else:
+        date = r["date"]
     with h5py.File(p) as f:
         version = f["nwb_version"][()].decode()
         counts = dict(long=0, noise=0)

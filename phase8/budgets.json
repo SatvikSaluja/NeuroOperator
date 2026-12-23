@@ -1,0 +1,50 @@
+[
+  {
+    "model": "tune",
+    "seed": 11,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  },
+  {
+    "model": "tune",
+    "seed": 29,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  },
+  {
+    "model": "tune",
+    "seed": 67,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  },
+  {
+    "model": "scratch",
+    "seed": 11,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  },
+  {
+    "model": "scratch",
+    "seed": 29,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  },
+  {
+    "model": "scratch",
+    "seed": 67,
+    "updates": 300,
+    "lr": 0.002,
+    "exact_replay": true,
+    "parameters": 3841
+  }
+]
