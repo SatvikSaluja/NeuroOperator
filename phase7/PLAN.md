@@ -19,3 +19,6 @@ New L5 cases 32–63 of test generator, never used for fitting. Four matched fam
 
 ### Additional exploratory human noise transfer
 Registered after long-square results. All Noise 1/2 sweeps of original test donors only, no replacements. First stimulus after the test pulse (first nonzero bin after 1 second with absolute amplitude >0.1 pA). Use 8 ms preceding and 56 ms following, average current in half-ms bins and sample voltage at bin ends. No noise training. Apply the identical frozen seed and all step-fit arms as defined in A, intervals and thresholds unchanged. Compare F1 and voltage scores descriptively. Missing protocols preclude paired population conclusions. This is a distribution-shift check only.
+
+### Data correction before rerun
+Audit of all 15 omitted steps found matching 50 pA test pulses. The extractor checked the endpoint alone, allowing a short pulse to qualify. Require a continuous one-second plateau at the metadata amplitude plus the return edge. Assert no unparsed nonzero long squares. Repeat A and human screen with empty real-data checkpoints, unchanged models, budgets and selection rules. This restores the original all-step protocol. Initial incomplete results remain at commit fe80e37. These donors have been scored before, so this correction is not an independent replication.
