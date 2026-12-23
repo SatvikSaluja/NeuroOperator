@@ -1,16 +1,16 @@
 # NeuroOperator
 
-**When does more training data improve spike prediction?**
+**How much of a neural simulator’s accuracy carries over to recorded neurons?**
 
-On a simulated HNN-Core layer 5 pyramidal cell, increasing training diversity from 64 to 512 parameter profiles **hurt** prediction after 200 updates and **helped** after 2,400. The same pretrained GRU architecture and three seeds were used throughout.
+On 128 held-out HNN-Core L5 profiles, a recurrent surrogate reached **3.50 mV RMSE, 0.187 mean-removed relative error and 0.983 spike F1** (±1 ms). At the same 7,200 updates, the constant learning rate gave 6.30 mV. Cosine decay made the difference. [Three-seed results](phase9/long_scores.csv) · [Paired comparisons](phase9/long_pairs.csv)
 
-![Voltage and spike errors at both training budgets](phase8/depth.png)
+We tested transfer on [70 recordings](phase9/cells.csv) from Allen and two Patch-seq collections. The additional training reduced simulated voltage error by 4.12 mV. On recorded steps, mean RMSE went up slightly in each of seven groups. This follow-up was [exploratory](phase9/BRIDGE.md). [External comparisons](phase9/transfer_pairs.csv)
 
-On 128 new profiles with four input types each, longer training alone reduced voltage RMSE from **13.33 to 8.07 mV**. Adding more profiles at that budget reduced it further to **7.35 mV**. Mean-removed relative error fell from **0.699 to 0.385** overall. Spike F1 rose from **0.464 to 0.909** at ±1 ms.
+![Paired changes in accuracy and sensitivity to the measurement grid](phase9/transfer.png)
 
-[Preregistered design](phase8/DEPTH.md) · [Paired intervals](phase8/depth_pairs.csv) · [All seeds and inputs](phase8/depth_scores.csv) · [Three final models](phase8/l5_weights.pt)
+In ten Allen mouse L5 aspiny cells, sampling at 2 kHz retained **182 of 430** native 0 mV crossings. At 8 kHz it retained **424**. In ten human L5 spiny cells the 2 kHz grid retained all 124, yet the frozen surrogate missed every one. [Sampling audit](phase9/grid_summary.csv) · [Native spike scoring](phase9/sampling.csv)
 
-[Results and methods](phase8/) · [Claim ledger](phase8/CLAIMS.md) · [Failure catalogue](FAULTS.md) · [Independent audit](AUDIT_PHASE7.md)
+[New study and limitations](phase9/) · [Earlier training study](phase8/DEPTH.md) · [Evidence index](phase9/CLAIMS.md) · [Previous findings](phase8/CLAIMS.md)
 
 ## What the evidence supports
 
@@ -27,7 +27,7 @@ On 128 new profiles with four input types each, longer training alone reduced vo
 
 ## Limitations we found ourselves
 
-The human study used eight fitting and eight held-out donors. Both fitted GRUs missed all 38 observed spikes across 229 step onsets, despite RMSE of 4.60 mV after fine-tuning and 4.50 mV from scratch (centered relative errors .841 and .717). Spike F1 was zero at ±1 ms among evaluable donors. Only 56 ms after each step was scored. The corrected extraction reused previously evaluated donors.
+The earlier Phase 7 human study used eight fitting and eight held-out donors. Both fitted GRUs missed all 38 observed spikes across 229 step onsets, despite RMSE of 4.60 mV after fine-tuning and 4.50 mV from scratch (centered relative errors .841 and .717). Spike F1 was zero at ±1 ms among evaluable donors. Only 56 ms after each step was scored. The corrected extraction reused previously evaluated donors.
 
 These L5 profiles vary parameters within one cell template. The new results concern 64 ms single-cell simulations. The intervals resample parameter profiles and condition on three trained seeds. In the separate [scratch memory controls](phase8/replica_scores.csv), two of three seeds had zero spike F1 despite improved voltage RMSE. A sodium gain probe also decoded an explicit input from untrained states, and a [hidden-state intervention](phase8/switch_pairs.csv) failed to beat predicting no change.
 
@@ -37,7 +37,7 @@ The inverse grid was too coarse to resolve uncertainty. The state edit tests one
 
 ```bash
 bash install.sh
-bash phase8/reproduce_depth.sh  # new L5 experiments from locked inputs
-bash phase8/run.sh  # earlier studies
+bash phase9/external.sh  # downloads NWB recordings and evaluates frozen models
+bash phase9/replay.sh    # synthetic continuation from locked checkpoints
 # Compares regenerated tables with the archive. Timing varies by machine.
 ```
