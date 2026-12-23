@@ -1,0 +1,4 @@
+Phase 7 at f5cc3ff, fresh local clone, existing interpreters and compiled HNN
+22 CSVs plus cutoff exactly matched, see clone.csv.
+Phase 8, 2026-12-23, resumed from original binary arrays and checkpoints inside the Phase 7 clone
+13838 non-timing fields matched

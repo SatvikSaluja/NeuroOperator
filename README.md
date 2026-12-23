@@ -1,42 +1,33 @@
 # NeuroOperator
 
-**A model can lower voltage error while missing every spike.** We tested whether neural surrogates trained on simulated cortical cells transfer to human recordings, and where they fail in recurrent circuits.
+**Can a model read out a circuit parameter and still predict the wrong response to changing it?**
 
-## Human recordings
+Yes, in this HNN-Core experiment. A linear probe decoded sodium gain from trained recurrent states with mean held-out R² **.797**. An untrained GRU scored **.998**. Both networks received gain as an input. Editing the trained state to represent a larger gain predicted the voltage change less accurately than assuming no change, in all three seeds.
 
-Eight Allen donors for fitting, eight different donors for testing. On 229 held-out current steps, fine-tuning reduced voltage RMSE from 15.49 to 4.60 mV. The scratch GRU reached 4.50 mV. **Both fitted GRUs predicted zero of 38 observed spikes.**
+[Results and methods](phase8/) · [Claim ledger](phase8/CLAIMS.md) · [Failure catalogue](FAULTS.md) · [Independent audit](AUDIT_PHASE7.md)
 
-| Model | RMSE (mV) | Mean-removed relative error | Spike F1 (±1 ms) |
-|---|---:|---:|---:|
-| Frozen GRU | 15.49 | 2.911 | 0 |
-| Fine-tuned GRU | 4.60 | .841 | 0 |
-| Scratch GRU | 4.50 | .717 | 0 |
-| Spike-history GLM | 5.85 | 1.197 | .020 |
-| Leaky integrate-and-fire | 13.42 | 2.270 | .024 |
+## What the evidence supports
 
-These are exploratory results on spiny human L2/3 cells. Each window includes only 56 ms after onset. F1 excludes cells where both traces were silent. [Methods and intervals](phase7/) · [Claim sources](phase7/CLAIMS.md)
-
-## Where simulation transfers
-
-| Claim | Evidence |
+| Claim | Verdict |
 |---|---|
-| L5 training helps on new synthetic L5 gain profiles | Supported. RMSE fell from 32.27 to 12.95 mV. |
-| The composed model stays accurate at stronger coupling or over longer runs | Not supported. Quadrupling coupling doubled RMSE. The first window beyond training also failed. |
-| Simulation pretraining beats scratch training on these human steps | Not supported. |
-| Ensemble disagreement reliably warns of human voltage failures | Not supported. It missed all 17 fine-tuned failures above 10 mV. |
+| Training on L5 examples helps | Supported. Synthetic L5 RMSE fell from 32.51 to 13.79 mV. Centered relative error fell from 3.189 to .729. |
+| A universal coupling threshold predicts failure | Unsupported. The estimated crossing changed with the measurement window. |
+| Composition can save CPU time | Supported in a limited comparison. On six 128-cell schedules, 53–55 ms versus 347–353 ms for the coarse 10-step/ms solver. Finer solvers were more accurate. |
+| Composition improves gain recovery over the solver | Unsupported on the six inverse cases. |
+| Simulation pretraining improves human spike prediction | Unsupported in the exploratory Allen onset study. |
 
-[Ten failure modes and attempted fixes](FAULTS.md) · [Run Phase 7](phase7/run.sh)
+![CPU cost and voltage error by network size](phase8/cost.png)
 
-## Earlier dipole benchmark
+## Limitations we found ourselves
 
-![CPU speed versus dipole error](docs/pareto.png)
+The human study used eight fitting and eight held-out donors. Both fitted GRUs missed all 38 observed spikes across 229 step onsets, despite RMSE of 4.60 mV after fine-tuning and 4.50 mV from scratch (centered relative errors .841 and .717). Spike F1 was zero at ±1 ms among evaluable donors. Only 56 ms after each step was scored. The corrected extraction reused previously evaluated donors.
 
-On a separate 24-cell HNN-Core simulation benchmark, the numerical solver was faster and more accurate than the neural hybrid. [Results](https://satviksaluja.github.io/NeuroOperator/) · [Study guide](NeuroOperator-Guide.md) · [Methods](METHODS.md)
+The inverse grid was too coarse to resolve uncertainty. The state edit tests one direction, and its failure cannot establish what every model learns. [Reviewer checks](phase8/REVIEW.md) · [Human data](phase7/) · [Earlier dipole benchmark](https://satviksaluja.github.io/NeuroOperator/) · [Study guide](NeuroOperator-Guide.md)
 
-## Quickstart
+## Reproduce
 
 ```bash
 bash install.sh
-bash phase7/run.sh
-# Expected on the original environment: Phase 7 tables reproduced exactly.
+bash phase8/run.sh
+# Compares regenerated tables with the archive. Timing varies by machine.
 ```

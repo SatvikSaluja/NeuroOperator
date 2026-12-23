@@ -19,3 +19,11 @@ Ranked by damage if true, Dec 23. An early review allows fixes before the final 
 15. Many unadjusted intervals encourage false discoveries. Report families together.
 
 Use archived seeds 11/29/67, complete paired schedules, raw and centered errors, ±1 ms F1 when scoring timing, and bootstrap seed 803 throughout. For drift, compare sync to the paired no-sync reference. No architecture or checkpoint selection.
+
+## Outcomes of the five checks
+
+1. **Edit specificity failed.** In [all three seeds](edit_control.csv), changing the actual input from the start still increased delta RMSE over zero change by .197–.380 mV. Clamping after 16 ms increased it by .339–.497. A failed edit alone would not identify the cause.
+2. **Critical gain is unstable.** The same perturbation counted in 2, 4 and 8 ms windows produced crossings ≤1, 3.44 and 2.67. Only 78.75% of original-width bootstrap samples crossed. The [intervals](bins.csv) condition on a crossing. No general gain law.
+3. **Grid collapse confirmed.** [Local sensitivities](sensitivity.csv) yield mean E/I solver widths .0059/.0085 with both populations observed, far below the .075 grid. Local widths are linearized diagnostics, not validated posterior intervals.
+4. **Sampling loss did not explain the onset result.** [Native recount](native.csv) found 38 early spikes in aggregate, the same as downsampling, but 536 over full steps. The original test covers the onset alone.
+5. **Restricted speed advantage survived.** [Interleaved timing](reclock.csv) on six 128-cell schedules gave 53–55 ms vs 347–353 ms. Each paired RMSE interval was below zero against the 10-step solver. Finer solvers remain more accurate. Six schedules do not establish a scaling law.

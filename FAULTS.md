@@ -83,3 +83,17 @@ Each case below identifies a row or group in a reproducible table. Run `bash pha
 - **Hypothesis.** Shared bias makes the ensemble confidently wrong.
 - **Falsifier.** Check detection across shifted settings with the cutoff locked. The sharp drop on human data supports a blind spot, but cannot isolate shared bias from signal scale or aggregation.
 - **Fix.** Flagging every prediction catches every failure but falsely flags 212/229 fine-tuned human sweeps. The locked detector avoids those false alarms and misses all failures. [Separate grid calibration](phase7/grid-risk.csv) caught 16/21 clock failures at 40 and 0/4 at 80 steps/ms. No deployment guarantee follows.
+
+## Phase 8 follow-up
+
+[Audit of the ten original cases](AUDIT_PHASE7.md) · [Protocols](phase8/PREREGISTRATION.md) · [Full results](phase8/README.md)
+
+| Earlier fault | Later check |
+|---|---|
+| Cell type and input family | [L5 adaptation](phase8/coverage.csv) reduced RMSE but no tested profile count reached both targets. [History controls](phase8/cell_pairs.csv) favored somatic over dendritic observations. [Human stratification](phase8/outside.csv) localized much of the frozen mismatch to early firing at higher currents. |
+| Strong coupling | [Alternative time bins](phase8/bins.csv) rejected a stable critical gain. [Three attempted fixes](phase8/boundary.csv) left the first failure at 3×. |
+| Drift | [Removing large events](phase8/drift.csv) left the first failing window at 64–96 ms. [Periodic replay](phase8/sync.csv) every 32 ms helped modestly and cost more than the solver. |
+| Threshold and spike timing | [Onset sweep](phase8/onset.csv) shows low F1 close to threshold even after L5 adaptation. [First-latency supervision](phase8/latency_pair.csv) worsened waveform RMSE. |
+| Offsets, extrapolation and resolution | Phase 7 results reproduced. No new claims of broader transfer. |
+| Uncertainty | [Triggered fallback](phase8/cost.csv) improved average accuracy at a cost. The [inverse grid](phase8/recover.csv) understated uncertainty relative to [local sensitivity widths](phase8/sensitivity.csv). |
+| New failure of mechanistic interpretation | In [the sodium edit](phase8/edits.csv), predicting no change beat editing the probe direction. A directly supplied parameter is decodable in [random features](phase8/probes.csv). The intervention also failed when [the true input was changed](phase8/edit_control.csv). |
