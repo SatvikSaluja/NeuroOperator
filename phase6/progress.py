@@ -1,0 +1,55 @@
+"""Read only. Run from any directory with Python 3 on Linux."""
+
+from pathlib import Path
+from collections import Counter
+from datetime import datetime, timezone
+import csv
+
+root = Path(__file__).resolve().parent
+print(datetime.now(timezone.utc).isoformat(timespec="seconds"))
+for key, splits, fits, forecast in [
+    ("count-v1", dict(count=384, uniform=384, mixedring=256, timing=512), 12, 36),
+    ("scale-v1", dict(pair=1536, ring=128, cal=128, shift=128), 24, 21),
+]:
+    d = root / key
+    n = Counter(p.stem.split("-")[0] for p in (d / "data").glob("*.npz"))
+    models = d / "models"
+    print(key, " ".join(f"{k} {n[k]}/{size}" for k, size in splits.items()))
+    pattern = "double-*.npz" if key == "count-v1" else "*.npz"
+    print(
+        " fits",
+        len(list(models.glob("*.pt"))),
+        "/",
+        fits,
+        " forecasts",
+        len(list(models.glob(pattern))),
+        "/",
+        forecast,
+    )
+    if (d / "paired.csv").exists():
+        with (d / "paired.csv").open() as f:
+            for row in csv.DictReader(f):
+                if row["primary"] == "1":
+                    print(
+                        " primary",
+                        row["arm"],
+                        "minus",
+                        row["control"],
+                        *[round(float(row[k]), 4) for k in ["delta", "low", "high"]],
+                    )
+    for file in d.glob("*.log"):
+        if "Traceback" in file.read_text() and "failure" not in file.name:
+            print(" review", file)
+print("Current Python workers")
+for p in Path("/proc").glob("[0-9]*/cmdline"):
+    try:
+        cmd = p.read_bytes().decode(errors="ignore").split("\0")
+    except OSError:
+        continue
+    if (
+        len(cmd) > 1
+        and "python" in cmd[0]
+        and cmd[1].startswith("phase6/")
+        and not cmd[1].endswith("progress.py")
+    ):
+        print(p.parent.name, *cmd[1:])

@@ -75,7 +75,7 @@ def scores(a, b):
 
 
 def forecast(m, x, p):
-    return (m(features(x, p)).numpy() * 30.0 - 65).astype(float)
+    return (m(features(x, p, dtype=next(m.parameters()).dtype)).numpy() * 30.0 - 65).astype(float)
 
 
 def compose(ms, d):

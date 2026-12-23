@@ -9,7 +9,7 @@ torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
 
-def features(x, p):
+def features(x, p, dtype=torch.float32):
     # Known inputs only. Unit-peak double exponential receptor kernel.
     g = np.stack([[kernel(row) for row in u[1:]] for u in x])
     return torch.tensor(
@@ -22,7 +22,7 @@ def features(x, p):
             ],
             1,
         ),
-        dtype=torch.float32,
+        dtype=dtype,
     )
 
 

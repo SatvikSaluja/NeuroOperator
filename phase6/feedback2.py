@@ -13,7 +13,9 @@ def integrate(ms, raw, p, verify=False, audit=None):
     x = raw.copy()
     b, n = x.shape[:2]
     assert n % 2 == 0
-    z = features(x.reshape(-1, 3, T), p.reshape(-1, 4)).reshape(b, n, 8, T)
+    z = features(
+        x.reshape(-1, 3, T), p.reshape(-1, 4), dtype=next(ms[0].parameters()).dtype
+    ).reshape(b, n, 8, T)
     h = [None, None]
     impulse = kernel(np.eye(1, T)[0])
     y = np.empty((b, n, T))

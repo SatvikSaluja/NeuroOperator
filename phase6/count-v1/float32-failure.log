@@ -1,0 +1,38 @@
+standard solo 11
+standard solo 29
+standard solo 67
+standard donor 11
+standard donor 29
+Traceback (most recent call last):
+  File "/home/satvik/Neurooperator/phase6/count_score.py", line 100, in <module>
+    evaluate()
+  File "/home/satvik/Learn/pop/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/satvik/Neurooperator/phase6/count_score.py", line 39, in evaluate
+    pred.append(fb.integrate(ms, x[s], p[s], True, audits))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/satvik/Learn/pop/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/satvik/Neurooperator/phase6/feedback2.py", line 52, in integrate
+    np.testing.assert_allclose(y[:, j], replay, atol=0.01, rtol=0)
+  File "/home/satvik/Learn/pop/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/home/satvik/Learn/pop/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=0.01
+
+Mismatched elements: 2 / 8192 (0.0244%)
+Mismatch at indices:
+ [33, 81]: -43.87083435058594 (ACTUAL), -43.85972595214844 (DESIRED)
+ [33, 82]: -52.55416488647461 (ACTUAL), -52.5429573059082 (DESIRED)
+Max absolute difference among violations: 0.01120758
+Max relative difference among violations: 0.00025327
+ ACTUAL: array([[-61.715191, -66.087479, -69.814926, ..., -72.618195, -72.617584,
+        -72.604736],
+       [-60.466686, -63.762966, -67.374222, ..., -78.39666 , -78.394623,...
+ DESIRED: array([[-61.715191, -66.087479, -69.814926, ..., -72.618187, -72.617584,
+        -72.604736],
+       [-60.466686, -63.762966, -67.374222, ..., -78.39666 , -78.394623,...
