@@ -51,7 +51,7 @@ def penalty(s):
 
 
 @torch.no_grad()
-def simulate(m, x, p, b, delay):
+def simulate(m, x, p, b, delay, raw=False):
     z = pack(x, p, torch.float64)
     a = rollout(m, z, p, b, delay)
     t, n = np.divmod(spikes(a).transpose(0, 2, 1).reshape(len(a), -1).argmax(1), 16)
@@ -65,6 +65,8 @@ def simulate(m, x, p, b, delay):
                 u[i, :, 1 + n[i] % 2, j] = sign * b[i, n[i]]
     v = forecast(m, x + u, p, b, delay)
     diff = spikes(v) != spikes(a)
+    if raw:
+        return diff, t + delay
     counts = []
     ranks = []
     for i, j in enumerate(t + delay):
@@ -96,89 +98,94 @@ def crossing(vals):
     return np.nan
 
 
-rows = []
-curves = []
-bounds = []
-predictions = {}
-for s in seeds:
-    penalty(s)
-for setting in [
-    "base",
-    "low",
-    "high",
-    "short",
-    "long",
-    "few",
-    "many",
-    "mixed",
-    "jitter",
-    "rollout",
-    "penalty",
-]:
-    arm = setting if setting in ["mixed", "jitter", "rollout", "penalty"] else "frozen"
-    d = stack("fb" + (setting if arm == "frozen" else "base"), 12)
-    repeat = lambda k: np.repeat(d[k], 6, axis=0)
-    x, p = repeat("x"), repeat("p")
-    b = repeat("m") * np.tile(gains, 12)[:, None, None]
-    results = []
+if __name__ == "__main__":
+    rows = []
+    curves = []
+    bounds = []
+    predictions = {}
     for s in seeds:
-        check()
-        f = C / f"gain{setting}{s}.npz"
-        if not f.exists():
-            a, c, r, h, t = simulate(model(arm, s), x, p, b, int(d["delay"][0]))
-            save(f, lambda w: np.savez_compressed(w, a=a, c=c, r=r, h=h, t=t))
-        results.append(dict(np.load(f)))
-    a, c, r, h = [
-        np.stack([v[k].reshape(12, 6, *v[k].shape[1:]) for v in results])
-        for k in ["a", "c", "r", "h"]
-    ]
-    predictions[setting] = a
-    baseline = "mixed" if arm != "frozen" else "base"
-    slopes = []
-    fail = []
-    for i, g in enumerate(gains):
-        y = d["y"][:, i]
-        for j, s in enumerate(seeds):
-            rows.append(
+        penalty(s)
+    for setting in [
+        "base",
+        "low",
+        "high",
+        "short",
+        "long",
+        "few",
+        "many",
+        "mixed",
+        "jitter",
+        "rollout",
+        "penalty",
+    ]:
+        arm = (
+            setting
+            if setting in ["mixed", "jitter", "rollout", "penalty"]
+            else "frozen"
+        )
+        d = stack("fb" + (setting if arm == "frozen" else "base"), 12)
+        repeat = lambda k: np.repeat(d[k], 6, axis=0)
+        x, p = repeat("x"), repeat("p")
+        b = repeat("m") * np.tile(gains, 12)[:, None, None]
+        results = []
+        for s in seeds:
+            check()
+            f = C / f"gain{setting}{s}.npz"
+            if not f.exists():
+                a, c, r, h, t = simulate(model(arm, s), x, p, b, int(d["delay"][0]))
+                save(f, lambda w: np.savez_compressed(w, a=a, c=c, r=r, h=h, t=t))
+            results.append(dict(np.load(f)))
+        a, c, r, h = [
+            np.stack([v[k].reshape(12, 6, *v[k].shape[1:]) for v in results])
+            for k in ["a", "c", "r", "h"]
+        ]
+        predictions[setting] = a
+        baseline = "mixed" if arm != "frozen" else "base"
+        slopes = []
+        fail = []
+        for i, g in enumerate(gains):
+            y = d["y"][:, i]
+            for j, s in enumerate(seeds):
+                rows.append(
+                    dict(
+                        setting=setting,
+                        seed=s,
+                        gain=g,
+                        **score(a[j, :, i], y),
+                        response=slope(c[j, :, i].mean(0)),
+                        perturbed=h[j, :, i].sum(),
+                    )
+                )
+            counts = c[:, :, i].mean((0, 1))
+            shift = r[:, :, i].mean((0, 1))
+            slopes.append(slope(counts))
+            m = summary(setting, a[:, :, i], y, predictions[baseline][:, :, i])
+            fail.append(m["mV"] > 10 or m["F1"] < 0.90)
+            curves.append(
                 dict(
-                    setting=setting,
-                    seed=s,
                     gain=g,
-                    **score(a[j, :, i], y),
-                    response=slope(c[j, :, i].mean(0)),
-                    perturbed=h[j, :, i].sum(),
+                    **m,
+                    response=slopes[-1],
+                    **{f"bin{j}": v for j, v in enumerate(counts)},
+                    **{f"rank{j}": v for j, v in enumerate(shift)},
                 )
             )
-        counts = c[:, :, i].mean((0, 1))
-        shift = r[:, :, i].mean((0, 1))
-        slopes.append(slope(counts))
-        m = summary(setting, a[:, :, i], y, predictions[baseline][:, :, i])
-        fail.append(m["mV"] > 10 or m["F1"] < 0.90)
-        curves.append(
+        bounds.append(
             dict(
-                gain=g,
-                **m,
-                response=slopes[-1],
-                **{f"bin{j}": v for j, v in enumerate(counts)},
-                **{f"rank{j}": v for j, v in enumerate(shift)},
+                setting=setting,
+                predicted={
+                    "low": 3,
+                    "short": 3,
+                    "many": 3,
+                    "high": 4,
+                    "long": 4,
+                    "few": 4,
+                }.get(setting, 3.5),
+                crossing=crossing(slopes),
+                failure=next((g for g, f in zip(gains, fail) if f), np.nan),
             )
         )
-    bounds.append(
-        dict(
-            setting=setting,
-            predicted={
-                "low": 3,
-                "short": 3,
-                "many": 3,
-                "high": 4,
-                "long": 4,
-                "few": 4,
-            }.get(setting, 3.5),
-            crossing=crossing(slopes),
-            failure=next((g for g, f in zip(gains, fail) if f), np.nan),
-        )
-    )
-    print(bounds[-1], flush=True)
-write("feedback_seed", rows)
-write("gain", curves)
-write("boundary", bounds)
+        print(bounds[-1], flush=True)
+    write("feedback_seed", rows)
+    write("gain", curves)
+    write("boundary", bounds)
