@@ -38,6 +38,8 @@ def metrics(a, y, start=0, events=None):
     center = lambda v: v - v.mean(-1, keepdims=True)
     norm = rms(center(y))
     valid = norm > 1e-12
+    raw_norm = rms(y)
+    raw_valid = raw_norm > 0
     r = dict(
         mV=rms(e).mean(),
         relative=(rms(center(e))[valid] / norm[valid]).mean()
@@ -45,7 +47,7 @@ def metrics(a, y, start=0, events=None):
         else np.nan,
         constant=int(sum(~valid)),
         center_mV=rms(center(e)).mean(),
-        raw_relative=(rms(e) / rms(y)).mean(),
+        raw_relative=(rms(e) / raw_norm).mean() if raw_valid.all() else np.nan,
     )
     s, t = (spikes(a) if events is None else events)[:, start:], spikes(y)[:, start:]
     n = s.sum() + t.sum()

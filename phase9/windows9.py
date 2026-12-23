@@ -21,6 +21,11 @@ def require(ok, msg):
 def window(u, v, tag, dandi):
     rate = int(u["starting_time"].attrs["rate"])
     require(rate == v["starting_time"].attrs["rate"], "different rates")
+    a, b = (np.asarray(z["starting_time"][()]).item() for z in (u, v))
+    require(
+        (d and np.isnan(a) and np.isnan(b)) or abs(a - b) <= 1e-8,
+        "unmatched sweep clocks",
+    )
     i = u["data"][:].astype(float) * (1 if dandi else 1e12)
     y = v["data"][:].astype(float) * (1 if dandi else 1000)
     amp = count = np.nan
@@ -88,10 +93,20 @@ if __name__ == "__main__":
                 if d
                 else f["acquisition/timeseries"]
             )
+            if d:
+                require(
+                    len(vs) == len(f["acquisition"]), "duplicate voltage sweep numbers"
+                )
+                subject = f["general/subject/subject_id"].asstr()[()]
+                require(
+                    subject.replace("_", "-") == r["donor"].removeprefix("sub-"),
+                    "unexpected subject",
+                )
             seen = set()
             for k, u in f["stimulus/presentation"].items():
                 tag = "Long Square" if d else u["aibs_stimulus_name"][()].decode()
                 idx = int(u.attrs["sweep_number"]) if d else k
+                require(idx not in seen, "duplicate stimulus index")
                 seen.add(idx)
                 row = dict(
                     cell=key,

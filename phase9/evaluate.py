@@ -11,13 +11,11 @@ seeds = list(weights)
 assert seeds == [11, 29, 67]
 
 
-def responses(x, y, models=weights):
+def frozen_predictions(x, models=weights):
+    """Current-only interface. No recorded voltage, even at baseline."""
     inputs = np.zeros((len(x), 3, 128))
     inputs[:, 0] = x
     u = features(inputs, np.ones((len(x), 4)))
-    rest = np.broadcast_to(y[:, :16].mean(1, keepdims=True), y.shape)
-    yield "rest", 0, rest
-    yield "fixed", 0, np.full_like(y, -65)
     for s, state in models.items():
         model = Net("gru", 24).eval()
         model.load_state_dict(
@@ -26,6 +24,15 @@ def responses(x, y, models=weights):
         with torch.no_grad():
             h = model.blocks(model.lift(u).transpose(1, 2))[0]
             v = model.read(h.transpose(1, 2)).squeeze(1).numpy() * 30 - 65
+        yield s, v
+
+
+def responses(x, y, models=weights):
+    """Voltage only enters the explicitly labelled comparators."""
+    rest = np.broadcast_to(y[:, :16].mean(1, keepdims=True), y.shape)
+    yield "rest", 0, rest
+    yield "fixed", 0, np.full_like(y, -65)
+    for s, v in frozen_predictions(x, models):
         yield "frozen", s, v
         yield "offset", s, v + rest + 65
 

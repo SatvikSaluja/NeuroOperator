@@ -46,4 +46,6 @@ A separate within-cell diagnostic interpolated recorded responses at held-out cu
 
 ## Reproduce
 
+[Integrity audit](../integrity/) documents input and donor checks, remaining limits and the exact six-model continuation replay.
+
 From a full checkout after installation with h5py available to the ML interpreter, run `bash phase9/external.sh` for the locked recordings and `bash phase9/replay.sh` for the simulation continuation. Run `python phase9/figure.py` with Matplotlib for the figure. External downloads use several GB. Both scripts respect the Dec 29 2026 deadline for new runs. The synthetic replay restores initial checkpoints and original profiles. It does not reconstruct pretraining. The original training run required converting a NumPy learning-rate scalar to a Python float to reload the cosine optimizer state. The runner now stores it as a float. [Claim ledger](CLAIMS.md)

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 P = Path("phase9")
-C = P / "cache"
+from fetch9 import C
 rows = list(csv.DictReader(open(P / "scores.csv")))
 cells = list(csv.DictReader(open(P / "cells.csv")))
 assert len({r["donor"] for r in cells}) == len(cells)

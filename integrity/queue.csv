@@ -1,0 +1,9 @@
+split,planned,missing_40_base,mismatched
+train,8192,0,0
+random,2048,0,0
+val,256,0,0
+cal,192,0,0
+final,256,0,0
+timing,96,0,0
+extrap,96,0,0
+double,96,0,0

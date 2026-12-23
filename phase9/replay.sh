@@ -4,6 +4,10 @@ cd "$(dirname "$0")/.."
 source env.sh
 export SIM=$(realpath -s "$SIM") ML=$(realpath -s "$ML")
 root=$PWD
+sha256sum -c integrity/locked.sha256
+mkdir -p phase9/cache
+exec 9>phase9/cache/synthetic.lock
+flock -n 9 || exit 75
 work=$root/phase9/cache/replay
 mkdir -p "$work"/{phase6,phase7,phase8,phase9}
 for n in 6 7 8 9;do cp phase$n/*.py "$work/phase$n/"; done
@@ -24,3 +28,5 @@ bash phase9/long.sh
 cmp "$root/phase9/long_pairs.csv" phase9/long_pairs.csv
 diff <(cut -d, -f1-3,5- "$root/phase9/long_scores.csv") <(cut -d, -f1-3,5- phase9/long_scores.csv)
 echo 'All continuation scores and intervals matched excluding time.'
+cd "$root"
+"$ML" integrity/check_replay.py "$work"

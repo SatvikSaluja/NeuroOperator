@@ -1,0 +1,34 @@
+Local archive checks
+Scoring, one-to-one spike tolerance, baseline masking and input rejection passed.
+135 scores matched. 888 distinct gain vectors across checked splits.
+70 distinct donor identifiers. 9360 external scores matched.
+Archive checks passed with the documented fixed seeds, one flat window and absent DANDI clocks.
+Phase 7 independent audit
+25735 0 []
+Fresh continuation replay
+135 scores matched. 888 distinct gain vectors across checked splits.
+All continuation scores and intervals matched excluding time.
+Resume and final tensor checks
+135 scores matched. 888 distinct gain vectors across checked splits.
+All continuation scores and intervals matched excluding time.
+constant all three 7200-update states matched exactly
+cosine all three 7200-update states matched exactly
+External regeneration
+phase9/cells.csv: OK
+phase9/conditional.csv: OK
+phase9/conditional_summary.csv: OK
+phase9/count_summary.csv: OK
+phase9/counts.csv: OK
+phase9/diagnostics.csv: OK
+phase9/diagnostics_summary.csv: OK
+phase9/grid_cells.csv: OK
+phase9/grid_summary.csv: OK
+phase9/pairs.csv: OK
+phase9/sampling.csv: OK
+phase9/scores.csv: OK
+phase9/summary.csv: OK
+phase9/sweeps.csv: OK
+phase9/thresholds.csv: OK
+phase9/transfer.csv: OK
+phase9/transfer_pairs.csv: OK
+phase9/transfer_summary.csv: OK

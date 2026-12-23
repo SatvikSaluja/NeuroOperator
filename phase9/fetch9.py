@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 import json, subprocess, hashlib, datetime, concurrent.futures
 
 P = Path("phase9")
-C = P / "cache"
+C = Path(os.environ.get("NEURO_EXTERNAL_CACHE", P / "cache"))
 C.mkdir(exist_ok=True)
 
 

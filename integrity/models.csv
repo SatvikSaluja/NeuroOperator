@@ -1,0 +1,13 @@
+model,cohort,seed,traces,prediction_difference_mV,prefix_difference_mV,masked_target,external_target_swap
+constant-2400,long9,11,512,0.0,0,pass,pass
+constant-2400,depth,11,512,0.0,0,pass,pass
+constant-2400,long9,29,512,0.0,0,pass,pass
+constant-2400,depth,29,512,0.0,0,pass,pass
+constant-2400,long9,67,512,0.0,0,pass,pass
+constant-2400,depth,67,512,0.0,0,pass,pass
+constant-7200,long9,11,512,0.0,0,pass,pass
+constant-7200,long9,29,512,0.0,0,pass,pass
+constant-7200,long9,67,512,0.0,0,pass,pass
+cosine-7200,long9,11,512,0.0,0,pass,pass
+cosine-7200,long9,29,512,0.0,0,pass,pass
+cosine-7200,long9,67,512,0.0,0,pass,pass

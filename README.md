@@ -10,7 +10,7 @@ We tested transfer on [70 recordings](phase9/cells.csv) from Allen and two Patch
 
 In ten Allen mouse L5 aspiny cells, sampling at 2 kHz retained **182 of 430** native 0 mV crossings. At 8 kHz it retained **424**. In ten human L5 spiny cells the 2 kHz grid retained all 124, yet the frozen surrogate missed every one. [Sampling audit](phase9/grid_summary.csv) · [Native spike scoring](phase9/sampling.csv)
 
-[New study and limitations](phase9/) · [Earlier training study](phase8/DEPTH.md) · [Evidence index](phase9/CLAIMS.md) · [Previous findings](phase8/CLAIMS.md)
+[Integrity audit](integrity/) · [New study and limitations](phase9/) · [Earlier training study](phase8/DEPTH.md) · [Evidence index](phase9/CLAIMS.md) · [Previous findings](phase8/CLAIMS.md)
 
 ## What the evidence supports
 
