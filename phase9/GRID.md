@@ -1,0 +1,3 @@
+# Exploratory resolution audit • Dec 23
+
+Follow up the observed aspiny loss across every Allen donor and long step, 56 ms post-onset. Compare endpoint sampling at 1, 2, 4, 8, 16 kHz and all native samples at three fixed upward crossings (−20, −10 and 0 mV). Round endpoints to nearest native sample. Compare to that threshold's own native crossing train via ordered ±1 ms one-to-one matching. Report all rates, donor and pooled recall, hits, F1 and count. Describe ≥95% pooled event retention as adequate for that cohort and crossing rule only. No choice of model, labels or threshold. Explicitly a recording diagnostic, no voltage prediction. Keep all steps. Same deadline and power bounds.
