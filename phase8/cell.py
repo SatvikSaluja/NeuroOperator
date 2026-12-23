@@ -110,6 +110,14 @@ def fit(arm, s, data):
         y = batch[1]
         a, z = forward(m, arm, batch)
         loss = F.mse_loss(a, y)
+        if arm == "latency":
+            firing = y >= 65 / 30
+            has = firing.any(1)
+            if has.any():
+                target = (firing[has].int().argmax(1) + 1) / 128
+                survival = torch.cumprod(torch.sigmoid((65 - 30 * a[has]) / 4), 1)
+                expected = (1 + survival[:, :-1].sum(1)) / 128
+                loss = loss + F.mse_loss(expected, target)
         if arm == "aux":
             loss = loss + 0.2 * F.mse_loss(m.aux(z).squeeze(-1), batch[2])
         if arm in ["time", "count"]:
