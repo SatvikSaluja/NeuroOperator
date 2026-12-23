@@ -42,3 +42,22 @@ Supplying true incoming events to the same learned cells reduced scaled sparse R
 ## Reproduction
 
 Run `bash phase6/wiring.sh` after generating the long-v1 and long-v2 checkpoints. All 512 numerical trajectories passed exact independent event-list replay. The new graph implementations were checked against the original ring implementations. Each online forecast was replayed with the predicted incoming events, requiring identical spike bins and agreement within 0.000001 mV. The audit recomputes the primary contrast and hashes references, forecasts and model files. [Manifest](cache.sha256) · [Per-seed primary results](primary_seed.csv)
+
+## Why the earlier ring audit gave 7.93 mV
+
+The [earlier audit](../long-v1/README.md) used 2,304 updates on 256 schedules. The 5.74 mV ring control here uses 9,216 updates on 128 different schedules. On these same 128 schedules the 2,304 checkpoint scored 7.69 mV. The within-cohort improvement is 1.96 mV. The initial 7.93 to 7.69 difference is between samples. The separate [256-schedule continuation](../long-v2/paired.csv) gave 7.86 to 5.94 mV with those checkpoints.
+
+The quarter-weight rule was specified in the [plan](plan.md) before data generation (commit 1fed3fa). Four edges replace one and both source types are balanced, so dividing by four keeps summed nominal graph conductance at 0.232. Cell gains and incoming event rates can still change the realized drive.
+
+### Independent no-coupling and offset audit
+
+We reran the same GRUs on identical external stimuli and gain vectors with recurrent input disabled. Targets remain coupled. Recomputed disconnected predictions matched the saved baseline within 0.000001 mV. For each seed, pooled relative error divides the residual norm by the reference norm. Rest-relative subtracts the common initialization of −65 mV from both traces. Centered relative instead removes each trace's own temporal mean from both prediction and reference before forming the ratio. The latter removes constant prediction bias and differs from merely centering the denominator. Ratios below pool all cells before averaging the three seed results.
+
+| Graph | Online / disconnected RMSE (mV) | Online centered RMSE | Rest-relative | Centered relative, online / disconnected |
+|---|---:|---:|---:|---:|
+| Ring | 5.74 / 16.96 | 5.72 | .291 | .304 / .777 |
+| Rewired | 5.95 / 16.94 | 5.92 | .308 | .321 / .777 |
+| Sparse scaled | 5.72 / 12.62 | 5.70 | .279 | .291 / .585 |
+| Sparse full | 11.25 / 22.42 | 11.19 | .524 | .546 / .965 |
+
+[Raw offset audit](offsets.csv). Run `source env.sh && "$ML" phase6/offsets.py phase6/wiring.json` after the wiring study.

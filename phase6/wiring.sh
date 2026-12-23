@@ -11,3 +11,4 @@ for stage in 0 1;do timeout 600 "$SIM" phase6/wiring_data.py "$c" "$stage";done
 for updates in 9216 2304;do timeout 500 "$ML" phase6/wiring_score.py "$c" "$updates";done
 timeout 120 "$ML" phase6/wiring_eval.py "$c"
 timeout 120 "$ML" phase6/wiring_audit.py "$c"
+timeout 120 "$ML" phase6/offsets.py "$c"
