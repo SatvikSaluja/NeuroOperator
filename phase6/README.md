@@ -1,5 +1,7 @@
 # Phase VI | Composing learned cells
 
+[Event counts and timing](count-v1/README.md) · [16-cell scaling](scale-v1/plan.md) · [Calibration](scale-v1/reliability.md)
+
 [Training learned cells for feedback — two independent ring cohorts](feedback-v3/README.md)
 
 [Cross-resolution experiment](grid-v1/methods.md) · [Offline grid explorer](grid-v1/index.html)

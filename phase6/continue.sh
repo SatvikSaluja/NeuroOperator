@@ -10,3 +10,7 @@ bash phase6/scale.sh
 bash phase6/reliability_data.sh
 bash phase6/reliability.sh
 python3 phase6/progress.py
+source env.sh
+timeout 300 "$ML" phase6/duration.py phase6/scale.json
+"$ML" phase6/followup_checks.py
+bash phase6/delta.sh

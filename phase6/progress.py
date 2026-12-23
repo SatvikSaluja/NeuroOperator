@@ -8,8 +8,22 @@ import csv
 root = Path(__file__).resolve().parent
 print(datetime.now(timezone.utc).isoformat(timespec="seconds"))
 for key, splits, fits, forecast in [
-    ("count-v1", dict(count=384, uniform=384, mixedring=256, timing=512), 12, 36),
-    ("scale-v1", dict(pair=1536, ring=128, cal=128, shift=128), 24, 21),
+    (
+        "count-v1",
+        dict(
+            count=384,
+            uniform=384,
+            mixedring=256,
+            timing=512,
+            delay=256,
+            refinement=64,
+            fine320=64,
+        ),
+        12,
+        36,
+    ),
+    ("scale-v1", dict(pair=1536, ring=128, cal=128, shift=128), 36, 21),
+    ("delta-v1", dict(train=384, test=192, mixedring=96), 12, 9),
 ]:
     d = root / key
     n = Counter(p.stem.split("-")[0] for p in (d / "data").glob("*.npz"))

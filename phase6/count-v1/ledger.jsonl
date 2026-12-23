@@ -12,3 +12,5 @@
 {"utc": 1798000597.7266257, "event": "mixedring", "count": 256}
 {"utc": 1798000598.1393223, "event": "fit", "arm": "uniform", "cell": 0, "seed": 67, "seconds": 4.192204796999704, "train_rmse": 10.375300540219179}
 {"utc": 1798000602.4617348, "event": "fit", "arm": "uniform", "cell": 1, "seed": 67, "seconds": 4.320780789999844, "train_rmse": 7.998587219793538}
+{"utc": 1798000916.749277, "event": "timing", "count": 512}
+{"utc": 1798000995.1246843, "event": "delay", "count": 256}

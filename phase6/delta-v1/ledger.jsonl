@@ -1,0 +1,5 @@
+{"utc": 1798001214.645142, "event": "prepared", "group": "train"}
+{"utc": 1798001231.565985, "event": "fit", "seed": 11, "cell": 0, "arm": "plain", "seconds": 11.722420087000046}
+{"utc": 1798001234.2589319, "event": "prepared", "group": "test"}
+{"utc": 1798001240.9191413, "event": "fit", "seed": 11, "cell": 0, "arm": "difference", "seconds": 11.487140657000054}
+{"utc": 1798001252.5580769, "event": "fit", "seed": 11, "cell": 1, "arm": "plain", "seconds": 11.593380489000083}

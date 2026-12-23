@@ -21,7 +21,7 @@ Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/satvik/Learn/pop/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=0, atol=0.01
 
 Mismatched elements: 2 / 8192 (0.0244%)

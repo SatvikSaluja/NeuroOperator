@@ -14,3 +14,8 @@ timeout 360 "$ML" phase6/count_fit.py "$c"
 timeout 480 "$ML" phase6/count_score.py "$c"
 timeout 360 "$SIM" phase6/timing_data.py "$c"
 timeout 180 "$ML" phase6/timing_eval.py "$c"
+timeout 240 "$SIM" phase6/delay_data.py "$c"
+timeout 180 "$ML" phase6/delay_eval.py "$c"
+timeout 240 "$SIM" phase6/delay_grid.py "$c"
+timeout 60 "$ML" phase6/delay_plot.py
+timeout 300 "$SIM" phase6/refine320.py "$c"
