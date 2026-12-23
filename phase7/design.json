@@ -1,0 +1,1 @@
+{"id":"../phase7/cache","seed":73771,"samples":128,"bin":0.5,"dt":0.025,"delay_bins":4,"coupling":[0.007,0.022],"width":24,"splits":{"train":64,"cal":24,"test":32,"pair":32},"seeds":[11,29,67],"models":["gru"]}
