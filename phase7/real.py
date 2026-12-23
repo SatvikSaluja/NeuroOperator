@@ -26,7 +26,13 @@ def data(split):
 
 
 train, fit_ids, _ = data("fit")
-test, ids, keys = data("test")
+name = sys.argv[2]
+if name == "noise":
+    from noise import noise_data
+
+    test, ids, keys = noise_data(rows)
+else:
+    test, ids, keys = data("test")
 assert not set(fit_ids) & set(ids)
 x, p, y = test
 
@@ -91,9 +97,10 @@ def glm():
 
 
 def preds():
-    if sys.argv[2] == "nofit":
+    if name in ("nofit", "noise"):
         yield "frozen", 11, learn("real", train, test, 11, "frozen"), None
-        return
+        if name == "nofit":
+            return
     yield "LIF", 0, lif(), None
     for s, a, e in glm():
         yield "GLM", s, a, e
@@ -106,7 +113,11 @@ allrows = []
 curves = []
 for arm, s, a, ev in preds():
     events = spikes(a) if ev is None else ev
-    np.savez_compressed(C / f"real-{arm}-{s}.npz", a=a, events=events)
+    np.savez_compressed(
+        C / (("noise" if name == "noise" else "real") + f"-{arm}-{s}.npz"),
+        a=a,
+        events=events,
+    )
     for cell in np.unique(ids):
         ix = ids == cell
         allrows.append(
@@ -120,7 +131,9 @@ for arm, s, a, ev in preds():
                 seed=s,
                 cell=cell,
                 sweep=keys[i],
-                pA=x[i, 0, -1] * 1000,
+                pA=x[i, 0, 16:].mean() * 1000
+                if name == "noise"
+                else x[i, 0, -1] * 1000,
                 true=len(v),
                 pred=len(w),
                 trueHz=len(v) / 0.056,
