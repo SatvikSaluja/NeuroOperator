@@ -87,7 +87,11 @@ def learn(label, train, test, s, kind="tune"):
             )["weights"]
         )
     if kind != "frozen":
-        path = C / f"{label}-{kind}-{s}.pt"
+        path = (
+            C / f"{label}-{kind}-{s}-v2.pt"
+            if label == "real"
+            else C / f"{label}-{kind}-{s}.pt"
+        )
         opt = torch.optim.Adam(m.parameters(), lr=0.002)
         x, p, y = train
         z = features(x, p)

@@ -5,43 +5,52 @@ C = P / "cache"
 C.mkdir(exist_ok=True)
 src = P.parent / "phase6/stress-v1/data/allen.json"
 url = "https://api.brain-map.org/api/v2/data/query.json?criteria=model::ApiCellTypesSpecimenDetail,rma::options%5Bnum_rows%24eq%27all%27%5D"
-if not src.exists():
+if not src.exists() and not (P / "sources.json").exists():
     src = C / "allen.json"
     if not src.exists():
         subprocess.run(["curl", "-fsSL", url, "-o", src], check=True)
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-records = json.loads(src.read_text())["msg"]
-seen = {next(r["donor__id"] for r in records if r["specimen__id"] == 486940963)}
-cases = []
-for r in sorted(records, key=lambda r: r["specimen__id"]):
-    d = r["donor__id"]
-    if (
-        d in seen
-        or not d
-        or not r["erwkf__id"]
-        or r["donor__species"] != "Homo Sapiens"
-        or r["structure__layer"] not in ["2", "3", "2/3"]
-        or r["tag__dendrite_type"] != "spiny"
-    ):
-        continue
-    seen.add(d)
-    cases.append(
-        dict(
-            id=r["specimen__id"],
-            donor=d,
-            layer=r["structure__layer"],
-            split="fit" if len(cases) < 8 else "test",
-            url="https://api.brain-map.org/api/v2/well_known_file_download/"
-            + str(r["erwkf__id"]),
+
+
+def choose():
+    records = json.loads(src.read_text())["msg"]
+    seen = {next(r["donor__id"] for r in records if r["specimen__id"] == 486940963)}
+    cases = []
+    for r in sorted(records, key=lambda r: r["specimen__id"]):
+        d = r["donor__id"]
+        if (
+            d in seen
+            or not d
+            or not r["erwkf__id"]
+            or r["donor__species"] != "Homo Sapiens"
+            or r["structure__layer"] not in ["2", "3", "2/3"]
+            or r["tag__dendrite_type"] != "spiny"
+        ):
+            continue
+        seen.add(d)
+        cases.append(
+            dict(
+                id=r["specimen__id"],
+                donor=d,
+                layer=r["structure__layer"],
+                split="fit" if len(cases) < 8 else "test",
+                url="https://api.brain-map.org/api/v2/well_known_file_download/"
+                + str(r["erwkf__id"]),
+            )
         )
-    )
-    if len(cases) == 16:
-        break
+        if len(cases) == 16:
+            break
+    return cases
+
+
 manifest = P / "sources.json"
 if manifest.exists():
     old = json.loads(manifest.read_text())
-    assert old["metadata_hash"] == sha(src)
+    if src.exists():
+        assert old["metadata_hash"] == sha(src)
     cases = old["cases"]
+else:
+    cases = choose()
 
 
 def fetch(r):
@@ -83,6 +92,8 @@ def fetch(r):
 
 with concurrent.futures.ThreadPoolExecutor(2) as pool:
     list(pool.map(fetch, cases))
-manifest.write_text(
-    json.dumps(dict(metadata=url, metadata_hash=sha(src), cases=cases), indent=2) + "\n"
-)
+if not manifest.exists():
+    manifest.write_text(
+        json.dumps(dict(metadata=url, metadata_hash=sha(src), cases=cases), indent=2)
+        + "\n"
+    )

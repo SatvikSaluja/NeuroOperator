@@ -24,10 +24,10 @@ for r in json.loads((P / "sources.json").read_text())["cases"]:
             candidates = [
                 t
                 for t in starts
+                if np.ptp(i[t : t + rate]) < 0.01
                 if t + rate < len(i) and abs(i[t + rate] - i[t] + amp) < 0.01
             ]
-            if len(candidates) != 1:
-                continue
+            assert len(candidates) == 1, (r["id"], key, candidates)
             t = candidates[0]
             step = rate // 2000
             y = (
@@ -38,6 +38,7 @@ for r in json.loads((P / "sources.json").read_text())["cases"]:
             )
             assert len(y) == 128 and np.isfinite(y).all() and np.max(abs(y)) < 250
             data.append((amp, y, key))
+        assert len(data) == types["Long Square"]
         rows.append(
             dict(
                 cell=r["id"],
