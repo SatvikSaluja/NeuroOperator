@@ -1,29 +1,42 @@
 # NeuroOperator
 
-Can a model predict cortical activity accurately and still get the underlying biology wrong?
+**A model can lower voltage error while missing every spike.** We tested whether neural surrogates trained on simulated cortical cells transfer to human recordings, and where they fail in recurrent circuits.
 
-![Speed versus waveform error. The adaptive numerical solver was faster and more accurate than the best neural hybrid.](docs/pareto.png)
+## Human recordings
 
-We tested neural operators, numerical solvers and hybrids on a 24-cell [HNN-Core](https://github.com/jonescompneurolab/hnn-core) circuit. The teal line connects the best speed–accuracy trade-offs.
+Eight Allen donors for fitting, eight different donors for testing. On 229 held-out current steps, fine-tuning reduced voltage RMSE from 15.49 to 4.60 mV. The scratch GRU reached 4.50 mV. **Both fitted GRUs predicted zero of 38 observed spikes.**
 
-The best neural hybrid achieved **0.45% mean relative dipole error** across 256 held-out simulations and **9.3× speedup** over stock HNN-Core on 24 CPU timing cases. A specialized numerical solver achieved **0.024% error at 9.8×**.
+| Model | RMSE (mV) | Mean-removed relative error | Spike F1 (±1 ms) |
+|---|---:|---:|---:|
+| Frozen GRU | 15.49 | 2.911 | 0 |
+| Fine-tuned GRU | 4.60 | .841 | 0 |
+| Scratch GRU | 4.50 | .717 | 0 |
+| Spike-history GLM | 5.85 | 1.197 | .020 |
+| Leaky integrate-and-fire | 13.42 | 2.270 | .024 |
 
-## Limitations
+These are exploratory results on spiny human L2/3 cells. Each window includes only 56 ms after onset. F1 excludes cells where both traces were silent. [Methods and intervals](phase7/) · [Claim sources](phase7/CLAIMS.md)
 
-These results measure agreement with a fixed simulation grid in one small circuit. We haven't tested larger networks or human recordings. Even with near-perfect waveform predictions, inhibitory strength remained difficult to infer from sparse observations.
+## Where simulation transfers
 
-## Negative results
+| Claim | Evidence |
+|---|---|
+| L5 training helps on new synthetic L5 gain profiles | Supported. RMSE fell from 32.27 to 12.95 mV. |
+| The composed model stays accurate at stronger coupling or over longer runs | Not supported. Quadrupling coupling doubled RMSE. The first window beyond training also failed. |
+| Simulation pretraining beats scratch training on these human steps | Not supported. |
+| Ensemble disagreement reliably warns of human voltage failures | Not supported. It missed all 17 fine-tuned failures above 10 mV. |
 
-In a separate voltage study, [timing-sensitivity training](phase6/delta-v1/) increased ring error by 0.20 mV. [Mixed-strength training](phase6/stress-v1/) failed to extend the reliable coupling range. [L2 models failed on L5 cells and longer rollouts](phase6/check-v1/). On one unfitted human specimen, no predicted spikes matched within ±1 ms.
+[Ten failure modes and attempted fixes](FAULTS.md) · [Run Phase 7](phase7/run.sh)
+
+## Earlier dipole benchmark
+
+![CPU speed versus dipole error](docs/pareto.png)
+
+On a separate 24-cell HNN-Core simulation benchmark, the numerical solver was faster and more accurate than the neural hybrid. [Results](https://satviksaluja.github.io/NeuroOperator/) · [Study guide](NeuroOperator-Guide.md) · [Methods](METHODS.md)
 
 ## Quickstart
 
-Run the Phase I reproducibility check from the repository root on Linux x86-64 with Python 3.12, venv, make and a C/C++ compiler.
-
 ```bash
 bash install.sh
-bash verify.sh
-# Expected final line: Seed 11 FNO history and weights matched exactly
+bash phase7/run.sh
+# Expected on the original environment: Phase 7 tables reproduced exactly.
 ```
-
-[Interactive results](https://satviksaluja.github.io/NeuroOperator/) · [Illustrated study](NeuroOperator-Guide.md) · [Methods](METHODS.md) · [Results](phase5/results/forward.csv) · [Timings](phase5/results/timing.csv)
