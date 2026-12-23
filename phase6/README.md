@@ -1,5 +1,7 @@
 # Phase VI | Composing learned cells
 
+[Training learned cells for feedback — two independent ring cohorts](feedback-v3/README.md)
+
 [Cross-resolution experiment](grid-v1/methods.md) · [Offline grid explorer](grid-v1/index.html)
 
 [Follow-up experiments on spike prediction, cell profiles and eight-cell feedback](ROUND2.md)

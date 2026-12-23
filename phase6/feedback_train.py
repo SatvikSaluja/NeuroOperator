@@ -14,6 +14,10 @@ def checkpoint(c, a, s):
 
 
 def fit(seed):
+    if "donor" in sys.argv:
+        cfg["splits"]["donor"] = cfg["splits"]["pair"]
+        d = load("donor")
+        return optimize(seed, d, [("donor", d["x"], d["y"])])
     d = load("pair")
     shuffled = []
     for i in range(len(d["x"])):
@@ -22,16 +26,20 @@ def fit(seed):
                 z["x"], d["x"][i] + d["standard_in"][(i + 1) % len(d["x"])]
             )
             shuffled.append(z["y"])
+    return optimize(
+        seed,
+        d,
+        [
+            ("solo", d["x"], d["solo"]),
+            ("matched", d["x"] + d["standard_in"], d["standard"]),
+            ("shuffled", d["x"] + np.roll(d["standard_in"], -1, 0), np.stack(shuffled)),
+        ],
+    )
+
+
+def optimize(seed, d, batches):
     for c in range(2):
-        for a, raw, target in zip(
-            arms,
-            [
-                d["x"],
-                d["x"] + d["standard_in"],
-                d["x"] + np.roll(d["standard_in"], -1, 0),
-            ],
-            [d["solo"], d["standard"], np.stack(shuffled)],
-        ):
+        for a, raw, target in batches:
             f = checkpoint(c, a, seed)
             if f.exists():
                 continue

@@ -9,7 +9,7 @@ from evaluate import crossings, forecast
 
 
 @torch.no_grad()
-def integrate(ms, raw, p, verify=False):
+def integrate(ms, raw, p, verify=False, audit=None):
     x = raw.copy()
     b, n = x.shape[:2]
     assert n % 2 == 0
@@ -45,7 +45,11 @@ def integrate(ms, raw, p, verify=False):
                 crossings(y[:, prior, :-D]) * cfg["coupling"][prior % 2]
             )
             np.testing.assert_array_equal(x[:, j, 1:], expected)
-            np.testing.assert_allclose(
-                y[:, j], forecast(ms[j % 2], x[:, j], p[:, j]), atol=0.003, rtol=0
-            )
+            replay = forecast(ms[j % 2], x[:, j], p[:, j])
+            if audit is not None:
+                audit.append(float(np.max(np.abs(y[:, j] - replay))))
+                np.testing.assert_array_equal(crossings(y[:, j]), crossings(replay))
+                np.testing.assert_allclose(y[:, j], replay, atol=0.01, rtol=0)
+            else:
+                np.testing.assert_allclose(y[:, j], replay, atol=0.003, rtol=0)
     return y

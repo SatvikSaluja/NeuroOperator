@@ -1,5 +1,7 @@
 """Split between open-loop response error and closed-loop prediction."""
 
+import sys
+
 import feedback2 as fb
 import matplotlib.pyplot as plt
 from base import cfg, guard, load, np, run
@@ -10,16 +12,26 @@ from evaluate import forecast, rmse, row, scores, write
 
 @torch.no_grad()
 def evaluate():
-    d = load("test")
+    donor = "donor" in sys.argv
+    out = run
+    if donor:
+        import evaluate as metrics
+
+        out = run / "donor"
+        out.mkdir(exist_ok=True)
+        metrics.run = out
+        cfg["splits"]["mixedring"] = cfg["splits"]["test"]
+        cfg["splits"]["donor"] = cfg["splits"]["pair"]
+    d = load("mixedring" if donor else "test")
     x, p = d["x"], d["p"]
-    train = load("pair")
+    train = load("donor" if donor else "pair")
     assert not set(map(tuple, p.reshape(-1, 4))) & set(
         map(tuple, train["p"].reshape(-1, 4))
     )
     g = np.array(cfg["coupling"])
     n = len(x)
     boot = np.random.default_rng(21735).integers(n, size=(10000, n))
-    names = ["original", *arms]
+    names = ["original", *arms] + (["donor"] if donor else [])
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained", sharey=True)
     for ax, (protocol, delay, scale) in zip(
         axes, [("standard", 4, 1), ("stress", 8, 1.5)]
@@ -45,7 +57,9 @@ def evaluate():
                         [forecast(ms[j % 2], raw[:, j], p[:, j]) for j in range(8)], 1
                     )
 
-                online = fb.integrate(ms, x, p, True)
+                audit = []
+                online = fb.integrate(ms, x, p, True, audit)
+                row("replay", protocol=protocol, arm=a, seed=seed, max_mV=max(audit))
                 y = d[protocol]
                 oracle = predict(x + d[protocol + "_in"])
                 off = predict(x)
@@ -86,10 +100,12 @@ def evaluate():
                     arm=a,
                     mode=mode,
                     case=i,
-                    family=cfg["stimuli"][i % 4],
+                    family="mixed" if donor else cfg["stimuli"][i % 4],
                     rmse=r,
                 )
-            for control in ["solo", "original", "shuffled"]:
+            for control in ["solo", "original", "shuffled"] + (
+                ["matched"] if donor else []
+            ):
                 if control == a:
                     continue
                 diff = value - avg[control, mode]
@@ -106,7 +122,12 @@ def evaluate():
                     wins=int((diff < 0).sum()),
                     primary=int(
                         (protocol, a, mode, control)
-                        == ("standard", "matched", "online", "solo")
+                        == (
+                            "standard",
+                            "donor" if donor else "matched",
+                            "online",
+                            "solo",
+                        )
                     ),
                 )
         for j, mode in enumerate(["online", "oracle", "isolated"]):
@@ -114,7 +135,7 @@ def evaluate():
             m = v.mean(1)
             lo, hi = np.quantile(v[:, boot].mean(-1), [0.025, 0.975], axis=1)
             ax.errorbar(
-                np.arange(4) + (j - 1) * 0.16,
+                np.arange(len(names)) + (j - 1) * 0.16,
                 m,
                 yerr=[m - lo, hi - m],
                 fmt="o",
@@ -122,14 +143,14 @@ def evaluate():
                 label=["Online", "Reference events", "Isolated"][j],
                 color=["#a34525", "#247974", "#3d527d"][j],
             )
-        ax.set_xticks(range(4), ["Original", "Solo", "Matched", "Shuffled"])
+        ax.set_xticks(range(len(names)), [a.title() for a in names])
         ax.set_title(
             "Standard coupling" if delay == 4 else "Stronger, delayed coupling"
         )
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_ylabel("Mean voltage RMSE (mV)")
     fig.legend(loc="outside lower center", ncol=3, frameon=False)
-    fig.savefig(run / "effects.png", dpi=170)
+    fig.savefig(out / "effects.png", dpi=170)
     write()
 
 

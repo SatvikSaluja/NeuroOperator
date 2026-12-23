@@ -19,3 +19,11 @@
 {"utc": 1797998480.6190863, "event": "fit", "arm": "shuffled", "cell": 1, "seed": 29, "seconds": 4.445522858000004, "train_rmse": 8.097147461879526}
 {"utc": 1797998480.7706182, "event": "fit", "arm": "shuffled", "cell": 1, "seed": 11, "seconds": 4.470897726000004, "train_rmse": 7.981307149531621}
 {"utc": 1797998481.2152777, "event": "fit", "arm": "shuffled", "cell": 1, "seed": 67, "seconds": 4.598563408999979, "train_rmse": 7.853753314468736}
+{"utc": 1797998539.2577755, "event": "donor", "count": 384}
+{"utc": 1797998544.8787324, "event": "fit", "arm": "donor", "cell": 0, "seed": 29, "seconds": 2.7920280330000082, "train_rmse": 10.348210169826503}
+{"utc": 1797998544.9215994, "event": "fit", "arm": "donor", "cell": 0, "seed": 11, "seconds": 2.8131656959999987, "train_rmse": 10.748136555018366}
+{"utc": 1797998544.9867704, "event": "fit", "arm": "donor", "cell": 0, "seed": 67, "seconds": 2.82717825200001, "train_rmse": 10.780536171874889}
+{"utc": 1797998547.701569, "event": "mixedring", "count": 96}
+{"utc": 1797998548.3154552, "event": "fit", "arm": "donor", "cell": 1, "seed": 29, "seconds": 3.4355254210000226, "train_rmse": 8.317024595441458}
+{"utc": 1797998548.3358026, "event": "fit", "arm": "donor", "cell": 1, "seed": 67, "seconds": 3.3478834659999848, "train_rmse": 8.103287403315974}
+{"utc": 1797998548.3811557, "event": "fit", "arm": "donor", "cell": 1, "seed": 11, "seconds": 3.455766641999986, "train_rmse": 8.050021400158512}
