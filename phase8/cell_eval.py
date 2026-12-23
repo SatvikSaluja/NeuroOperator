@@ -147,3 +147,15 @@ else:
     write("patterns", groups)
     write("regression", reg)
     write("onset", threshold)
+if sys.argv[-1] != "curve":
+    pairs = []
+    for a, b in [
+        ("dend", "soma"),
+        ("short", "scratch"),
+        ("tag", "mixed"),
+        ("count", "time"),
+    ]:
+        x = err(preds[a], y) - err(preds[b], y)
+        delta, lo, hi = ci(x.reshape(3, 24, 4).mean((0, 2)))
+        pairs.append(dict(method=a, control=b, delta=delta, low=lo, high=hi))
+    write("cell_pairs", pairs)
