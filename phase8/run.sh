@@ -37,6 +37,10 @@ ml cell
 ml cell_eval curve
 ml cell_eval all
 ml latency
+ml matched context
+ml matched joint
+sim switch
+ml switch_eval
 ml probes
 ml edit_control
 ml feedback
