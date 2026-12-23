@@ -6,8 +6,14 @@ from time import perf_counter
 from base import cfg, guard, log, np, root, save
 from feedback_train import features, model, models, torch
 
+START = cfg.get("start_updates", 576)
+assert START in (576, 2304)
+PERIOD = START // 48
+
 
 def key(c, s, k):
+    if k == 2304 and START == 2304:
+        return root / f"long-v1/models/{c}-{s}-2304.pt"
     if k == 576:
         return root / f"scale-v1/models/matched1536-{c}-{s}.pt"
     return models / f"{c}-{s}-{k}.pt"
@@ -32,10 +38,10 @@ def train():
     data = inputs()
     for s in cfg["seeds"]:
         for c, (x, y) in enumerate(data):
-            if key(c, s, 2304).exists():
+            if key(c, s, 4 * START).exists():
                 continue
             f = models / f"last-{c}-{s}.pt"
-            state = torch.load(f if f.exists() else key(c, s, 576), weights_only=True)
+            state = torch.load(f if f.exists() else key(c, s, START), weights_only=True)
             m = model(c, "original", s).train()
             m.load_state_dict(state["weights"])
             opt = torch.optim.AdamW(m.parameters(), lr=0.0003)
@@ -49,14 +55,14 @@ def train():
                 elapsed = state["seconds"]
                 opt.load_state_dict(state["optimizer"])
                 torch.set_rng_state(state["rng"])
-            for i in range(epoch, 36):
+            for i in range(epoch, 3 * PERIOD):
                 guard()
                 bat = Path("/sys/class/power_supply/BAT1/capacity")
                 if bat.exists() and int(bat.read_text()) < 35:
                     raise RuntimeError("battery reserve")
                 start = perf_counter()
                 opt.param_groups[0]["lr"] = float(
-                    0.00003 + 0.00027 * (1 + np.cos(np.pi * i / 35)) / 2
+                    0.00003 + 0.00027 * (1 + np.cos(np.pi * i / (3 * PERIOD - 1))) / 2
                 )
                 loss = []
                 for j in torch.randperm(len(x)).split(32):
@@ -78,8 +84,8 @@ def train():
                     rng=torch.get_rng_state(),
                     optimizer=opt.state_dict(),
                 )
-                if i + 1 in (12, 36):
-                    steps = 576 + 48 * (i + 1)
+                if i + 1 in (PERIOD, 3 * PERIOD):
+                    steps = START + 48 * (i + 1)
                     save(key(c, s, steps), lambda w: torch.save(snap, w))
                     log("checkpoint", steps=steps, cell=c, seed=s, seconds=elapsed)
                 save(f, lambda w: torch.save(snap, w))

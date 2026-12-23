@@ -1,6 +1,6 @@
 from base import cfg, guard, load, np, save
 from feedback2 import integrate
-from long_fit import key, model, models, torch
+from long_fit import START, key, model, models, torch
 
 from evaluate import rmse, row, scores, write
 
@@ -10,7 +10,7 @@ def main():
     d = load("ring")
     n = len(d["x"])
     values = {}
-    for k in [576, 1152, 2304]:
+    for k in [START, 2 * START, 4 * START]:
         v = []
         for s in cfg["seeds"]:
             guard()
@@ -44,7 +44,7 @@ def main():
             print(k, s, flush=True)
         values[k] = np.mean(v, 0)
     boot = np.random.default_rng(7429).integers(n, size=(10000, n))
-    for k, b in [(2304, 576), (1152, 576), (2304, 1152)]:
+    for k, b in [(4 * START, START), (2 * START, START), (4 * START, 2 * START)]:
         gap = values[k] - values[b]
         lo, hi = np.quantile(gap[boot].mean(1), [0.025, 0.975])
         row(
@@ -57,7 +57,7 @@ def main():
             low=lo,
             high=hi,
             wins=int((gap < 0).sum()),
-            primary=int((k, b) == (2304, 576)),
+            primary=int((k, b) == (4 * START, START)),
         )
     for i in range(n):
         row("cases", schedule=i, **{str(k): v[i] for k, v in values.items()})

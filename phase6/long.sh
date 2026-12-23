@@ -14,3 +14,4 @@ else
  timeout 1500 "$ML" phase6/long_fit.py "$c" >>"$d/train.log" 2>&1
 fi
 timeout 500 "$ML" phase6/long_score.py "$c" >"$d/score.log" 2>&1
+timeout 180 "$ML" phase6/long_audit.py "$c"

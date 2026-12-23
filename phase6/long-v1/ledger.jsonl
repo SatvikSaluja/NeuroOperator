@@ -1,1 +1,13 @@
 {"utc": 1798001432.8942316, "event": "checkpoint", "steps": 1152, "cell": 0, "seed": 11, "seconds": 17.07292527400159}
+{"utc": 1798001465.920689, "event": "checkpoint", "steps": 2304, "cell": 0, "seed": 11, "seconds": 52.08149165500117}
+{"utc": 1798001481.0885298, "event": "checkpoint", "steps": 1152, "cell": 1, "seed": 11, "seconds": 17.247883155000636}
+{"utc": 1798001499.1853635, "event": "ring", "n": 256}
+{"utc": 1798001515.4272957, "event": "checkpoint", "steps": 2304, "cell": 1, "seed": 11, "seconds": 53.645574300999215}
+{"utc": 1798001534.4665916, "event": "checkpoint", "steps": 1152, "cell": 0, "seed": 29, "seconds": 18.980175371999394}
+{"utc": 1798001568.5478244, "event": "checkpoint", "steps": 2304, "cell": 0, "seed": 29, "seconds": 57.18266552000023}
+{"utc": 1798001587.576702, "event": "checkpoint", "steps": 1152, "cell": 1, "seed": 29, "seconds": 18.95495402799952}
+{"utc": 1798001623.250598, "event": "checkpoint", "steps": 2304, "cell": 1, "seed": 29, "seconds": 56.687123371999405}
+{"utc": 1798001639.2914667, "event": "checkpoint", "steps": 1152, "cell": 0, "seed": 67, "seconds": 18.144207877999634}
+{"utc": 1798001673.912002, "event": "checkpoint", "steps": 2304, "cell": 0, "seed": 67, "seconds": 54.714718609999636}
+{"utc": 1798001690.3280156, "event": "checkpoint", "steps": 1152, "cell": 1, "seed": 67, "seconds": 18.498798441000417}
+{"utc": 1798001724.874823, "event": "checkpoint", "steps": 2304, "cell": 1, "seed": 67, "seconds": 55.07662474900053}
