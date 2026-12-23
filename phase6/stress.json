@@ -20,7 +20,8 @@
     "cal": 32,
     "test": 64,
     "general": 24,
-    "size": 12
+    "size": 12,
+    "mid": 64
   },
   "seeds": [
     11,
