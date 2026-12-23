@@ -1,0 +1,1 @@
+70 distinct donor identifiers. 9360 external scores matched.

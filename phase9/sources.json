@@ -1,0 +1,560 @@
+[
+  {
+    "group": "human5",
+    "donor": 487505044,
+    "cell": "488701127",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616978650",
+    "sha256": "26afaad442368ebe6778a2beb8957e758cd6c39698142bd2d904cd0b9a560242",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 541516760,
+    "cell": "541548139",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618093703",
+    "sha256": "f3288c0028e8f896dc99395a6dc2e5ee0d408bab614f0bde8d63b95cd7f3f7f1",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 545106104,
+    "cell": "545152345",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987534",
+    "sha256": "d653a549f02d39c12f573a38c0446880f5102c18c6d5133a63ecb98d3a41044a",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 548298531,
+    "cell": "548421866",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987603",
+    "sha256": "3ddda188a13d72a42681f17c29453e349abd1ec5259e9bcf21c7fc336a440f54",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 561414332,
+    "cell": "561437013",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807038",
+    "sha256": "1d366822bbd3d9368b875a2e686e51c22123f344ff7abe1ff57f377affe61cf9",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 567704703,
+    "cell": "567736655",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/743065362",
+    "sha256": "3e2b28f90a7812cbf318c25df3e1134beaf8e5c2417cc4e5150d8e1c520d70c8",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 569800644,
+    "cell": "569820026",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618078045",
+    "sha256": "7b8916139005e5428a4e635bd2589f8c9dc4e38713567b3ad29c7325374b0383",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 571364629,
+    "cell": "571427581",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618233891",
+    "sha256": "9fc8b31009e8cad937bfa43068ffe3cbad9e36c52c855b826a069c0fc9640dc0",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 571458187,
+    "cell": "571642127",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618229165",
+    "sha256": "496b1b0241e36d3b5b60af1e52dd26799b417926a74eb5f5e9cd35540782bd0c",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human5",
+    "donor": 576060516,
+    "cell": "576120358",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618074186",
+    "sha256": "31fff7a9c556c26c4cb32c4d5541db6d2dc902b499545c75557aae0631d345a3",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 541755848,
+    "cell": "542086000",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987482",
+    "sha256": "3615517be9f17535cc3f51d8a7d42e194242e5057bb40cfeb48ef137f8ce6c68",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 545510854,
+    "cell": "545608578",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/743068257",
+    "sha256": "e5874eba64e1ca215de29cc95101fce094afea89c5f865289a3649788bb39b0c",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 557958365,
+    "cell": "558159992",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987874",
+    "sha256": "2c9f595db9d9e0363d9ede2ca7be95c14faaa087221e5577b80eeb30b8105005",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 569008241,
+    "cell": "569095789",
+    "layer": "2",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987883",
+    "sha256": "8cc8ffefbc7017ffd87ebe297c6d1bc2d6cf83cb2099605f52e7973757e0ab8b",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 587641390,
+    "cell": "587762000",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/668460088",
+    "sha256": "0435a8a7affb15e967caa5cee5aff1a03c5a5ff6855517dc86e7693b8573a9ad",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 611526465,
+    "cell": "611915585",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/681903770",
+    "sha256": "4278ff2d71f8d55c4c529d7ef6def156f1dca6213a83d739f6b9fa79dff55730",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 596832620,
+    "cell": "613333217",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/725395399",
+    "sha256": "d5e719ee9f9c996ef936088ba2ebefc7578c7c368d1bac00b5e8b26cc9962bad",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 614077275,
+    "cell": "614230805",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/668339463",
+    "sha256": "0564e8b9d53016e7023d2bdf4518824ab7f9778f45ac9a22de60fdaf78a37b2c",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 616736004,
+    "cell": "616837506",
+    "layer": "3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807057",
+    "sha256": "f48c5d8a52eabfa9c8ef9ee64e528c96535abddec17533e6a4df00b1f603216e",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "human23",
+    "donor": 636948822,
+    "cell": "637034000",
+    "layer": "2",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807097",
+    "sha256": "53edd3c5738ff2afd7d69e0e67a7c24a88c7916e4662ce6e9d710a1a81f4e711",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 313401568,
+    "cell": "313860745",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895112",
+    "sha256": "cca3ec938297f579f7d2170953d3431d6d7a7c1098dbe279f49227d8403eb66a",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 313403614,
+    "cell": "314617802",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894956",
+    "sha256": "5ff78fbeb456aafdd30ef5828f472d2dc1340b62f929eea23ef97f02657dc45b",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 313403626,
+    "cell": "314800921",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895038",
+    "sha256": "67a86de5f516b7710ff7eef08db0665913b0a23d6c42fae43c230f0d854a8088",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 313403638,
+    "cell": "314831019",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491200590",
+    "sha256": "49b11c7c6f3901684f4fe211de298f8ff66493c8d781e3b4afcaed1b66b74c9a",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 319194402,
+    "cell": "320654829",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201608",
+    "sha256": "fd164a3091fbbb3be358238088afa2e2f08981d49edffa87d55309931a9853ab",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 319194414,
+    "cell": "320836481",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894944",
+    "sha256": "5c614cd68cd346c140c5d5b429d25127d62b8435679520fdf2a97f370f190813",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 319194438,
+    "cell": "321013314",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894870",
+    "sha256": "4d296c755e0376dc854d4d71d0a70be73cac2b7797b7e7a199d1ebf0afa66f16",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 321567108,
+    "cell": "322762730",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201747",
+    "sha256": "a55cf9195bc7080b85ecedc70004217cfd895265114a96228a692a1849373289",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 322489575,
+    "cell": "323777372",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491200755",
+    "sha256": "d6d44866f55ca16f760bbc9548750bf555936851ca9d1379fd38522cfbde9da6",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5",
+    "donor": 322489588,
+    "cell": "323865917",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491200673",
+    "sha256": "b8262daee18dcd385fe41c15ab68eb7777fc1cf7205b5f4ed213ad03aa936117",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 318293733,
+    "cell": "318808427",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199000",
+    "sha256": "c3165dba999168807b61f4336ce93cd07c3bdd1cd8e1b1428d04d47070f1ce47",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 320827615,
+    "cell": "323452245",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/487096732",
+    "sha256": "ca47e952a51a229069bdfb9caae0de6a55ad43ebe69ecacf3d7ebfcf503c2c36",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 322489562,
+    "cell": "324532703",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/664826285",
+    "sha256": "32577d9a292dacd5dc776e6751eb1013b8af412d10b79def5468ba4097d06f2f",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 324234482,
+    "cell": "325903081",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/664826535",
+    "sha256": "c88b6aa4009910a5fa47a93f364db08d5e4ac772036837a435e64dba61b4dfe9",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 339692203,
+    "cell": "356237593",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198729",
+    "sha256": "0b50ec487e4ad8c924283d2f27485926b134b118d60f56b0693d8398c477c898",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 339692319,
+    "cell": "370694659",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895094",
+    "sha256": "5bfe4613bb83368140909fcf9e2fbda368805c6c8b630522fb2d669de612ced7",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 339692340,
+    "cell": "382982932",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199232",
+    "sha256": "d38b43fcbdf1c88dfa6741a565ac689289aef931d66b9eb6b64ca5598f237b63",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 385562246,
+    "cell": "397345294",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/664826640",
+    "sha256": "0ebce1a4561f6459caa9b066eb30138de773ce4c703a2d5b4139cf3b2e9c35d3",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 385562259,
+    "cell": "397353539",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198915",
+    "sha256": "1004c0008ac312889fd6a524c9c30ba1efffd44f2624c87f73e077f746592b38",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse23",
+    "donor": 472963244,
+    "cell": "473611755",
+    "layer": "2/3",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496389059",
+    "sha256": "d8f5c91b036d299cd9748e89fac062cc0ac209874c9a6ca73a0aacf4e94b2b8c",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 312883129,
+    "cell": "313861608",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491200051",
+    "sha256": "fb38969508fe332fa386ab286ae5d11c69ad5dff2d0dbc85faaa700ac8e42d8f",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 313401544,
+    "cell": "313862134",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199260",
+    "sha256": "991e47ba4fb84e474f97baa3c1fe14be5111f8698a846f58f4f3cbd00cb7bbcb",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 314059203,
+    "cell": "318331264",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894915",
+    "sha256": "4c76b1fe7776e067bdb6e08cee9835e3973d2ba66181640bccb68fc09bbf2f28",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 318293697,
+    "cell": "318522838",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199806",
+    "sha256": "04baec7cc792b56ee96816afec1f0e963e0aba87e2b28737b99f52001159439a",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 318293709,
+    "cell": "318556138",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894982",
+    "sha256": "cc50308dd1683cd675574f98c85825b1ee9353c7188e5cfc87a9d3d54e4fbfe0",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 319194366,
+    "cell": "320421014",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199924",
+    "sha256": "9a1b4e71a2ca847e007e2fa84ed2a3d76a8892bc63112b32671225dc3e32711e",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 319194378,
+    "cell": "320455763",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895007",
+    "sha256": "8075b7afa0799b11fe5419914bf1cf6145717191b4fecb6aa7466c3c0465967b",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 319194450,
+    "cell": "321016044",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895103",
+    "sha256": "5d91c21022f0c002af36fb503976f008245988d6ca633c05635bf51d4cb603da",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 320827555,
+    "cell": "321704734",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496895001",
+    "sha256": "cca7b3d07b7075fbfb0dd55b42481b173ec487ea9d3a8ffcebac5586de06a22b",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "mouse5a",
+    "donor": 320827603,
+    "cell": "322197160",
+    "layer": "5",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491199398",
+    "sha256": "527f6ebefe478cd181d78738e9564d85e5de3d12ac78003cbc6d762a39585a35",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AEJGZ",
+    "cell": "016239ad-d7b9-46cf-ba30-7bad40d1d3a8",
+    "path": "sub-mouse-AEJGZ/sub-mouse-AEJGZ_ses-20180315-sample-2_slice-20180315-slice-2_cell-20180315-sample-2_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/016239ad-d7b9-46cf-ba30-7bad40d1d3a8/download/",
+    "sha256": "e82b7b6c32976f7cced4fb22043bbfe31b827565027e098c88312d9b07cba7ea",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-ALHXK",
+    "cell": "5b04648d-508c-44dc-a636-c2bd19473c49",
+    "path": "sub-mouse-ALHXK/sub-mouse-ALHXK_ses-20180313-sample-3_slice-20180313-slice-3_cell-20180313-sample-3_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/5b04648d-508c-44dc-a636-c2bd19473c49/download/",
+    "sha256": "603722177ef9152b492653a951ae8c6ba77f0635f6452af87376e44d74aba50e",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-ANUPT",
+    "cell": "c215fb1e-9eb3-487e-bee6-aac526edd483",
+    "path": "sub-mouse-ANUPT/sub-mouse-ANUPT_ses-20180725-sample-6_slice-20180725-slice-6_cell-20180725-sample-6_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/c215fb1e-9eb3-487e-bee6-aac526edd483/download/",
+    "sha256": "7a7f204cde72ab15e06519cf63688ab7188123c9131ebf65a9a56ed80d3db5cc",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-APLSV",
+    "cell": "8a59b1f2-8ccc-4050-845d-9ab55110fa26",
+    "path": "sub-mouse-APLSV/sub-mouse-APLSV_ses-20180817-sample-4_slice-20180817-slice-4_cell-20180817-sample-4_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/8a59b1f2-8ccc-4050-845d-9ab55110fa26/download/",
+    "sha256": "2e6b70d13ff5437c787401594b09052935b83f103901b1beca534b63c0a761fc",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AVLEY",
+    "cell": "7361b209-1c5f-463e-8dfe-8c356a1d2d55",
+    "path": "sub-mouse-AVLEY/sub-mouse-AVLEY_ses-20190515-sample-7_slice-20190515-slice-7_cell-20190515-sample-7_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/7361b209-1c5f-463e-8dfe-8c356a1d2d55/download/",
+    "sha256": "3093830283f3eb3d69e31bc268b7e580b1ac7918763bceebec3b2010215cfd37",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AWOAY",
+    "cell": "be2c98f1-49ca-49a0-80e9-41c204d94820",
+    "path": "sub-mouse-AWOAY/sub-mouse-AWOAY_ses-20190829-sample-6_slice-20190829-slice-4_cell-20190829-sample-6_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/be2c98f1-49ca-49a0-80e9-41c204d94820/download/",
+    "sha256": "c0aea0e02178790913273a02f35849a0f1887f46a5fa893d81176a2bc1510725",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AYGIX",
+    "cell": "24214664-bd5e-40fd-bc99-4737531cc517",
+    "path": "sub-mouse-AYGIX/sub-mouse-AYGIX_ses-20180309-sample-6_slice-20180309-slice-6_cell-20180309-sample-6_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/24214664-bd5e-40fd-bc99-4737531cc517/download/",
+    "sha256": "78fea7c22c5f7d7fdc2f4f59db7324f74ac75c9cd0915da6ca75e6ae3b1eac68",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AZZAO",
+    "cell": "e0826535-4618-449c-8fd8-e0ea70e33c51",
+    "path": "sub-mouse-AZZAO/sub-mouse-AZZAO_ses-20181116-sample-7_slice-20181116-slice-7_cell-20181116-sample-7_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/e0826535-4618-449c-8fd8-e0ea70e33c51/download/",
+    "sha256": "e0497aa685e64cd4edd46a6cb5c1d419d228b6aeec974e2bb561b996b07a50c3",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-AXEMD",
+    "cell": "f0eec596-4d21-43f2-b955-b4335fe97508",
+    "path": "sub-mouse-AXEMD/sub-mouse-AXEMD_ses-20181214-sample-1_slice-20181214-slice-1_cell-20181214-sample-1_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/f0eec596-4d21-43f2-b955-b4335fe97508/download/",
+    "sha256": "ddbfe27a3765336bde08c53976f4359ac890b8a558032a73691a429ce2a2c399",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-BAPWW",
+    "cell": "30095264-8455-4a4a-89a0-4cec7291ec64",
+    "path": "sub-mouse-BAPWW/sub-mouse-BAPWW_ses-20180322-sample-5_slice-20180322-slice-5_cell-20180322-sample-5_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/30095264-8455-4a4a-89a0-4cec7291ec64/download/",
+    "sha256": "4f06d88b016b7c543ce79228691323c9e99a53aa8a9def99a33e4af137fa55c2",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-BFVKP",
+    "cell": "faa4f059-2330-4866-92c0-214c14165dc5",
+    "path": "sub-mouse-BFVKP/sub-mouse-BFVKP_ses-20180524-sample-8_slice-20180524-slice-8_cell-20180524-sample-8_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/faa4f059-2330-4866-92c0-214c14165dc5/download/",
+    "sha256": "fd466ff3dbeff2c029afb8f3fa8c003f979c4b25972b8fc6ba7baee9be284ccd",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI",
+    "donor": "sub-mouse-BICAU",
+    "cell": "c84265f2-1c62-4653-bb71-9e6cb838e2e0",
+    "path": "sub-mouse-BICAU/sub-mouse-BICAU_ses-20190501-sample-11_slice-20190501-slice-11_cell-20190501-sample-11_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/c84265f2-1c62-4653-bb71-9e6cb838e2e0/download/",
+    "sha256": "a9e01e9be34a53bbcb218c2d5e46cbcbbe2b51384531016938d38d94bc91c064",
+    "date": "2026-12-23"
+  }
+]

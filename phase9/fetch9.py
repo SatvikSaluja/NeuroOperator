@@ -119,6 +119,8 @@ def fetch(r):
         tmp.replace(f)
     h = sha(f)
     assert r.get("sha256", h) == h
+    if "date" in r:
+        return r
     return dict(
         r,
         sha256=h,

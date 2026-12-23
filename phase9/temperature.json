@@ -1,0 +1,74 @@
+[
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-WPOGH",
+    "cell": "2ce031b7-8fa5-4020-ab57-4faca4b66e8f",
+    "path": "sub-mouse-WPOGH/sub-mouse-WPOGH_ses-20200406-sample-5_slice-20200406-slice-2_cell-20200406-sample-5_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/2ce031b7-8fa5-4020-ab57-4faca4b66e8f/download/",
+    "sha256": "9be0998d84fa01747640e1482d2acb3c1786d37aabad3142f4953312f5ecd05c",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-KIYRP",
+    "cell": "e7434a42-7f84-400b-aca5-f2a8f821a70f",
+    "path": "sub-mouse-KIYRP/sub-mouse-KIYRP_ses-20200403-sample-9_slice-20200403-slice-2_cell-20200403-sample-9_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/e7434a42-7f84-400b-aca5-f2a8f821a70f/download/",
+    "sha256": "4ed0764cf03eadb3303cc001d3bfb5757a8c2adbbe00cf7af165ada3ccd53c5b",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-MITSU",
+    "cell": "b1e728ae-2b0d-4019-95a6-774acfefc017",
+    "path": "sub-mouse-MITSU/sub-mouse-MITSU_ses-20200410-sample-6_slice-20200410-slice-1_cell-20200410-sample-6_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/b1e728ae-2b0d-4019-95a6-774acfefc017/download/",
+    "sha256": "4e71777b09abb453881b99c0eced50100d82cfb4cca4dd996e94a8b586ed43d0",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-SCEAC",
+    "cell": "fb4c9f36-25b9-4aa2-847c-8d4b1927e43a",
+    "path": "sub-mouse-SCEAC/sub-mouse-SCEAC_ses-20200414-sample-15_slice-20200414-slice-3_cell-20200414-sample-15_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/fb4c9f36-25b9-4aa2-847c-8d4b1927e43a/download/",
+    "sha256": "6e8d1b1824dcbbb86aeb3acc06050b2573f9220a88bc60de097c9783efa49c6a",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-INETJ",
+    "cell": "3b46189e-1adf-4d3c-92fd-8926489c74bc",
+    "path": "sub-mouse-INETJ/sub-mouse-INETJ_ses-20200407-sample-18_slice-20200407-slice-5_cell-20200407-sample-18_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/3b46189e-1adf-4d3c-92fd-8926489c74bc/download/",
+    "sha256": "f32498534bf99548879551055d7c5145cb2ace92c9040f44e06f54053fe28e7e",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-ZUDOB",
+    "cell": "b0fff7f7-c08a-4423-9941-4bc9e36e51f9",
+    "path": "sub-mouse-ZUDOB/sub-mouse-ZUDOB_ses-20200408-sample-21_slice-20200408-slice-4_cell-20200408-sample-21_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/b0fff7f7-c08a-4423-9941-4bc9e36e51f9/download/",
+    "sha256": "9bfbf299948ab24ba44260deb0dbfe9e0c9a686360d5d425c07e6930ce723665",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-NDKCQ",
+    "cell": "cf7be2a8-571c-4bb9-9abe-d459a368b506",
+    "path": "sub-mouse-NDKCQ/sub-mouse-NDKCQ_ses-20200409-sample-2_slice-20200409-slice-1_cell-20200409-sample-2_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/cf7be2a8-571c-4bb9-9abe-d459a368b506/download/",
+    "sha256": "8f30da8da3156d697286309bc571cb2c8cf15bcd3668c1c2fcceaac446f66625",
+    "date": "2026-12-23"
+  },
+  {
+    "group": "DANDI35",
+    "donor": "sub-mouse-UEQOU",
+    "cell": "6cf33aee-ef75-480b-aece-b2b35a8001ff",
+    "path": "sub-mouse-UEQOU/sub-mouse-UEQOU_ses-20200413-sample-23_slice-20200413-slice-3_cell-20200413-sample-23_icephys.nwb",
+    "url": "https://api.dandiarchive.org/api/assets/6cf33aee-ef75-480b-aece-b2b35a8001ff/download/",
+    "sha256": "cf679b1fb89ded9bb3422b4908856df0d07c4087c8760420c4c1879ae5ea02a6",
+    "date": "2026-12-23"
+  }
+]
