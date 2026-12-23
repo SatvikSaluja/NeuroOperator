@@ -53,7 +53,7 @@ def train(s):
             assert start >= 2400
             if n == "cosine":
                 opt.param_groups[0]["lr"] = 0.0001 + 0.00095 * (
-                    1 + np.cos(np.pi * (j - 2400) / 4799)
+                    1 + float(np.cos(np.pi * (j - 2400) / 4799))
                 )
             idx = np.random.default_rng([s, j]).integers(4 * 512, size=16)
             pred = forward(m, "adapt", (x[idx], None, None, None))[0]
