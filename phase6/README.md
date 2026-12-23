@@ -1,5 +1,7 @@
 # Phase VI | Composing learned cells
 
+[Can training on paired timing interventions improve transfer?](delta-v1/README.md)
+
 [Event counts and timing](count-v1/README.md) · [16-cell scaling](scale-v1/plan.md) · [Calibration](scale-v1/reliability.md)
 
 [Training learned cells for feedback — two independent ring cohorts](feedback-v3/README.md)

@@ -14,3 +14,4 @@ source env.sh
 timeout 300 "$ML" phase6/duration.py phase6/scale.json
 "$ML" phase6/followup_checks.py
 bash phase6/delta.sh
+bash phase6/long.sh

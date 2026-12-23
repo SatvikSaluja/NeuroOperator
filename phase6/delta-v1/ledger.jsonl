@@ -3,3 +3,14 @@
 {"utc": 1798001234.2589319, "event": "prepared", "group": "test"}
 {"utc": 1798001240.9191413, "event": "fit", "seed": 11, "cell": 0, "arm": "difference", "seconds": 11.487140657000054}
 {"utc": 1798001252.5580769, "event": "fit", "seed": 11, "cell": 1, "arm": "plain", "seconds": 11.593380489000083}
+{"utc": 1798001264.4302657, "event": "fit", "seed": 11, "cell": 1, "arm": "difference", "seconds": 11.870643070999904}
+{"utc": 1798001273.5862324, "event": "fit", "seed": 29, "cell": 0, "arm": "plain", "seconds": 11.289166773000034}
+{"utc": 1798001284.5901496, "event": "fit", "seed": 29, "cell": 0, "arm": "difference", "seconds": 11.002357263999784}
+{"utc": 1798001295.6645072, "event": "fit", "seed": 29, "cell": 1, "arm": "plain", "seconds": 11.03657186700002}
+{"utc": 1798001296.1570435, "event": "mixedring", "count": 96}
+{"utc": 1798001305.1316254, "event": "fit", "seed": 29, "cell": 1, "arm": "difference", "seconds": 11.591024346999802}
+{"utc": 1798001313.010262, "event": "fine", "count": 192}
+{"utc": 1798001317.2677622, "event": "fit", "seed": 67, "cell": 0, "arm": "plain", "seconds": 12.096150238000064}
+{"utc": 1798001327.6587553, "event": "fit", "seed": 67, "cell": 0, "arm": "difference", "seconds": 12.504880217000391}
+{"utc": 1798001340.413831, "event": "fit", "seed": 67, "cell": 1, "arm": "plain", "seconds": 12.709422882000126}
+{"utc": 1798001353.0556698, "event": "fit", "seed": 67, "cell": 1, "arm": "difference", "seconds": 12.640223275000153}

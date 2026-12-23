@@ -11,3 +11,5 @@ for split in train test;do timeout 300 "$SIM" phase6/delta_data.py "$c" "$split"
 timeout 300 "$SIM" phase6/donor_data.py "$c" test
 timeout 600 "$ML" phase6/delta_fit.py "$c"
 timeout 300 "$ML" phase6/delta_eval.py "$c"
+timeout 300 "$SIM" phase6/delta_fine.py "$c"
+timeout 180 "$ML" phase6/delta_audit.py "$c"

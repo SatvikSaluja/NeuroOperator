@@ -25,7 +25,7 @@ def run():
 def test():
     cells = [sim.Cell(j) for j in range(8)]
     g = np.array(cfg["coupling"])
-    for i in range(cfg["splits"]["test"]):
+    for i in range(cfg["splits"].get("ring", cfg["splits"]["test"])):
         guard()
         f = path("mixedring", i)
         if f.exists():
@@ -50,7 +50,7 @@ def test():
             d[k] = y
             d[k + "_in"] = z
         save(f, lambda w: np.savez_compressed(w, **d))
-    log("mixedring", count=cfg["splits"]["test"])
+    log("mixedring", count=cfg["splits"].get("ring", cfg["splits"]["test"]))
 
 
 if __name__ == "__main__":

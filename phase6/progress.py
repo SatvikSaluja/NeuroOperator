@@ -1,9 +1,9 @@
 """Read only. Run from any directory with Python 3 on Linux."""
 
-from pathlib import Path
+import csv
 from collections import Counter
 from datetime import datetime, timezone
-import csv
+from pathlib import Path
 
 root = Path(__file__).resolve().parent
 print(datetime.now(timezone.utc).isoformat(timespec="seconds"))
@@ -23,7 +23,8 @@ for key, splits, fits, forecast in [
         36,
     ),
     ("scale-v1", dict(pair=1536, ring=128, cal=128, shift=128), 36, 21),
-    ("delta-v1", dict(train=384, test=192, mixedring=96), 12, 9),
+    ("delta-v1", dict(train=384, test=192, mixedring=96, fine=192), 12, 9),
+    ("long-v1", dict(ring=256), 12, 9),
 ]:
     d = root / key
     n = Counter(p.stem.split("-")[0] for p in (d / "data").glob("*.npz"))
@@ -32,7 +33,7 @@ for key, splits, fits, forecast in [
     pattern = "double-*.npz" if key == "count-v1" else "*.npz"
     print(
         " fits",
-        len(list(models.glob("*.pt"))),
+        len([f for f in models.glob("*.pt") if not f.name.startswith("last-")]),
         "/",
         fits,
         " forecasts",
