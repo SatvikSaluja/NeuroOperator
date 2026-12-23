@@ -97,3 +97,7 @@ Each case below identifies a row or group in a reproducible table. Run `bash pha
 | Offsets, extrapolation and resolution | Phase 7 results reproduced. No new claims of broader transfer. |
 | Uncertainty | [Triggered fallback](phase8/cost.csv) improved average accuracy at a cost. The [inverse grid](phase8/recover.csv) understated uncertainty relative to [local sensitivity widths](phase8/sensitivity.csv). |
 | New failure of mechanistic interpretation | In [the sodium edit](phase8/edits.csv), predicting no change beat editing the probe direction. A directly supplied parameter is decodable in [random features](phase8/probes.csv). The intervention also failed when [the true input was changed](phase8/edit_control.csv). |
+
+### Matched controls for memory and intervention timing
+
+[Holding gradient length fixed](phase8/context_pairs.csv), carrying recurrent state improved raw error by 1.58 mV, while the relative-error interval included zero. [Adding count loss](phase8/joint_pairs.csv) to first-passage supervision showed no clear RMSE improvement. The [time-matched edit](phase8/switch_pairs.csv) still failed against predicting no sodium response. [Protocol and interpretation](phase8/README.md#matched-follow-up-after-audit-recheck).

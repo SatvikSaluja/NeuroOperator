@@ -12,3 +12,6 @@
 | Human split, step count, scoring window and correction | [Cells](../phase7/cells.csv), [provenance](provenance.csv), [precommitment](../phase7/PLAN.md) | [Extraction](../phase7/extract.py), [audit](audit.py) |
 | Both fitted GRUs missed all 38 spikes. F1 tolerance, raw and centered error. | [Donor results](../phase7/fitted.csv), [intervals](../phase7/fitted-ci.csv), [native counts](native.csv), [strata](outside.csv) | [Training](../phase7/real.py), [metrics](../phase7/common.py), [native](native.py), [strata](outside.py) |
 | Reproduction scope | [Phase 7 hashes](clone.csv), [audit totals](audit.csv), [session verification](verification.txt) | [Clone](replay7.sh), [audit](audit.py), [runner](run.sh), [comparison](compare.py) |
+| Recurrent memory at fixed gradient horizon | [Seeds](context.csv), [paired contrasts](context_pairs.csv) | [Reset controls](cell.py), [evaluation](matched.py) |
+| First passage plus count | [Seeds](joint.csv), [paired contrasts](joint_pairs.csv) | [Loss](cell.py), [evaluation](matched.py) |
+| Time-aligned sodium intervention and paired probe intervals | [Edit](switch.csv), [paired contrasts](switch_pairs.csv), [R²](probe_pairs.csv) | [Simulator](switch.py), [edit and probes](switch_eval.py) |
