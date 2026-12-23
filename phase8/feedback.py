@@ -139,7 +139,7 @@ if __name__ == "__main__":
             np.stack([v[k].reshape(12, 6, *v[k].shape[1:]) for v in results])
             for k in ["a", "c", "r", "h"]
         ]
-        predictions[setting] = a
+        predictions[setting] = (a, d["y"])
         baseline = "mixed" if arm != "frozen" else "base"
         slopes = []
         fail = []
@@ -159,7 +159,10 @@ if __name__ == "__main__":
             counts = c[:, :, i].mean((0, 1))
             shift = r[:, :, i].mean((0, 1))
             slopes.append(slope(counts))
-            m = summary(setting, a[:, :, i], y, predictions[baseline][:, :, i])
+            ref, reference = predictions[baseline]
+            m = summary(setting, a[:, :, i], y)
+            paired = err(a[:, :, i], y) - err(ref[:, :, i], reference[:, i])
+            m["effect"], m["low"], m["high"] = ci(paired.mean((0, 2)))
             fail.append(m["mV"] > 10 or m["F1"] < 0.90)
             curves.append(
                 dict(
