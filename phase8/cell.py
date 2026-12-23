@@ -39,7 +39,7 @@ def load(arm, s, init=False):
     torch.manual_seed(s)
     w = 48 if arm == "wide" else 24
     net = Net("gru", w)
-    if arm not in ["scratch", "wide", "short"]:
+    if arm not in ["scratch", "wide", "short", "reset_scratch"]:
         net.load_state_dict(
             torch.load(R / f"long-v2/models/0-{s}-9216.pt", weights_only=True)[
                 "weights"
@@ -73,9 +73,9 @@ def forward(m, arm, data):
         u = u + m.extra(r[:, :, None])
     state = None
     seq = []
-    for a in u.split(32 if arm == "short" else 128, 1):
+    for a in u.split(32 if arm in ("short", "reset", "reset_scratch") else 128, 1):
         q, state = m.blocks(a, state)
-        state = state.detach()
+        state = None if arm in ("reset", "reset_scratch") else state.detach()
         seq.append(q)
     z = torch.cat(seq, 1)
     return m.read(z.transpose(1, 2)).squeeze(1), z
@@ -110,7 +110,7 @@ def fit(arm, s, data):
         y = batch[1]
         a, z = forward(m, arm, batch)
         loss = F.mse_loss(a, y)
-        if arm == "latency":
+        if arm in ("latency", "joint"):
             firing = y >= 65 / 30
             has = firing.any(1)
             if has.any():
@@ -118,6 +118,8 @@ def fit(arm, s, data):
                 survival = torch.cumprod(torch.sigmoid((65 - 30 * a[has]) / 4), 1)
                 expected = (1 + survival[:, :-1].sum(1)) / 128
                 loss = loss + F.mse_loss(expected, target)
+            if arm == "joint":
+                loss = loss + 0.02 * (events(a) - events(y)).sum(1).square().mean()
         if arm == "aux":
             loss = loss + 0.2 * F.mse_loss(m.aux(z).squeeze(-1), batch[2])
         if arm in ["time", "count"]:
