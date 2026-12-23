@@ -25,6 +25,7 @@ for key, splits, fits, forecast in [
     ("scale-v1", dict(pair=1536, ring=128, cal=128, shift=128), 36, 21),
     ("delta-v1", dict(train=384, test=192, mixedring=96, fine=192), 12, 9),
     ("long-v1", dict(ring=256), 12, 9),
+    ("long-v2", dict(ring=256), 12, 9),
 ]:
     d = root / key
     n = Counter(p.stem.split("-")[0] for p in (d / "data").glob("*.npz"))
@@ -41,6 +42,10 @@ for key, splits, fits, forecast in [
         "/",
         forecast,
     )
+    if key.startswith("long") and (d / "train.log").exists():
+        lines = (d / "train.log").read_text().splitlines()
+        if lines:
+            print(" latest seed / cell / epoch / train RMSE", lines[-1])
     if (d / "paired.csv").exists():
         with (d / "paired.csv").open() as f:
             for row in csv.DictReader(f):
