@@ -1,0 +1,10 @@
+arm,seed,pA
+baseline,11,410
+baseline,29,380
+baseline,67,390
+constant,11,400
+constant,29,390
+constant,67,380
+cosine,11,390
+cosine,29,380
+cosine,67,390

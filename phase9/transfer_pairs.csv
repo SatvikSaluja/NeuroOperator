@@ -1,0 +1,133 @@
+group,protocol,arm,metric,paired_cells,delta
+DANDI,Long Square,constant,mV,12,0.03539591875086343
+DANDI,Long Square,constant,relative,12,-0.0012237977767583445
+DANDI,Long Square,constant,F1,12,0.003197076509493709
+DANDI,Long Square,cosine,mV,12,0.44022407501980343
+DANDI,Long Square,cosine,relative,12,0.02553933908832588
+DANDI,Long Square,cosine,F1,12,0.003375100758049119
+DANDI35,Long Square,constant,mV,8,0.008788705413513098
+DANDI35,Long Square,constant,relative,8,-0.008484476779539497
+DANDI35,Long Square,constant,F1,8,0.004110492540174974
+DANDI35,Long Square,cosine,mV,8,0.47615460972027684
+DANDI35,Long Square,cosine,relative,8,0.026185719986436144
+DANDI35,Long Square,cosine,F1,8,0.005983944484107634
+human23,Long Square,constant,mV,10,0.039565908913711
+human23,Long Square,constant,relative,10,-0.080227652068799
+human23,Long Square,constant,F1,9,0.0
+human23,Long Square,cosine,mV,10,0.2164008066165167
+human23,Long Square,cosine,relative,10,-0.03870503175095115
+human23,Long Square,cosine,F1,9,0.006734006734006735
+human23,Noise 1,constant,mV,6,0.7216381209850273
+human23,Noise 1,constant,relative,6,0.16072474429224934
+human23,Noise 1,constant,F1,2,0.0
+human23,Noise 1,cosine,mV,6,1.22982321492785
+human23,Noise 1,cosine,relative,6,0.2781019112817972
+human23,Noise 1,cosine,F1,2,0.0
+human23,Noise 2,constant,mV,6,-0.05499925840566209
+human23,Noise 2,constant,relative,6,-0.012333620741710275
+human23,Noise 2,constant,F1,0,nan
+human23,Noise 2,cosine,mV,6,-0.08882823094114246
+human23,Noise 2,cosine,relative,6,-0.028416817785461113
+human23,Noise 2,cosine,F1,0,nan
+human23,Ramp,constant,mV,10,-0.20687922911926324
+human23,Ramp,constant,relative,10,-3.719572874118299
+human23,Ramp,constant,F1,0,nan
+human23,Ramp,cosine,mV,10,-0.1787079572116063
+human23,Ramp,cosine,relative,10,-2.884770010959625
+human23,Ramp,cosine,F1,0,nan
+human5,Long Square,constant,mV,10,0.010622998824496457
+human5,Long Square,constant,relative,10,-0.03461599711422024
+human5,Long Square,constant,F1,10,0.0
+human5,Long Square,cosine,mV,10,0.018533546916111615
+human5,Long Square,cosine,relative,10,-0.026109803063682442
+human5,Long Square,cosine,F1,10,0.0
+human5,Noise 1,constant,mV,10,-0.09868005423357382
+human5,Noise 1,constant,relative,10,-0.00933889119992966
+human5,Noise 1,constant,F1,0,nan
+human5,Noise 1,cosine,mV,10,-0.13752083789614805
+human5,Noise 1,cosine,relative,10,-0.03558596703518437
+human5,Noise 1,cosine,F1,0,nan
+human5,Noise 2,constant,mV,9,-0.17333968328918967
+human5,Noise 2,constant,relative,9,-0.05852937227743222
+human5,Noise 2,constant,F1,0,nan
+human5,Noise 2,cosine,mV,9,-0.19616826524457787
+human5,Noise 2,cosine,relative,9,-0.07858626902293234
+human5,Noise 2,cosine,F1,0,nan
+human5,Ramp,constant,mV,10,-0.3574648764257471
+human5,Ramp,constant,relative,10,-2.7308761400163015
+human5,Ramp,constant,F1,0,nan
+human5,Ramp,cosine,mV,10,-0.332729824772384
+human5,Ramp,cosine,relative,10,-2.15206356014886
+human5,Ramp,cosine,F1,0,nan
+mouse23,Long Square,constant,mV,10,0.10363660912212555
+mouse23,Long Square,constant,relative,10,-0.04650742833591374
+mouse23,Long Square,constant,F1,10,0.007941335001292925
+mouse23,Long Square,cosine,mV,10,0.2573380099846089
+mouse23,Long Square,cosine,relative,10,-0.023075737755521374
+mouse23,Long Square,cosine,F1,10,0.00016020573629269285
+mouse23,Noise 1,constant,mV,8,0.08784008593663253
+mouse23,Noise 1,constant,relative,8,0.015583548052823831
+mouse23,Noise 1,constant,F1,0,nan
+mouse23,Noise 1,cosine,mV,8,0.041971595857946783
+mouse23,Noise 1,cosine,relative,8,0.0031206732215860546
+mouse23,Noise 1,cosine,F1,0,nan
+mouse23,Noise 2,constant,mV,7,0.03345928981442964
+mouse23,Noise 2,constant,relative,7,0.00960370382370597
+mouse23,Noise 2,constant,F1,0,nan
+mouse23,Noise 2,cosine,mV,7,-0.008902067851669663
+mouse23,Noise 2,cosine,relative,7,-0.004900952791716858
+mouse23,Noise 2,cosine,F1,0,nan
+mouse23,Ramp,constant,mV,10,-0.055281572257754194
+mouse23,Ramp,constant,relative,10,-2.307928389980644
+mouse23,Ramp,constant,F1,0,nan
+mouse23,Ramp,cosine,mV,10,-0.032928440961921844
+mouse23,Ramp,cosine,relative,10,-1.820727845109594
+mouse23,Ramp,cosine,F1,0,nan
+mouse5,Long Square,constant,mV,10,0.06859963207164366
+mouse5,Long Square,constant,relative,10,-0.04512070588000512
+mouse5,Long Square,constant,F1,10,0.0
+mouse5,Long Square,cosine,mV,10,0.09776809469842515
+mouse5,Long Square,cosine,relative,10,-0.02851818927791321
+mouse5,Long Square,cosine,F1,10,0.0
+mouse5,Noise 1,constant,mV,7,-0.0051682413828738
+mouse5,Noise 1,constant,relative,7,0.00607119677306081
+mouse5,Noise 1,constant,F1,0,nan
+mouse5,Noise 1,cosine,mV,7,-0.04969143682569255
+mouse5,Noise 1,cosine,relative,7,-0.014839332491856923
+mouse5,Noise 1,cosine,F1,0,nan
+mouse5,Noise 2,constant,mV,8,-0.07871484952035122
+mouse5,Noise 2,constant,relative,8,-0.024726752195742063
+mouse5,Noise 2,constant,F1,0,nan
+mouse5,Noise 2,cosine,mV,8,-0.1077171424150255
+mouse5,Noise 2,cosine,relative,8,-0.04207818110929054
+mouse5,Noise 2,cosine,F1,0,nan
+mouse5,Ramp,constant,mV,10,-0.18508172764135183
+mouse5,Ramp,constant,relative,10,-2.0619955069943545
+mouse5,Ramp,constant,F1,0,nan
+mouse5,Ramp,cosine,mV,10,-0.1664090208169612
+mouse5,Ramp,cosine,relative,10,-1.6282079964897895
+mouse5,Ramp,cosine,F1,0,nan
+mouse5a,Long Square,constant,mV,10,0.12303034492404705
+mouse5a,Long Square,constant,relative,10,-0.04223571569087871
+mouse5a,Long Square,constant,F1,10,-0.010207597657312021
+mouse5a,Long Square,cosine,mV,10,0.3092628892154709
+mouse5a,Long Square,cosine,relative,10,-0.01891618835722186
+mouse5a,Long Square,cosine,F1,10,-0.003357795900860648
+mouse5a,Noise 1,constant,mV,7,0.16090487904634568
+mouse5a,Noise 1,constant,relative,7,0.016820055991826777
+mouse5a,Noise 1,constant,F1,0,nan
+mouse5a,Noise 1,cosine,mV,7,0.11918041612407403
+mouse5a,Noise 1,cosine,relative,7,0.008091910576902077
+mouse5a,Noise 1,cosine,F1,0,nan
+mouse5a,Noise 2,constant,mV,7,0.05516456872171972
+mouse5a,Noise 2,constant,relative,7,0.011941186402217016
+mouse5a,Noise 2,constant,F1,0,nan
+mouse5a,Noise 2,cosine,mV,7,0.012484024420268913
+mouse5a,Noise 2,cosine,relative,7,0.0017713722210430766
+mouse5a,Noise 2,cosine,F1,0,nan
+mouse5a,Ramp,constant,mV,10,-0.024613371702330605
+mouse5a,Ramp,constant,relative,10,-2.5662770045229086
+mouse5a,Ramp,constant,F1,0,nan
+mouse5a,Ramp,cosine,mV,10,0.00015125132959497022
+mouse5a,Ramp,cosine,relative,10,-1.997713216563464
+mouse5a,Ramp,cosine,F1,0,nan
