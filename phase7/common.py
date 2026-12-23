@@ -29,7 +29,7 @@ def match(a, b, tol):
     return i[ok], j[ok]
 
 
-def metrics(a, y, start=0):
+def metrics(a, y, start=0, events=None):
     a = a.reshape(-1, a.shape[-1])
     y = y.reshape(a.shape)
     assert np.isfinite(a).all() and np.isfinite(y).all()
@@ -47,7 +47,7 @@ def metrics(a, y, start=0):
         center_mV=rms(center(e)).mean(),
         raw_relative=(rms(e) / rms(y)).mean(),
     )
-    s, t = spikes(a)[:, start:], spikes(y)[:, start:]
+    s, t = (spikes(a) if events is None else events)[:, start:], spikes(y)[:, start:]
     n = s.sum() + t.sum()
     hits = np.zeros(3)
     lat = []
