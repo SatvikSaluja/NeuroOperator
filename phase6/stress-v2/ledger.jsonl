@@ -1,0 +1,9 @@
+{"utc": 1798025343.4161005, "event": "replayed", "group": "test", "size": 16, "worker": 0}
+{"utc": 1798025343.7756238, "event": "replayed", "group": "train", "size": 16, "worker": 0}
+{"utc": 1798025344.5380337, "event": "replayed", "group": "train", "size": 16, "worker": 1}
+{"utc": 1798025419.4114482, "event": "trained", "arm": "weak", "seed": 11, "seconds": 70.13796382700093, "parameters": 7682}
+{"utc": 1798025419.6496916, "event": "trained", "arm": "mixed", "seed": 11, "seconds": 70.41326688699337, "parameters": 7682}
+{"utc": 1798025486.0159519, "event": "trained", "arm": "mixed", "seed": 29, "seconds": 69.50005974699889, "parameters": 7682}
+{"utc": 1798025486.0651548, "event": "trained", "arm": "weak", "seed": 29, "seconds": 69.61744303899104, "parameters": 7682}
+{"utc": 1798025549.2546024, "event": "trained", "arm": "mixed", "seed": 67, "seconds": 68.3315207869855, "parameters": 7682}
+{"utc": 1798025549.3428886, "event": "trained", "arm": "weak", "seed": 67, "seconds": 68.43486856901654, "parameters": 7682}

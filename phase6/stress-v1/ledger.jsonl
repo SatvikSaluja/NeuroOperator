@@ -1,0 +1,25 @@
+{"utc": 1798004385.2177937, "event": "replayed", "group": "size", "size": 16, "worker": 0}
+{"utc": 1798004390.9756038, "event": "replayed", "group": "size", "size": 32, "worker": 0}
+{"utc": 1798004399.095498, "event": "replayed", "group": "size", "size": 64, "worker": 0}
+{"utc": 1798004407.926993, "event": "replayed", "group": "train", "size": 16, "worker": 0}
+{"utc": 1798004414.4312844, "event": "replayed", "group": "test", "size": 16, "worker": 1}
+{"utc": 1798004414.5421145, "event": "replayed", "group": "test", "size": 16, "worker": 0}
+{"utc": 1798004420.806952, "event": "replayed", "group": "size", "size": 128, "worker": 0}
+{"utc": 1798004428.5841508, "event": "replayed", "group": "l5", "size": 16, "worker": 0}
+{"utc": 1798004438.5632005, "event": "replayed", "group": "cal", "size": 16, "worker": 0}
+{"utc": 1798004442.6352513, "event": "replayed", "group": "general", "size": 16, "worker": 0}
+{"utc": 1798004443.0173395, "event": "trained", "arm": "jitter", "seed": 11, "seconds": 4.326283806999527, "parameters": 7682}
+{"utc": 1798004443.0621107, "event": "trained", "arm": "weak", "seed": 11, "seconds": 4.35831087600036, "parameters": 7682}
+{"utc": 1798004447.8215716, "event": "trained", "arm": "jitter", "seed": 29, "seconds": 4.6525128019993645, "parameters": 7682}
+{"utc": 1798004448.0030353, "event": "trained", "arm": "weak", "seed": 29, "seconds": 4.761790436999945, "parameters": 7682}
+{"utc": 1798004452.7522163, "event": "trained", "arm": "jitter", "seed": 67, "seconds": 4.743221322000863, "parameters": 7682}
+{"utc": 1798004453.0648558, "event": "trained", "arm": "weak", "seed": 67, "seconds": 4.875174777998836, "parameters": 7682}
+{"utc": 1798004456.069272, "event": "trained", "arm": "mixed", "seed": 11, "seconds": 4.911258305998672, "parameters": 7682}
+{"utc": 1798004459.2735174, "event": "trained", "arm": "rollout", "seed": 11, "seconds": 8.453656689998752, "parameters": 7682}
+{"utc": 1798004461.5047584, "event": "trained", "arm": "mixed", "seed": 29, "seconds": 5.265247685000759, "parameters": 7682}
+{"utc": 1798004467.154582, "event": "trained", "arm": "mixed", "seed": 67, "seconds": 5.459893841999474, "parameters": 7682}
+{"utc": 1798004468.6224108, "event": "trained", "arm": "rollout", "seed": 29, "seconds": 9.148379612001008, "parameters": 7682}
+{"utc": 1798004475.1731703, "event": "trained", "arm": "direct", "seed": 11, "seconds": 38.34703608400923, "parameters": 14375}
+{"utc": 1798004477.6091502, "event": "trained", "arm": "rollout", "seed": 67, "seconds": 8.794117319001998, "parameters": 7682}
+{"utc": 1798004511.2203057, "event": "trained", "arm": "direct", "seed": 29, "seconds": 37.895339787999546, "parameters": 14375}
+{"utc": 1798004539.152571, "event": "trained", "arm": "direct", "seed": 67, "seconds": 29.718659300997388, "parameters": 14375}

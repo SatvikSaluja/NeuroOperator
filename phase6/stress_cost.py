@@ -1,7 +1,8 @@
 import csv
 
 import matplotlib.pyplot as plt
-from stress_model import models, np, read, root, run, torch
+from base import run
+from stress_model import models, np, read, root, torch
 
 from evaluate import rmse, row, write
 

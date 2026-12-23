@@ -12,6 +12,10 @@ The best neural hybrid achieved **0.45% mean relative dipole error** across 256 
 
 These results measure agreement with a fixed simulation grid in one small circuit. We haven't tested larger networks or human recordings. Even with near-perfect waveform predictions, inhibitory strength remained difficult to infer from sparse observations.
 
+## Negative results
+
+In a separate voltage study, [timing-sensitivity training](phase6/delta-v1/) increased ring error by 0.20 mV. [Mixed-strength training](phase6/stress-v1/) failed to extend the reliable coupling range. [L2 models failed on L5 cells and longer rollouts](phase6/check-v1/). On one unfitted human specimen, no predicted spikes matched within ±1 ms.
+
 ## Quickstart
 
 Run the Phase I reproducibility check from the repository root on Linux x86-64 with Python 3.12, venv, make and a C/C++ compiler.

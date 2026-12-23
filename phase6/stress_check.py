@@ -5,7 +5,8 @@ import hashlib
 
 from scipy.optimize import minimize
 from scipy.special import expit
-from stress_model import cfg, models, np, read, run
+from base import run
+from stress_model import cfg, models, np, read
 
 from evaluate import crossings, row, write
 
