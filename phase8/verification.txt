@@ -4,3 +4,9 @@ Phase 8, 2026-12-23, resumed from original binary arrays and checkpoints inside 
 13838 non-timing fields matched
 Dec 23 matched extension, simulator switch rerun and cached neural checkpoints inside the Phase 7 clone
 14164 non-timing fields matched
+23 Dec 2026 • Isolated rebuild from locked inputs, same host. Regenerated 2688 additional traces and repeated adaptation. Original pretraining and controls restored.
+180 scores matched. 760 distinct gain vectors across checked splits.
+replica_pairs matches excluding runtime
+replica_scores matches excluding runtime
+depth_pairs matches excluding runtime
+depth_scores matches excluding runtime
