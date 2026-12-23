@@ -15,3 +15,5 @@
 | Recurrent memory at fixed gradient horizon | [Seeds](context.csv), [paired contrasts](context_pairs.csv) | [Reset controls](cell.py), [evaluation](matched.py) |
 | First passage plus count | [Seeds](joint.csv), [paired contrasts](joint_pairs.csv) | [Loss](cell.py), [evaluation](matched.py) |
 | Time-aligned sodium intervention and paired probe intervals | [Edit](switch.csv), [paired contrasts](switch_pairs.csv), [R²](probe_pairs.csv) | [Simulator](switch.py), [edit and probes](switch_eval.py) |
+| Training diversity and budget at fixed architecture, per-seed results | [Scores](depth_scores.csv), [15 paired contrasts](depth_pairs.csv) | [Simulation](depth_sim.py), [training](depth.py), [independent scoring](check_depth.py), [figure](depth_plot.py) |
+| Memory replication, policy shift and zero spike F1 | [Scores](replica_scores.csv), [6 paired contrasts](replica_pairs.csv) | [Replication](replicate.py) |
