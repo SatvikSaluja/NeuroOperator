@@ -34,7 +34,9 @@ class Cell:
             self.nc.append(h.NetCon(None, syn))
 
 
-def solve(cells, x, p, coupled=False):
+def solve(cells, x, p, coupled=False, *, edges=None):
+    if edges is not None and not coupled:
+        raise ValueError("edges require coupled=True")
     start = time.perf_counter()
     for c, a in zip(cells, p):
         c.s.hh2.gnabar = c.g[0] * a[2]
@@ -55,7 +57,10 @@ def solve(cells, x, p, coupled=False):
         for j, c in enumerate(cells):
             y[j, t] = c.s.v
             if coupled and y[j, t] >= 0 and (t == 0 or y[j, t - 1] < 0) and t + D < T:
-                events[(j + 1) % len(cells), j % 2, t + D] += cfg["coupling"][j % 2]
+                if edges is None:
+                    events[(j + 1) % len(cells), j % 2, t + D] += cfg["coupling"][j % 2]
+                else:
+                    events[:, j % 2, t + D] += edges[j]
     assert np.isfinite(y).all() and y.min() > -150 and y.max() < 100
     return y, time.perf_counter() - start
 

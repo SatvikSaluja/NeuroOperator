@@ -1,5 +1,7 @@
 # Phase VI | Composing learned cells
 
+[Held-out sparse random networks and coupling stress test](wiring-v1/README.md)
+
 [Extended training on 16-cell rings](long-v1/README.md) · [Next independent test](long-v2/plan.md)
 
 [Can training on paired timing interventions improve transfer?](delta-v1/README.md)
