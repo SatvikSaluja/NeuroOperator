@@ -39,7 +39,7 @@ if arm == "fit":
     history = []
     elapsed = 0.0
     if ckpt.exists():
-        state = torch.load(ckpt, weights_only=True)
+        state = torch.load(ckpt, weights_only=False)
         start, history, elapsed = state["step"], state["hist"], state["seconds"]
         net.load_state_dict(state["state"])
         opt.load_state_dict(state["opt"])
@@ -47,7 +47,9 @@ if arm == "fit":
     for step in range(start, 7200):
         check()
         ids = np.random.default_rng([seed, step]).integers(len(x), size=16)
-        opt.param_groups[0]["lr"] = 0.0001 + 0.00095 * (1 + np.cos(np.pi * step / 7199))
+        opt.param_groups[0]["lr"] = float(
+            0.0001 + 0.00095 * (1 + np.cos(np.pi * step / 7199))
+        )
         output = forward(net, "adapt", (x[ids], None, None, None))[0]
         loss = torch.nn.functional.mse_loss(output, y[ids])
         opt.zero_grad()
