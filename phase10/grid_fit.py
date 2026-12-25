@@ -4,15 +4,15 @@ from torch.nn import functional as F
 import os,time
 torch.set_num_threads(1)
 C=Path('phase10/cache/grid')
-def data(base,n):
+def data(base,n,types=4):
  rows=[]
- for t in range(4):
+ for t in range(types):
   for j in range(base,base+n):
    with np.load(C/f'{t}-{j}.npz') as d:
     rows.append((d['x'],d['p'],d['y']))
  x,p,y=map(np.stack,zip(*rows))
  x=features_long(x.reshape(-1,3,128),np.repeat(p,4,0),128)
- tag=torch.arange(4).repeat_interleave(4*n)
+ tag=torch.arange(types).repeat_interleave(4*n)
  return torch.cat([x,F.one_hot(tag,4).float()[:,:,None].expand(-1,-1,128)],1),torch.tensor(y.reshape(-1,1024),dtype=torch.float32),tag
 class Model(nn.Module):
  def __init__(self,arm):

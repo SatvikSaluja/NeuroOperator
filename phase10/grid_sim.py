@@ -1,3 +1,4 @@
+import os
 import numpy as np,sys,datetime
 kind=int(sys.argv.pop())
 from horizon_sim import sim,Cell,trajectory,guard,Path
@@ -8,7 +9,8 @@ def main():
  c=Cell(typ%2,['L2','L5'][typ//2])
  vec=h.Vector().record(c.s._ref_v)
  out=Path('phase10/cache/grid');out.mkdir(exist_ok=True)
- for base,n in [(31000,12),(32000,64),(33000,24)]:
+ ranges=[(41000,512),(42000,64),(43000,128)] if os.getenv('MATCHED') else [(31000,12),(32000,64),(33000,24)]
+ for base,n in ranges:
   errors=[]
   for i in range(base,base+n):
    guard()
@@ -26,7 +28,8 @@ def main():
      y.append(z)
     with file.with_suffix('.tmp').open('wb') as f:np.savez_compressed(f,x=x,y=y,p=p)
     file.with_suffix('.tmp').replace(file)
+   if base>=41000:continue
    with np.load(file) as d:errors.extend(np.sqrt(((d['y']+65)**2).mean(1)))
-  print(typ,base,h.dt,np.mean(errors),flush=True)
+  print(typ,base,h.dt,4*n,flush=True)
   if base==31000:assert np.mean(errors)<100
 if __name__=='__main__':main()
