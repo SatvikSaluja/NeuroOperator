@@ -12,6 +12,10 @@ All results here are exploratory. [Protocol and amendments](PLAN.md). Validation
 * [Learning snapshots](learning.csv) from [train.py](train.py). Width and loss ablations share minibatches. Exponential and linear gates multiply the inferred rate by dt. These are learned updates, not an exact membrane model. Horizon models use a subset of prior training profiles. Full-sequence RMSE and centered relative error are means of trace metrics. F1 and F05 match upward zero crossings within ±1 and ±0.5 ms respectively. Window F1 treats each window independently. Intervals condition on observed seeds. No correction across exploratory model families.
 
 ## Timing information transfers across simulated cell types
+ 
+![Voltage error and paired uncertainty across three simulated cortical cell types](timing.png)
+
+[Plot script](figure.py) · [Vector PDF](timing.pdf)
 
 For an event with weight w arriving a fraction f into a half-millisecond bin, split w between adjacent bins with weights (1−f)w and fw. This preserves total input and the weighted time of arrival. It requires the original timestamp. The cell model is frozen. This is a preprocessing result for externally scheduled drives. It does not establish resolution invariance of the GRU or causality for a recurrent circuit.
 

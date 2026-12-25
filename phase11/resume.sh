@@ -22,6 +22,7 @@ for typ in 1 0; do
  REPLICATE=$typ "$ML" phase11/offset.py
 done
 "$ML" phase11/verify_offsets.py
+"$ML" phase11/figure.py
 jobs11=()
 for seed in 11 29 67; do
  bash phase11/worker.sh "$seed" >> phase11/cache/s$seed.log 2>&1 &
