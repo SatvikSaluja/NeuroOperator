@@ -1,5 +1,6 @@
 import sys,json,os
 sys.path.insert(0,'phase11')
+os.makedirs("phase10/cache",exist_ok=True)
 import train as t
 t.C=t.Path(os.environ.get('RETRAIN_DIR','phase12/cache/retrain'));t.C.mkdir(parents=True,exist_ok=True)
 k='w60-11-512-7200'
