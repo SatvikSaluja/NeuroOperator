@@ -1,0 +1,5 @@
+left,right,metric,change,low,high,valid
+proxy,other_sweeps,rmse,-1.9826223304534745,-3.1023814897163158,-0.8406633359739855,5000
+proxy,other_sweeps,relative,-0.5245058207019057,-0.8182408653572456,-0.29948958745510335,5000
+proxy,other_sweeps,F1,0.0,0.0,0.0,5000
+proxy,other_sweeps,F05,0.0,0.0,0.0,5000
