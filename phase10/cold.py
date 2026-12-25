@@ -16,7 +16,7 @@ from common import metrics
 torch.set_num_threads(1)
 seed = int(sys.argv[2])
 arm = sys.argv[3]
-ckpt = C / f"cold-{arm}-{seed}.pt"
+ckpt = C / f"cold-fit-{seed}.pt"
 if arm == "fit":
     import time
 
@@ -96,7 +96,7 @@ for k, drive in enumerate(("step", "ramp", "noise", "synaptic", "all")):
             },
         )
     )
-import csv
+    import csv
 
 with (C / f"cold-scores-{seed}.csv").open("w") as f:
     w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
