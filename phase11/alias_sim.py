@@ -1,5 +1,6 @@
+import os
 from grid import solve,Path,np
-for i in range(63000,63016):
+for i in (range(64000,64064) if os.getenv("PHASE_OFFSET") else range(63000,63016)):
  f=Path(f'phase11/cache/alias-{i}.npz')
  if f.exists():continue
  rng=np.random.default_rng(i);p=rng.uniform(.85,1.15,4)
