@@ -1,6 +1,6 @@
 """Fit fixed-budget models on training donors only; never reads test NWBs."""
 
-import sys, csv, json, hashlib, time, datetime
+import os, sys, csv, json, hashlib, time, datetime
 from pathlib import Path
 
 sys.path[:0] = ["phase6", "phase7", "phase8"]
@@ -88,7 +88,14 @@ def score(model, data):
 
 
 torch.set_num_threads(1)
-result_path = P / "human-fit-results.csv"
+prefix = "human"
+if os.getenv("ELIGIBLE")=="1":
+    prefix="eligible"
+    pool=[r["donor"] for r in csv.DictReader(open(P/"trainval.csv")) if r["split"]=="train" and int(r["used"])>=2]
+    assert len(pool)>=16
+    draws={str(n):[sorted(pool,key=lambda donor:hashlib.sha256(f"eligible10|{i}|{donor}".encode()).hexdigest())[:n] for i in range(5)] for n in [1,2,4,8,16]}
+    (P/"eligible_draws.json").write_text(json.dumps(draws,indent=2))
+result_path = P / f"{prefix}-fit-results.csv"
 cache = P / "cache/models"
 cache.mkdir(parents=True, exist_ok=True)
 out = list(csv.DictReader(open(result_path))) if result_path.exists() else []
@@ -120,7 +127,7 @@ for n in [0, 1, 2, 4, 8, 16]:
                 start = 0
                 hist = []
                 opt = torch.optim.Adam(model.parameters(), lr=0.002)
-                ck = cache / f"human-{method}-n{n}-d{draw}-s{seed}.pt"
+                ck = cache / f"{prefix}-{method}-n{n}-d{draw}-s{seed}.pt"
                 if n:
                     if ck.exists():
                         state = torch.load(ck, weights_only=False)
