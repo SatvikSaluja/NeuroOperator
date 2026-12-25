@@ -7,6 +7,8 @@ sys.path.insert(0, "phase8")
 import shared
 
 shared.P = Path("phase10")
+shared.C = Path("phase10/cache")
+shared.C.mkdir(parents=True, exist_ok=True)
 from cell import dataset, forward, load
 from shared import C, check, features, np, save, stack, torch
 from common import metrics
