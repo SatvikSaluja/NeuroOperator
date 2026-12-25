@@ -1,6 +1,6 @@
 # Can a readable neural state support a biological intervention?
 
-[Precommitment](PREREGISTRATION.md) · [Phase 7 audit](../AUDIT_PHASE7.md) · [Reviewer challenges](REVIEW.md) · [Extra checks](FINAL_CHECKS.md) · [Claim ledger](CLAIMS.md)
+[Precommitment](../docs/plans/phase8/PREREGISTRATION.md) · [Phase 7 audit](../AUDIT_PHASE7.md) · [Reviewer challenges](REVIEW.md) · [Extra checks](FINAL_CHECKS.md) · [Claim ledger](CLAIMS.md)
 
 A linear decoder recovered the sodium gain from a trained GRU with mean test R² .797. An untrained GRU scored .998. The gain is already an input. Editing the trained state along the decoder direction failed to reproduce the simulator's sodium perturbation in every seed. This is evidence against using decodability alone to establish mechanism. It cannot rule out nonlinear representations or other intervention directions.
 
@@ -38,7 +38,7 @@ For a +.05 sodium gain, we edited the hidden state at 16 ms with a minimum-lengt
 
 ## Feedback and drift
 
-The [forecast](PREREGISTRATION.md) of 3.5× [3,4] used prior results. We shifted the first predicted outgoing spike by .5 ms, leaving its source trajectory unchanged until feedback. We fit the geometric growth factor of binned event disagreement, including an offset of .01 to avoid log zero. This is a finite perturbation statistic, not a spectral radius. [Pooled event-rank shifts](gain.csv) use right-censoring at 64 ms and do not preserve cell identity.
+The [forecast](../docs/plans/phase8/PREREGISTRATION.md) of 3.5× [3,4] used prior results. We shifted the first predicted outgoing spike by .5 ms, leaving its source trajectory unchanged until feedback. We fit the geometric growth factor of binned event disagreement, including an offset of .01 to avoid log zero. This is a finite perturbation statistic, not a spectral radius. [Pooled event-rank shifts](gain.csv) use right-censoring at 64 ms and do not preserve cell identity.
 
 The base circuit crossed one at 3.44× and missed the accuracy gate at 3×, in the predicted range. Across 12 schedules per condition, [first failures](boundary.csv) were 3.5× at degree two, 4× at degree eight, 3× at both alternate delays and 5× vs 3× for fewer vs more reciprocal pairs. Low degree shifted in the wrong direction. Both delay variants and the penalty model failed without an observed gain crossing. Topology changes also alter realized inputs. The 2/4/8 ms [bin sensitivity](bins.csv) gave ≤1, 3.44 and 2.67 respectively. At 4 ms only 78.75% of bootstraps crossed by 5×, below the 80% rule. No robust critical coupling.
 
@@ -78,7 +78,7 @@ On Dec 23 a fresh Phase 7 clone matched its archive. The Phase 8 experiments wer
 
 ## Matched follow-up after audit recheck
 
-[Protocol f41aa97](MATCHED_PLAN.md). These exploratory tests reuse the locked profiles. All three new fits per arm use 200 updates with the original budget. The follow-up adds two context, two loss, two sodium-intervention and sixteen probe contrasts. Paired 95% intervals resample profiles with seeds averaged first. F1 uses ±1 ms.
+[Protocol f41aa97](../docs/plans/phase8/MATCHED_PLAN.md). These exploratory tests reuse the locked profiles. All three new fits per arm use 200 updates with the original budget. The follow-up adds two context, two loss, two sodium-intervention and sixteen probe contrasts. Paired 95% intervals resample profiles with seeds averaged first. F1 uses ±1 ms.
 
 **Memory.** The original truncation experiment preserved recurrent state. Resetting that state every 16 ms during both training and testing increased adapted-model RMSE from 13.79 to 16.92 mV (centered relative .729 to .985). In the scratch control, gradient horizon was 16 ms in both conditions. Retaining state reduced RMSE from 17.44 to 15.85 mV, a benefit of 1.58 [1.27, 1.89] mV. Centered relative error changed from .972 to .914, with an interval for the difference spanning zero. External conductance histories continued across resets. This isolates the benefit of recurrent memory under these fitting conditions. [Scores](context.csv) · [Contrasts](context_pairs.csv).
 

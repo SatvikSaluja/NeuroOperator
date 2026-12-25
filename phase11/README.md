@@ -1,6 +1,6 @@
 # Phase 11 — temporal resolution and composition
 
-All results here are exploratory. [Protocol and amendments](PLAN.md). Validation only. The 29 held-out DANDI assets are outside this phase. Use bash phase11/resume.sh in the existing workspace after workers exit. It requires Phase 6 weights, Phase 10 caches, env.sh and the two original Python environments. Cache files and large checkpoints are local. Training snapshots have separate step, budget and seed fields. Do not compare a partial sweep to a completed baseline. Training scripts stop at the battery guard or calendar cutoff. An interrupted GPU-free run can be resumed. A missing snapshot in a data-size curve can occur when its simulation prefix was incomplete at that step.
+All results here are exploratory. [Protocol and amendments](../docs/plans/phase11/PLAN.md). Validation only. The 29 held-out DANDI assets are outside this phase. Use bash phase11/resume.sh in the existing workspace after workers exit. It requires Phase 6 weights, Phase 10 caches, env.sh and the two original Python environments. Cache files and large checkpoints are local. Training snapshots have separate step, budget and seed fields. Do not compare a partial sweep to a completed baseline. Training scripts stop at the battery guard or calendar cutoff. An interrupted GPU-free run can be resumed. A missing snapshot in a data-size curve can occur when its simulation prefix was incomplete at that step.
 
 ## What the controls show
 

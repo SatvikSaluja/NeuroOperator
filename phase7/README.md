@@ -1,6 +1,6 @@
 # Phase 7 · transfer and failure tests
 
-[Design and amendments](PLAN.md) · [Fault map](../FAULTS.md) · [Cell inventory](cells.csv) · [Sources and SHA-256](sources.json)
+[Design and amendments](../docs/plans/phase7/PLAN.md) · [Fault map](../FAULTS.md) · [Cell inventory](cells.csv) · [Sources and SHA-256](sources.json)
 
 ## Replay
 

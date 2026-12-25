@@ -1,6 +1,6 @@
 # Phase 7 audit • 23 December 2026
 
-Target [f5cc3ff](https://github.com/SatvikSaluja/NeuroOperator/tree/f5cc3ff). [Criteria](phase8/AUDIT_PLAN.md) were committed as 582452f before the checks. The audit covers the Phase 7 tables and conclusions. It does not recertify earlier solver speed claims or validate the simulator's biology.
+Target [f5cc3ff](https://github.com/SatvikSaluja/NeuroOperator/tree/f5cc3ff). [Criteria](docs/plans/phase8/AUDIT_PLAN.md) were committed as 582452f before the checks. The audit covers the Phase 7 tables and conclusions. It does not recertify earlier solver speed claims or validate the simulator's biology.
 
 ## Independent computation
 

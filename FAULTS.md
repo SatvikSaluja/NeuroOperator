@@ -1,6 +1,6 @@
 # Where cortical surrogates fail
 
-[Protocol](phase7/PLAN.md) · [Reproduction](phase7/README.md) · [Outside data](phase7/fitted-ci.csv)
+[Protocol](docs/plans/phase7/PLAN.md) · [Reproduction](phase7/README.md) · [Outside data](phase7/fitted-ci.csv)
 
 Each case below identifies a row or group in a reproducible table. Run `bash phase7/run.sh` for the complete replay. Voltage pairs are **mean per-trace RMSE in mV / mean per-trace centered relative error**. Each trace is centered on its own temporal mean. F1 matches upward 0 mV crossings once each within ±1 ms. Empty pairs have undefined F1. The alarm endpoint is mean RMSE above 10 mV, regardless of F1. The fault map is exploratory. Reused Phase 6 results are retrospective, even when rescored under a new protocol.
 
@@ -86,7 +86,7 @@ Each case below identifies a row or group in a reproducible table. Run `bash pha
 
 ## Phase 8 follow-up
 
-[Audit of the ten original cases](AUDIT_PHASE7.md) · [Protocols](phase8/PREREGISTRATION.md) · [Full results](phase8/README.md)
+[Audit of the ten original cases](AUDIT_PHASE7.md) · [Protocols](docs/plans/phase8/PREREGISTRATION.md) · [Full results](phase8/README.md)
 
 | Earlier fault | Later check |
 |---|---|

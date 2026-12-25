@@ -1,6 +1,6 @@
 # Integrity audit • 23 December 2026
 
-Base [f8b8681](https://github.com/SatvikSaluja/NeuroOperator/tree/f8b8681). Retrospective [plan](PLAN.md) committed in ae87ccb. No model, threshold or stopping point selected. The checks found no exact train–test duplication or evidence of target leakage in the tested Phase 9 predictions. They cannot rule out every form of dependence.
+Base [f8b8681](https://github.com/SatvikSaluja/NeuroOperator/tree/f8b8681). Retrospective [plan](../docs/plans/integrity/PLAN.md) committed in ae87ccb. No model, threshold or stopping point selected. The checks found no exact train–test duplication or evidence of target leakage in the tested Phase 9 predictions. They cannot rule out every form of dependence.
 
 ## What was verified
 

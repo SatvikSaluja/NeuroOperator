@@ -20,7 +20,7 @@ At equal updates, cosine decay reduced RMSE by **2.80 mV** [2.57, 3.06], centere
 
 All 70 selected files downloaded. [Allen Cell Types](https://celltypes.brain-map.org/) supplied 50 cells. Two mouse motor cortex collections supplied 12 and eight additional subjects respectively. See [Scala et al., DANDI 000008](https://doi.org/10.48324/dandi.000008/0.211014.0809) and [temperature-controlled DANDI 000035](https://doi.org/10.48324/dandi.000035/0.211014.0808). IDs, NWB versions, hashes and retrieval dates are in [cells](cells.csv), [primary sources](sources.json) and [additional sources](temperature.json). The two DANDI collections should not be counted as independent labs.
 
-[Precommitted primary comparison](PLAN.md) uses the original 2,400-update models with unit gains. No real training. The 7,200-update check was specified after seeing primary results and used the same recordings. Both use measured currents. The full 64 ms window includes 8 ms before onset. The rest comparator uses that prestimulus segment. Also see the 56 ms post-onset rows and rest-adjusted controls in [summary](summary.csv).
+[Precommitted primary comparison](../docs/plans/phase9/PLAN.md) uses the original 2,400-update models with unit gains. No real training. The 7,200-update check was specified after seeing primary results and used the same recordings. Both use measured currents. The full 64 ms window includes 8 ms before onset. The rest comparator uses that prestimulus segment. Also see the 56 ms post-onset rows and rest-adjusted controls in [summary](summary.csv).
 
 | Current steps | Cells | Primary mV | Centered relative L2 | Primary F1 | Cosine mV |
 |---|---:|---:|---:|---:|---:|
