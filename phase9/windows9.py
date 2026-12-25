@@ -23,7 +23,7 @@ def window(u, v, tag, dandi):
     require(rate == v["starting_time"].attrs["rate"], "different rates")
     a, b = (np.asarray(z["starting_time"][()]).item() for z in (u, v))
     require(
-        (d and np.isnan(a) and np.isnan(b)) or abs(a - b) <= 1e-8,
+        (dandi and np.isnan(a) and np.isnan(b)) or abs(a - b) <= 1e-8,
         "unmatched sweep clocks",
     )
     i = u["data"][:].astype(float) * (1 if dandi else 1e12)
