@@ -22,7 +22,7 @@ if arm == "fit":
     p0 = d0["p"].repeat(4, 0)
     x0 = features(np.vstack(d0["x"]), p0)
     y0 = torch.FloatTensor((np.vstack(d0["y"]) + 65) / 30)
-    cases = [np.load(f"phase9/cache/depth{i}.npz") for i in range(448)]
+    cases = [np.load(f"phase8/cache/depth{i}.npz") for i in range(448)]
     xx = np.stack([z["x"] for z in cases])
     pp = np.stack([z["p"] for z in cases])
     yy = np.stack([z["y"] for z in cases])
@@ -68,7 +68,7 @@ state = torch.load(ckpt, weights_only=True)
 assert state["step"] == 7200
 net = load("adapt", seed, True).eval()
 net.load_state_dict(state["state"])
-cases = [np.load(f"phase9/cache/depth{i}.npz") for i in range(448, 576)]
+cases = [np.load(f"phase8/cache/depth{i}.npz") for i in range(448, 576)]
 xx = np.stack([z["x"] for z in cases])
 pp = np.stack([z["p"] for z in cases])
 y = np.vstack([z["y"] for z in cases])
