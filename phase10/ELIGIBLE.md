@@ -1,0 +1,2 @@
+# Secondary train-only eligibility analysis
+A subset of downloaded training assets lacks usable steps. Retain original incomplete-draw results separately. Before secondary fitting, use only training donors with at least two usable sweeps, rank by SHA256 of eligible10|draw|donor for draw 0 through 4, take nested prefixes of length 1,2,4,8,16. Same budgets, validation, metrics and controls as HUMAN_RUN. No use of validation performance in selection. Compare paired changes pretrained minus scratch on validation, reporting all seeds. No confirmatory claim or test access.
