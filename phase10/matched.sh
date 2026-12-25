@@ -8,6 +8,7 @@ exec 9>phase10/cache/matched/lock
 flock -n 9 || exit 1
 export MATCHED=1
 seq 0 2 | xargs -P 3 -n1 "$SIM" phase10/grid_sim.py
+"$ML" phase10/verify_matched.py
 pids=()
 for seed in 11 29 67; do
  SEED=$seed "$ML" phase10/matched.py >> phase10/cache/matched/$seed.log 2>&1 &
