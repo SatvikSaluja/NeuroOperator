@@ -10,3 +10,19 @@ All results here are exploratory. [Protocol and amendments](PLAN.md). Validation
 * [Timing](cost.csv) covers warmed CPU inference including input conversion vs sequential NEURON solve with voltage recording, excluding cell construction. Concurrent jobs and noncontemporaneous timings confound comparisons. Fit-only break-even excludes data generation. Solver has lower error. The C++ dipole solver has different targets. No GPU or matched-accuracy acceleration claim.
 * [Recording metadata](units.csv) and [audit](audit.py). All 651 used windows reproduced. The replay checks consistency, not recording quality. An initial starting-time scalar conversion failed and was fixed before replay. The initial adaptation process failed on a missing import before fitting. [Adaptation](adaptation.csv) uses recorded rest and optionally a training-group current scale. Raw errors are trace averages. Paired differences in [pairs.csv](pairs.csv) use equal donor weights. Skips are recorded in cache when a draw has no qualifying spike. [Fitting](human.py), [summary](report.py).
 * [Learning snapshots](learning.csv) from [train.py](train.py). Width and loss ablations share minibatches. Exponential and linear gates multiply the inferred rate by dt. These are learned updates, not an exact membrane model. Horizon models use a subset of prior training profiles. Full-sequence RMSE and centered relative error are means of trace metrics. F1 and F05 match upward zero crossings within ±1 and ±0.5 ms respectively. Window F1 treats each window independently. Intervals condition on observed seeds. No correction across exploratory model families.
+
+## Timing information transfers across simulated cell types
+
+For an event with weight w arriving a fraction f into a half-millisecond bin, split w between adjacent bins with weights (1−f)w and fw. This preserves total input and the weighted time of arrival. It requires the original timestamp. The cell model is frozen. This is a preprocessing result for externally scheduled drives. It does not establish resolution invariance of the GRU or causality for a recurrent circuit.
+
+Across three seeds, each with 64 profiles, the following results compare bin-left rounding to fractional placement. The two L2 models share new profiles, separate from L5. The paired 97.5% intervals resample profiles after averaging across seeds. Relative error subtracts each trace's mean.
+
+| Cell | RMSE mV | Improvement interval mV | Relative L2 | F1 ±1 ms | F1 ±0.5 ms |
+|---|---|---|---|---|---|
+| [L5 pyramidal](offset.csv) | 5.374 → 3.929 | [0.859–2.036](offset_pairs.csv) | .229 → .168 | .981 → .981 | .940 → .959 |
+| [L2 pyramidal](type0-offset.csv) | 6.122 → 4.727 | [0.716–2.064](type0-offset_pairs.csv) | .239 → .183 | .970 → .970 | .945 → .960 |
+| [L2 basket](type1-offset.csv) | 6.739 → 4.078 | [1.882–3.597](type1-offset_pairs.csv) | .304 → .184 | .965 → .978 | .954 → .973 |
+
+Nearest-bin rounding intervals included zero in every type. Evaluating the feature kernel at exact event offsets yielded lower mean errors than fractional placement for L2, but missed the strict F1 gate in L5. Noise-only predictions were invariant across encodings. In an artificial equal mixture of true and snapped events the two reference traces have identical binned inputs. Their midpoint minimizes conditional squared error, giving RMS ambiguity of half the pooled RMS difference. The [L5 value](floor.csv) of 3.19 mV is specific to this constructed distribution. It is a different aggregation from mean per-trace RMSE.
+
+[Simulator](alias_sim.py) · [Scorer](offset.py) · [Independent check](verify_offsets.py) · [72 recomputed model rows](recomputed.csv). Verification uses the saved predictions and freshly reads the cached reference arrays. It is not an independent retraining. No human transfer claim follows.

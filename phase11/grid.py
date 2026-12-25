@@ -3,10 +3,12 @@ sys.path.insert(0,'phase10')
 from horizon_sim import sim,Cell,np,guard,trajectory,Path
 h=sim.h
 ratio=float(os.getenv('RATIO','1'))
-cell=Cell(0,'L5')
-sec=cell.c._nrn_sections['apical_trunk']
-original=sec.L;sec.L*=ratio
-assert abs(sec.L/original-ratio)<1e-5
+typ=int(os.getenv('REPLICATE','2'))
+cell=Cell(typ%2,'L5' if typ==2 else 'L2')
+if ratio!=1:
+ sec=cell.c._nrn_sections['apical_trunk']
+ original=sec.L;sec.L*=ratio
+ assert abs(sec.L/original-ratio)<1e-5
 def solve(x,p,k,dt):
  guard()
  if datetime.datetime.now(datetime.timezone.utc)>=datetime.datetime(2026,12,31,20,tzinfo=datetime.timezone.utc):raise SystemExit('cutoff')

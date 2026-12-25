@@ -1,7 +1,9 @@
 import os
 from grid import solve,Path,np
-for i in (range(64000,64064) if os.getenv("PHASE_OFFSET") else range(63000,63016)):
- f=Path(f'phase11/cache/alias-{i}.npz')
+rep=os.getenv("REPLICATE")
+prefix=rep+"-" if rep else ""
+for i in range(65000,65064) if rep else (range(64000,64064) if os.getenv("PHASE_OFFSET") else range(63000,63016)):
+ f=Path(f"phase11/cache/alias-{prefix}{i}.npz")
  if f.exists():continue
  rng=np.random.default_rng(i);p=rng.uniform(.85,1.15,4)
  x=np.zeros((2,3,1024));x[0,0,128:896]=rng.uniform(.15,1.2)+rng.normal(0,.22,768)
