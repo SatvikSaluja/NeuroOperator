@@ -37,6 +37,7 @@ jobs11+=("$!")
 failed=0
 for child in "${jobs11[@]}"; do wait "$child" || failed=1; done
 "$ML" phase11/report.py
+"$ML" phase11/summarize.py
 "$ML" phase11/checkpoints.py
 if [ "$failed" -eq 0 ]; then
  "$ML" phase11/finish.py
