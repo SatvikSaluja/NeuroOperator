@@ -10,9 +10,11 @@ def main():
  vec=h.Vector().record(c.s._ref_v)
  out=Path('phase10/cache/grid');out.mkdir(exist_ok=True)
  ranges=[(41000,512),(42000,64),(43000,128)] if os.getenv('MATCHED') else [(31000,12),(32000,64),(33000,24)]
+ if os.getenv("EXPAND"):ranges=[(51000,4096)]
  for base,n in ranges:
   errors=[]
   for i in range(base,base+n):
+   if os.getenv("EXPAND") and (i-base)%int(os.getenv("PARTS","1"))!=int(os.getenv("PART","0")):continue
    guard()
    if datetime.datetime.now(datetime.timezone.utc)>=datetime.datetime(2026,12,31,20,tzinfo=datetime.timezone.utc):raise SystemExit()
    file=out/f'{typ}-{i}.npz'
