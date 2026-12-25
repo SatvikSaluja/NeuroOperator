@@ -1,0 +1,6 @@
+fault,old,new,reason
+coupling,"16-cell ring, gain 1x→4x",not run,single-cell cosine model cannot represent coupled rollout; task mismatch
+horizon,16-cell continuous rollout to 256ms,pending independent horizon study,single-cell adaptation is not the ring architecture
+threshold,same isolated L5 simulator and 16 profiles,same saved threshold profiles scored with cosine checkpoints,"retrospective historical cohort, exploratory"
+extrapolation,96 profiles outside one conductance box,"same saved profiles, three seeds","retrospective historical cohort, exploratory"
+input-family,Phase 9 2400-update scores,"same test cohort, 7200-update cosine",same-task paired recipe comparison

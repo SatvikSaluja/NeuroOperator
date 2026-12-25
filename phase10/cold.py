@@ -72,7 +72,7 @@ state = torch.load(ckpt, weights_only=True)
 assert state["step"] == 7200
 net = load("adapt", seed, True).eval()
 net.load_state_dict(state["state"])
-cases = [np.load(f"phase8/cache/depth{i}.npz") for i in range(448, 576)]
+cases = [np.load(f"phase8/cache/long9{i}.npz") for i in range(448, 576)]
 xx = np.stack([z["x"] for z in cases])
 pp = np.stack([z["p"] for z in cases])
 y = np.vstack([z["y"] for z in cases])
