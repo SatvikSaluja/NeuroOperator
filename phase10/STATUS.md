@@ -1,0 +1,9 @@
+# Exploratory Phase 10 runs
+
+Use bash phase10/resume.sh with one argument (grid, horizon or human) from the checkout with existing local caches and Phase 6 pretrained weights. Run only one copy per argument. After grid fitting run grid_report.py with the ML interpreter from env.sh. Grid scores are a snapshot of completed validation runs. Intervals require all three seeds. No endpoint data are used for pilot comparisons.
+
+The initial human extraction returned zero valid traces because windows9.window depended on the calling module's global d. Fixed to use its dandi argument. The access log includes both attempts. The donor split was committed late (see HUMAN_RUN.md). Test assets remain excluded from the fitting runner.
+
+The four grid labels are L2 pyramidal, L2 basket, L5 pyramidal and L5 basket in order. Across all 100 matched profiles and four inputs each, the maximum absolute difference between the two basket reference arrays was 0 mV. Holding out one basket label retains equivalent dynamics. Use held=4 for exclusion of both. Held=-1 includes all labels. The 16 kHz reference interpolates the 0.025 ms solver grid. All models consume 2 kHz inputs, so these results address output sampling only. Parameter counts differ. Training uses 300 updates from scratch and results cannot be compared directly to 7200-step adapted L5 models. No claims of real-time operation. Rows for rest repeat across models. Spike F1 uses 0 mV crossings and tolerances ±1 and ±0.5 ms. At 1 kHz the stricter metric requires the exact bin.
+
+Historical rescore and cold retrain are exploratory. The one-seed cold recipe did not reproduce warm continuation. Only the matched input-family error fell by more than half. Threshold and parameter extrapolation faults persisted. Horizon windows extrapolate the clock as well as the recurrent state, so drift cannot be attributed solely to recurrence.

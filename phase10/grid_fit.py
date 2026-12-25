@@ -48,7 +48,7 @@ def run(arm,s,hold):
  if out.exists():return
  torch.manual_seed(s)
  m=Model(arm);opt=torch.optim.Adam(m.parameters(),.002)
- idx=np.flatnonzero(tag.numpy()!=hold)
+ idx=np.flatnonzero((tag.numpy()%2==0) if hold==4 else tag.numpy()!=hold)
  ck=C/(key+'.pt');start=0;elapsed=0
  if ck.exists():
   start,elapsed,w,o=torch.load(ck,weights_only=True);m.load_state_dict(w);opt.load_state_dict(o)
@@ -64,7 +64,7 @@ def run(arm,s,hold):
  rows=[]
  with torch.no_grad():
   for t in range(4):
-   if hold>=0 and t!=hold:continue
+   if (hold==4 and t%2==0) or (0<=hold<4 and t!=hold):continue
    for k in [1,2,4,8,16]:
     truth=vy[vt==t,16//k-1::16//k].numpy()
     for mode in ['latent','linear','rest']:
@@ -77,5 +77,5 @@ def run(arm,s,hold):
 if __name__=='__main__':
  x,y,tag=data(32000,64);vx,vy,vt=data(33000,24)
  for s in [11,29,67]:
-  for h in [-1,0,1,2,3]:
+  for h in [-1,4,0,1,2,3]:
    for arm in ['gru','multi','local','spectral']:run(arm,s,h)
