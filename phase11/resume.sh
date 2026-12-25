@@ -6,9 +6,17 @@ mkdir -p phase11/cache
 exec 7>phase11/cache/resume.lock
 flock -n 7
 bash phase11/library.sh
+"$ML" phase11/library_manifest.py
 "$SIM" phase11/audit.py
 for r in 1 .8 .9 1.1 1.2; do RATIO=$r "$SIM" phase11/grid.py; done
 "$ML" phase11/transfer.py
+"$ML" phase11/resample.py
+"$SIM" phase11/circuit_sim.py
+"$ML" phase11/circuit.py
+"$SIM" phase11/alias_sim.py
+"$ML" phase11/alias_score.py
+PHASE_OFFSET=1 "$SIM" phase11/alias_sim.py
+"$ML" phase11/offset.py
 jobs11=()
 for seed in 11 29 67; do
  bash phase11/worker.sh "$seed" >> phase11/cache/s$seed.log 2>&1 &
