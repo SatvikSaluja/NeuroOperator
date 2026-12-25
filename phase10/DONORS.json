@@ -1,0 +1,305 @@
+{
+  "salt": "phase10-human-holdout-20261225",
+  "rule": "sha256(salt + \":\" + donor_id) first 8 hex modulo 10; 0..5 train, 6..7 validation, 8..9 test",
+  "metadata_sha256": "c5e466bee1c9d0b112ef046929c68cae54846cdf8681cb5e059ae7284295669e",
+  "prior_donors_excluded": [
+    "312883129",
+    "313401544",
+    "313401568",
+    "313403614",
+    "313403626",
+    "313403638",
+    "314059203",
+    "318293697",
+    "318293709",
+    "318293733",
+    "319194366",
+    "319194378",
+    "319194402",
+    "319194414",
+    "319194438",
+    "319194450",
+    "320827555",
+    "320827603",
+    "320827615",
+    "321567108",
+    "322489562",
+    "322489575",
+    "322489588",
+    "324234482",
+    "339692203",
+    "339692319",
+    "339692340",
+    "385562246",
+    "385562259",
+    "472963244",
+    "487502058",
+    "487505044",
+    "488771222",
+    "500830126",
+    "504919864",
+    "504921484",
+    "517325289",
+    "518229880",
+    "518641172",
+    "520276747",
+    "524848408",
+    "526633593",
+    "527747035",
+    "528574320",
+    "529678110",
+    "536912860",
+    "539522943",
+    "541516760",
+    "541755848",
+    "545106104",
+    "545510854",
+    "548298531",
+    "557958365",
+    "561414332",
+    "567704703",
+    "569008241",
+    "569800644",
+    "571364629",
+    "571458187",
+    "576060516",
+    "587641390",
+    "596832620",
+    "611526465",
+    "614077275",
+    "616736004",
+    "636948822"
+  ],
+  "donors": {
+    "486909083": {
+      "split": "train",
+      "cells": [
+        {
+          "specimen": "488386626",
+          "layer": "3",
+          "region": "IFG",
+          "dendrite": "aspiny",
+          "stimulus_id": 618224815,
+          "assignment": "train"
+        },
+        {
+          "specimen": "488386431",
+          "layer": "3",
+          "region": "IFG",
+          "dendrite": "spiny",
+          "stimulus_id": 743068411,
+          "assignment": "train"
+        },
+        {
+          "specimen": "488386504",
+          "layer": "3",
+          "region": "IFG",
+          "dendrite": "aspiny",
+          "stimulus_id": 618225494,
+          "assignment": "train"
+        },
+        {
+          "specimen": "486940963",
+          "layer": "3",
+          "region": "IFG",
+          "dendrite": "spiny",
+          "stimulus_id": 664222041,
+          "assignment": "train"
+        }
+      ]
+    },
+    "592433014": {
+      "split": "validation",
+      "cells": [
+        {
+          "specimen": "592483575",
+          "layer": "5",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 618073304,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "592472734",
+          "layer": "4",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 743065386,
+          "assignment": "validation"
+        }
+      ]
+    },
+    "595536280": {
+      "split": "train",
+      "cells": [
+        {
+          "specimen": "595568262",
+          "layer": "1",
+          "region": "MTG",
+          "dendrite": "sparsely spiny",
+          "stimulus_id": 616988352,
+          "assignment": "train"
+        },
+        {
+          "specimen": "595562635",
+          "layer": "4",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 616988360,
+          "assignment": "train"
+        },
+        {
+          "specimen": "595570553",
+          "layer": "4",
+          "region": "MTG",
+          "dendrite": "sparsely spiny",
+          "stimulus_id": 616988376,
+          "assignment": "train"
+        }
+      ]
+    },
+    "595954915": {
+      "split": "validation",
+      "cells": [
+        {
+          "specimen": "596020931",
+          "layer": "4",
+          "region": "MTG",
+          "dendrite": "aspiny",
+          "stimulus_id": 618072118,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "596049209",
+          "layer": "1",
+          "region": "MTG",
+          "dendrite": "aspiny",
+          "stimulus_id": 616988541,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "595999306",
+          "layer": "1",
+          "region": "MTG",
+          "dendrite": "sparsely spiny",
+          "stimulus_id": 616988556,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "613944404",
+          "layer": "6",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 725394321,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "596052605",
+          "layer": "6",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 618071337,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "596036453",
+          "layer": "1",
+          "region": "MTG",
+          "dendrite": "sparsely spiny",
+          "stimulus_id": 618071653,
+          "assignment": "validation"
+        },
+        {
+          "specimen": "596028822",
+          "layer": "1",
+          "region": "MTG",
+          "dendrite": "aspiny",
+          "stimulus_id": 616988368,
+          "assignment": "validation"
+        }
+      ]
+    },
+    "601901227": {
+      "split": "test",
+      "cells": [
+        {
+          "specimen": "601927090",
+          "layer": "3",
+          "region": "MTG",
+          "dendrite": "aspiny",
+          "stimulus_id": 668339231,
+          "assignment": "test"
+        },
+        {
+          "specimen": "601950719",
+          "layer": "5",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 725395128,
+          "assignment": "test"
+        },
+        {
+          "specimen": "601958555",
+          "layer": "4",
+          "region": "MTG",
+          "dendrite": "spiny",
+          "stimulus_id": 668339565,
+          "assignment": "test"
+        }
+      ]
+    },
+    "643488707": {
+      "split": "train",
+      "cells": [
+        {
+          "specimen": "643572206",
+          "layer": "3",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807052,
+          "assignment": "train"
+        },
+        {
+          "specimen": "643582610",
+          "layer": "3",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807092,
+          "assignment": "train"
+        },
+        {
+          "specimen": "643589588",
+          "layer": "3",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807117,
+          "assignment": "train"
+        },
+        {
+          "specimen": "643575207",
+          "layer": "3",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807112,
+          "assignment": "train"
+        },
+        {
+          "specimen": "643584386",
+          "layer": "5",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807107,
+          "assignment": "train"
+        },
+        {
+          "specimen": "643625553",
+          "layer": "5",
+          "region": "PLP",
+          "dendrite": "aspiny",
+          "stimulus_id": 742807087,
+          "assignment": "train"
+        }
+      ]
+    }
+  }
+}
