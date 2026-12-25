@@ -5,7 +5,7 @@ def combine(prefix,name):
  return rows
 def per(v,y):
  e=v-y
- return np.stack([np.sqrt((e**2).mean(1)),e.std(1)/y.std(1)])
+ return np.stack([np.sqrt((e**2).mean(-1)),e.std(-1)/y.std(-1)])
 def pair(label,d):
  ix=np.random.default_rng(51).integers(d.shape[1],size=(5000,d.shape[1]))
  for name,v in zip(['rmse','relative'],d):
