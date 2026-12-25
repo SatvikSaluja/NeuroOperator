@@ -450,6 +450,13 @@ Dashes indicate unavailable or inapplicable measures. Each row retains its own c
 | P11 human | rest | trace weights, 1 train donors | 300 | human validation | 22 donors / 145 sweeps | 11/29/67 | 8.50109 | 0.94914 | 0.00306 | 0.00306 |  | exploratory | phase11/adaptation_means.csv |
 | P11 human | rest | trace weights, 16 train donors | 300 | human validation | 22 donors / 145 sweeps | 11/29/67 | 7.25553 | 0.74307 | 0.00000 | 0.00000 |  | exploratory | phase11/adaptation_means.csv |
 | P11 human | rest | trace weights, 4 train donors | 300 | human validation | 22 donors / 145 sweeps | 11/29/67 | 7.51996 | 0.76415 | 0.00000 | 0.00000 |  | exploratory | phase11/adaptation_means.csv |
+| P12 normalized | pretrained | 16 donors, rest and current | 300 | human validation | 22 donors / 145 sweeps | 11/29/67 | 7.65841 | 0.69222 | 0.00000 | 0.00000 |  | exploratory | phase12/normalized.csv |
+| P12 normalized | scratch | 16 donors, rest and current | 300 | human validation | 22 donors / 145 sweeps | 11/29/67 | 7.74157 | 0.73513 | 0.00000 | 0.00000 |  | exploratory | phase12/normalized.csv |
+| P5 coverage | Fvarnet | ensemble | see source | final | 256 | see source | — | — | — | — | nominal 90% coverage 0.91015625 | exploratory | phase5/results/conformal.csv |
+| Paired normalized_pairs | pretrained vs scratch | profile or donor bootstrap | see arms | normalized_pairs | 22 | 11/29/67 | — | — | — | — | rmse change -0.08315298575645258 95% CI [-0.1851299678335911, 0.018814814812054784] | exploratory | phase12/normalized_pairs.csv |
+| Paired normalized_pairs | pretrained vs scratch | profile or donor bootstrap | see arms | normalized_pairs | 22 | 11/29/67 | — | — | — | — | relative change -0.04291211312305854 95% CI [-0.06858943857996665, -0.020130522222891644] | exploratory | phase12/normalized_pairs.csv |
+| Paired normalized_pairs | pretrained vs scratch | profile or donor bootstrap | see arms | normalized_pairs | 22 | 11/29/67 | — | — | — | — | F1 change 0.0 95% CI [0.0, 0.0] | exploratory | phase12/normalized_pairs.csv |
+| Paired normalized_pairs | pretrained vs scratch | profile or donor bootstrap | see arms | normalized_pairs | 22 | 11/29/67 | — | — | — | — | F05 change 0.0 95% CI [0.0, 0.0] | exploratory | phase12/normalized_pairs.csv |
 | P12 seed | GRU60-7200 | cosine | 7200 | fresh | 128 profiles | 11 | 3.27345 | 0.14979 | 0.97604 | 0.96936 |  | locked test | phase12/final_seeds.csv |
 | P12 seed | GRU60-7200 | cosine | 7200 | fresh | 128 profiles | 29 | 3.30503 | 0.15230 | 0.97549 | 0.96908 |  | locked test | phase12/final_seeds.csv |
 | P12 seed | GRU60-7200 | cosine | 7200 | fresh | 128 profiles | 67 | 3.28826 | 0.14915 | 0.97212 | 0.96540 |  | locked test | phase12/final_seeds.csv |

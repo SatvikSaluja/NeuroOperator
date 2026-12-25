@@ -59,13 +59,18 @@ for src,fields,study,n in [('phase11/circuits.csv','topology feedback','predicte
   add('P11 '+study,name,'solver' if solver else 'frozen wide','—' if solver else 7200,'62000+' if 'circuits' in src else '61000+',n,src,rs,seed='fixed' if solver else '11/29/67')
 src='phase11/adaptation_means.csv'
 for r in read(src):add('P11 human',r['arm'],'trace weights, '+r['n']+' train donors',300,'human validation','22 donors / 145 sweeps',src,[r])
-for f in ['final_seeds','final_pairs','events_pairs','human_pairs','within_pairs','interaction','short_pairs','long_pairs']:
+for r in read('phase12/normalized.csv'):
+ add('P12 normalized',r['model'],'16 donors, rest and current',300,'human validation','22 donors / 145 sweeps','phase12/normalized.csv',[r])
+for r in read('phase5/results/conformal.csv'):
+ if r['split']=='final' and r['method']=='Fvarnet' and r['q']=='0.9' and r['scaling']=='ensemble':
+  add('P5 coverage','Fvarnet','ensemble','see source','final',r['n'],'phase5/results/conformal.csv',[],seed='see source',other='nominal 90% coverage '+r['coverage'])
+for f in ['normalized_pairs','final_seeds','final_pairs','events_pairs','human_pairs','within_pairs','interaction','short_pairs','long_pairs']:
  src='phase12/'+f+'.csv'
  for r in read(src):
   if f=='final_seeds':
    add('P12 seed',r['model'],'cosine',r['model'].split('-')[-1],'fresh','128 profiles',src,[r],seed=r['seed'],status='locked test')
   else:
-   add('Paired '+f,r.get('left','interaction')+' vs '+r.get('right','control'),'profile or donor bootstrap','see arms',f,{'final_pairs':128,'events_pairs':64,'human_pairs':22,'within_pairs':22,'interaction':64,'short_pairs':64,'long_pairs':8}[f],src,[],status='locked test' if f=='final_pairs' else 'exploratory',other=r['metric']+' change '+r['change']+' 95% CI ['+r['low']+', '+r['high']+']')
+   add('Paired '+f,r.get('left','interaction')+' vs '+r.get('right','control'),'profile or donor bootstrap','see arms',f,{'normalized_pairs':22,'final_pairs':128,'events_pairs':64,'human_pairs':22,'within_pairs':22,'interaction':64,'short_pairs':64,'long_pairs':8}[f],src,[],status='locked test' if f=='final_pairs' else 'exploratory',other=r['metric']+' change '+r['change']+' 95% CI ['+r['low']+', '+r['high']+']')
 header=['Result','Model','Training recipe','Updates','Test set','Size','Seeds','RMSE mV','Centered relative L2','F1 ±1 ms','F1 ±0.5 ms','Other measure','Status','Source']
 with (out/'CANONICAL_RESULTS.csv').open('w') as f:
  w=csv.writer(f,lineterminator='\n');w.writerows([header,*rows])

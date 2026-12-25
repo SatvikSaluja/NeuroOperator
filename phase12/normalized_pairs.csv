@@ -1,0 +1,5 @@
+left,right,metric,change,low,high,valid
+pretrained,scratch,rmse,-0.08315298575645258,-0.1851299678335911,0.018814814812054784,5000
+pretrained,scratch,relative,-0.04291211312305854,-0.06858943857996665,-0.020130522222891644,5000
+pretrained,scratch,F1,0.0,0.0,0.0,5000
+pretrained,scratch,F05,0.0,0.0,0.0,5000
