@@ -7,11 +7,11 @@ def save(name,rows):
  with f.with_suffix('.part').open('w') as z:
   w=csv.DictWriter(z,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  f.with_suffix('.part').replace(f)
-def stats(v,y,ids,events=None):
+def stats(v,y,ids,events=None,truth=None):
  e=v-y
  assert np.isfinite(e).all()
  def crossings(z):return (z>=0)&(np.c_[np.full(len(z),-65),z[:,:-1]]<0)
- a=crossings(v) if events is None else events;b=crossings(y)
+ a=crossings(v) if events is None else events;b=crossings(y) if truth is None else truth
  rows=[]
  for u,w in zip(a,b):
   s,t=map(np.flatnonzero,(u,w));line=[len(s)+len(t)]
