@@ -7,6 +7,7 @@ exec 7>phase11/cache/resume.lock
 flock -n 7
 bash phase11/library.sh
 "$ML" phase11/library_manifest.py
+"$ML" phase11/verify_library.py >phase11/library_check.txt
 "$ML" phase11/prefix.py
 "$SIM" phase11/audit.py
 for r in 1 .8 .9 1.1 1.2; do RATIO=$r "$SIM" phase11/grid.py; done

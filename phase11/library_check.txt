@@ -1,0 +1,1 @@
+12288 unique cell/profile archives; 49152 finite trajectories; 4096 unique paired inputs; zero exact input duplicates against Phase 10 matched manifest.
