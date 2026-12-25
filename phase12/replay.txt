@@ -1,0 +1,5 @@
+Six synthetic prediction arrays and paired intervals verified
+Both canonical tables match
+w60-11-512-7200 7200 3.4186058 0.15893286 0.9699445579223811
+Exact match for all tensors and four validation metrics
+164.56 seconds

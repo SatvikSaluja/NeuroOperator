@@ -1,6 +1,6 @@
 Result,Model,Training recipe,Updates,Test set,Size,Seeds,RMSE mV,Centered relative L2,F1 ±1 ms,F1 ±0.5 ms,Other measure,Status,Source
-P12 final,GRU60-7200,"512 profiles, cosine",7200,fresh 870001–870128,128 profiles / 1536 traces,11/29/67,3.28892,0.15041,0.97455,0.96795,,locked test,phase12/final.csv
-P12 final,GRU60-30000,"512 profiles, cosine",30000,fresh 870001–870128,128 profiles / 1536 traces,11/29/67,1.99388,0.09089,0.98934,0.98475,,locked test,phase12/final.csv
+P12 final,GRU60-7200,"GRU width 60, 512 profiles, cosine",7200,fresh 870001–870128,128 profiles / 1536 traces / 3 templates / 4 drives,11/29/67,3.28892,0.15041,0.97455,0.96795,,locked test,phase12/final.csv
+P12 final,GRU60-30000,"GRU width 60, 512 profiles, cosine",30000,fresh 870001–870128,128 profiles / 1536 traces / 3 templates / 4 drives,11/29/67,1.99388,0.09089,0.98934,0.98475,,locked test,phase12/final.csv
 P12 human,flat,"16 training donors, equal donor weights",closed form,human validation,22 donors / 145 sweeps,fixed,14.58312,1.00000,0.00000,0.00000,,exploratory,phase12/human.csv
 P12 human,mean,"16 training donors, equal donor weights",closed form,human validation,22 donors / 145 sweeps,fixed,8.77314,0.95929,0.00000,0.00000,,exploratory,phase12/human.csv
 P12 human,glm,"16 training donors, equal donor weights",300,human validation,22 donors / 145 sweeps,11/29/67,8.96032,0.80503,0.00000,0.00000,,exploratory,phase12/human.csv
@@ -33,38 +33,38 @@ P12 short,64ms-3.5,"sparse sweep, gain suffix",30000+300,stress-v1,64 schedules,
 P12 short,256ms-3.5,"sparse sweep, gain suffix",30000+300,stress-v1,64 schedules,11/29/67,12.25948,0.50682,0.82381,0.75953,,exploratory,phase12/short.csv
 P12 short,64ms-4.0,"sparse sweep, gain suffix",30000+300,stress-v1,64 schedules,11/29/67,12.40061,0.51220,0.82010,0.76064,,exploratory,phase12/short.csv
 P12 short,256ms-4.0,"sparse sweep, gain suffix",30000+300,stress-v1,64 schedules,11/29/67,13.07441,0.53972,0.80479,0.73783,,exploratory,phase12/short.csv
-P12 long,64ms-0,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,4.04600,0.15929,0.98208,0.96252,,exploratory,phase12/long.csv
-P12 long,256ms-0,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,5.60901,0.22503,0.97140,0.95016,,exploratory,phase12/long.csv
-P12 long,64ms-32,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,6.49425,0.33902,0.90064,0.86143,,exploratory,phase12/long.csv
-P12 long,256ms-32,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.67312,0.41429,0.85646,0.80805,,exploratory,phase12/long.csv
-P12 long,64ms-64,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.89248,1.02982,0.74246,0.67836,,exploratory,phase12/long.csv
-P12 long,256ms-64,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.95207,0.53868,0.85298,0.79107,,exploratory,phase12/long.csv
-P12 long,64ms-96,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,16.12047,1.18845,0.45145,0.36009,,exploratory,phase12/long.csv
-P12 long,256ms-96,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.02298,0.77261,0.63177,0.52953,,exploratory,phase12/long.csv
-P12 long,64ms-128,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.49850,1.33082,0.66125,0.58802,,exploratory,phase12/long.csv
-P12 long,256ms-128,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.85650,0.57007,0.85269,0.80634,,exploratory,phase12/long.csv
-P12 long,64ms-160,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.24137,1.22645,0.24749,0.21149,,exploratory,phase12/long.csv
-P12 long,256ms-160,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.85992,0.75409,0.60829,0.51758,,exploratory,phase12/long.csv
-P12 long,64ms-192,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,16.21598,1.10653,0.40333,0.31294,,exploratory,phase12/long.csv
-P12 long,256ms-192,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.30913,0.54584,0.82457,0.75905,,exploratory,phase12/long.csv
-P12 long,64ms-224,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.43921,1.09811,0.08964,0.08964,,exploratory,phase12/long.csv
-P12 long,256ms-224,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.07466,0.76025,0.66521,0.53060,,exploratory,phase12/long.csv
-P12 long,64ms-256,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,18.07470,0.99078,0.32106,0.24795,,exploratory,phase12/long.csv
-P12 long,256ms-256,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,7.97556,0.41866,0.87926,0.83820,,exploratory,phase12/long.csv
-P12 long,64ms-288,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,15.85224,1.10074,0.05609,0.03956,,exploratory,phase12/long.csv
-P12 long,256ms-288,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.79213,0.64063,0.73425,0.62767,,exploratory,phase12/long.csv
-P12 long,64ms-320,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,20.12751,1.01065,0.16993,0.12122,,exploratory,phase12/long.csv
-P12 long,256ms-320,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.86245,0.53297,0.83600,0.75676,,exploratory,phase12/long.csv
-P12 long,64ms-352,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,17.24508,1.06783,0.01140,0.00570,,exploratory,phase12/long.csv
-P12 long,256ms-352,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,11.69720,0.69938,0.58486,0.47193,,exploratory,phase12/long.csv
-P12 long,64ms-384,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,22.20362,0.98045,0.12027,0.06660,,exploratory,phase12/long.csv
-P12 long,256ms-384,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.94473,0.57561,0.81217,0.74812,,exploratory,phase12/long.csv
-P12 long,64ms-416,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,20.16521,1.32026,0.02168,0.01626,,exploratory,phase12/long.csv
-P12 long,256ms-416,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,11.49264,0.66940,0.44579,0.37297,,exploratory,phase12/long.csv
-P12 long,64ms-448,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,23.46904,1.06044,0.07820,0.04805,,exploratory,phase12/long.csv
-P12 long,256ms-448,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.65032,0.55665,0.78524,0.70461,,exploratory,phase12/long.csv
-P12 long,64ms-480,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,24.19921,1.39670,0.00580,0.00000,,exploratory,phase12/long.csv
-P12 long,256ms-480,"sparse 1x, window start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.09011,0.70449,0.45060,0.38926,,exploratory,phase12/long.csv
+P12 long,64ms-0,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,4.04600,0.15929,0.98208,0.96252,,exploratory,phase12/long.csv
+P12 long,256ms-0,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,5.60901,0.22503,0.97140,0.95016,,exploratory,phase12/long.csv
+P12 long,64ms-32,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,6.49425,0.33902,0.90064,0.86143,,exploratory,phase12/long.csv
+P12 long,256ms-32,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.67312,0.41429,0.85646,0.80805,,exploratory,phase12/long.csv
+P12 long,64ms-64,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.89248,1.02982,0.74246,0.67836,,exploratory,phase12/long.csv
+P12 long,256ms-64,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.95207,0.53868,0.85298,0.79107,,exploratory,phase12/long.csv
+P12 long,64ms-96,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,16.12047,1.18845,0.45145,0.36009,,exploratory,phase12/long.csv
+P12 long,256ms-96,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.02298,0.77261,0.63177,0.52953,,exploratory,phase12/long.csv
+P12 long,64ms-128,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.49850,1.33082,0.66125,0.58802,,exploratory,phase12/long.csv
+P12 long,256ms-128,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,8.85650,0.57007,0.85269,0.80634,,exploratory,phase12/long.csv
+P12 long,64ms-160,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.24137,1.22645,0.24749,0.21149,,exploratory,phase12/long.csv
+P12 long,256ms-160,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.85992,0.75409,0.60829,0.51758,,exploratory,phase12/long.csv
+P12 long,64ms-192,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,16.21598,1.10653,0.40333,0.31294,,exploratory,phase12/long.csv
+P12 long,256ms-192,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.30913,0.54584,0.82457,0.75905,,exploratory,phase12/long.csv
+P12 long,64ms-224,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,14.43921,1.09811,0.08964,0.08964,,exploratory,phase12/long.csv
+P12 long,256ms-224,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.07466,0.76025,0.66521,0.53060,,exploratory,phase12/long.csv
+P12 long,64ms-256,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,18.07470,0.99078,0.32106,0.24795,,exploratory,phase12/long.csv
+P12 long,256ms-256,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,7.97556,0.41866,0.87926,0.83820,,exploratory,phase12/long.csv
+P12 long,64ms-288,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,15.85224,1.10074,0.05609,0.03956,,exploratory,phase12/long.csv
+P12 long,256ms-288,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.79213,0.64063,0.73425,0.62767,,exploratory,phase12/long.csv
+P12 long,64ms-320,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,20.12751,1.01065,0.16993,0.12122,,exploratory,phase12/long.csv
+P12 long,256ms-320,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,9.86245,0.53297,0.83600,0.75676,,exploratory,phase12/long.csv
+P12 long,64ms-352,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,17.24508,1.06783,0.01140,0.00570,,exploratory,phase12/long.csv
+P12 long,256ms-352,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,11.69720,0.69938,0.58486,0.47193,,exploratory,phase12/long.csv
+P12 long,64ms-384,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,22.20362,0.98045,0.12027,0.06660,,exploratory,phase12/long.csv
+P12 long,256ms-384,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.94473,0.57561,0.81217,0.74812,,exploratory,phase12/long.csv
+P12 long,64ms-416,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,20.16521,1.32026,0.02168,0.01626,,exploratory,phase12/long.csv
+P12 long,256ms-416,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,11.49264,0.66940,0.44579,0.37297,,exploratory,phase12/long.csv
+P12 long,64ms-448,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,23.46904,1.06044,0.07820,0.04805,,exploratory,phase12/long.csv
+P12 long,256ms-448,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,10.65032,0.55665,0.78524,0.70461,,exploratory,phase12/long.csv
+P12 long,64ms-480,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,24.19921,1.39670,0.00580,0.00000,,exploratory,phase12/long.csv
+P12 long,256ms-480,"sparse 1x, 512 ms in 32 ms windows, start ms",30000+300,stress-v1 extended,8 schedules,11/29/67,12.09011,0.70449,0.45060,0.38926,,exploratory,phase12/long.csv
 History,FNO,dipole study,see source,historical ID,48 ID,see source,—,—,—,—,"aggregate relative L2 .855 nominal, .452 fixed events, variance fraction .726",exploratory,docs/REPORT.md
 History,event vs nominal,dipole study,see source,historical ID,64 schedules,see source,—,—,—,—,"gain MAE .177 vs .208, reassignment fractions .319 and .127",exploratory,phase2/REPORT.md
 History,coarse to constrained,dipole study,see source,historical ID,64 schedules,see source,—,—,—,—,"graph change ratio .063, aggregate relative L2 .385 to .274",exploratory,phase3/REPORT.md
@@ -256,9 +256,9 @@ phase8,adapt,coverage / stress,see source,coverage.csv,24,11/29/67,13.78955,0.72
 P9 L5,GRU,constant-2400,2400,long9,128 profiles,11/29/67,7.62647,0.39621,0.89024,—,,exploratory,phase9/long_scores.csv
 P9 L5,GRU,constant-7200,7200,long9,128 profiles,11/29/67,6.30325,0.30764,0.95952,—,,exploratory,phase9/long_scores.csv
 P9 L5,GRU,cosine-7200,7200,long9,128 profiles,11/29/67,3.50228,0.18678,0.98263,—,,exploratory,phase9/long_scores.csv
-P10 matched,gru,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces,11/29/67,4.40521,0.21016,0.95319,0.94067,,exploratory,phase10/matched_test.csv
-P10 matched,wide,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces,11/29/67,3.26221,0.15473,0.96903,0.96342,,exploratory,phase10/matched_test.csv
-P10 matched,multi,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces,11/29/67,4.39679,0.21316,0.94800,0.93016,,exploratory,phase10/matched_test.csv
+P10 matched,gru,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces / 3 templates / 4 drives,11/29/67,4.40521,0.21016,0.95319,0.94067,,exploratory,phase10/matched_test.csv
+P10 matched,wide,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces / 3 templates / 4 drives,11/29/67,3.26221,0.15473,0.96903,0.96342,,exploratory,phase10/matched_test.csv
+P10 matched,multi,41000–41511 cosine,7200,43000–43127,128 profiles / 1536 traces / 3 templates / 4 drives,11/29/67,4.39679,0.21316,0.94800,0.93016,,exploratory,phase10/matched_test.csv
 P10 horizon,GRU,train/test ms 64 256,7200,L5 horizon,128 profiles,11/29/67,18.67361,0.88350,0.60515,0.58026,,exploratory,phase10/horizon_scores.csv
 P10 horizon,GRU,train/test ms 64 512,7200,L5 horizon,128 profiles,11/29/67,26.10676,1.13021,0.40142,0.38487,,exploratory,phase10/horizon_scores.csv
 P10 horizon,GRU,train/test ms 128 256,7200,L5 horizon,128 profiles,11/29/67,11.56315,0.59382,0.68481,0.66613,,exploratory,phase10/horizon_scores.csv
@@ -598,3 +598,91 @@ Paired long_pairs,256ms-480 vs 64ms-480,profile or donor bootstrap,see arms,long
 Paired long_pairs,256ms-480 vs 64ms-480,profile or donor bootstrap,see arms,long_pairs,8,11/29/67,—,—,—,—,"relative change -0.692214375780597 95% CI [-0.8750476977493379, -0.5173920848857186]",exploratory,phase12/long_pairs.csv
 Paired long_pairs,256ms-480 vs 64ms-480,profile or donor bootstrap,see arms,long_pairs,8,11/29/67,—,—,—,—,"F1 change 0.44480249975273545 95% CI [0.35884575952652725, 0.514774026657949]",exploratory,phase12/long_pairs.csv
 Paired long_pairs,256ms-480 vs 64ms-480,profile or donor bootstrap,see arms,long_pairs,8,11/29/67,—,—,—,—,"F05 change 0.3892558579305567 95% CI [0.3196766075585242, 0.4453733788215328]",exploratory,phase12/long_pairs.csv
+P5 CPU,C40,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.0 mean ms 499.9138313750488,exploratory,phase5/results/timing.csv
+P5 CPU,C16,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 2.138452655035149 mean ms 233.77362608331018,exploratory,phase5/results/timing.csv
+P5 CPU,C20,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.777576005657628 mean ms 281.2334492499531,exploratory,phase5/results/timing.csv
+P5 CPU,C20cell,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.7210076004559434 mean ms 290.4774105835486,exploratory,phase5/results/timing.csv
+P5 CPU,C20long,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.7422382712644429 mean ms 286.9376936670278,exploratory,phase5/results/timing.csv
+P5 CPU,C25,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.49801068359401 mean ms 333.7184686664993,exploratory,phase5/results/timing.csv
+P5 CPU,C30,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.2825621671057672 mean ms 389.7774659166468,exploratory,phase5/results/timing.csv
+P5 CPU,C32,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.2114298880685075 mean ms 412.6642707916896,exploratory,phase5/results/timing.csv
+P5 CPU,D20,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 18.14604169786484 mean ms 27.54947000005359,exploratory,phase5/results/timing.csv
+P5 CPU,D20linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.189596711687345 mean ms 54.39997499991023,exploratory,phase5/results/timing.csv
+P5 CPU,D20net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 14.76476887733268 mean ms 33.85856124998554,exploratory,phase5/results/timing.csv
+P5 CPU,D20one,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.1811519680395 mean ms 32.92990100010229,exploratory,phase5/results/timing.csv
+P5 CPU,D20patch,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 8.938286671116876 mean ms 55.929491833201915,exploratory,phase5/results/timing.csv
+P5 CPU,D20shift,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 14.715325264524711 mean ms 33.972326291708065,exploratory,phase5/results/timing.csv
+P5 CPU,D20shiftShort,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.013232019237813 mean ms 33.29821525001838,exploratory,phase5/results/timing.csv
+P5 CPU,D20small,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.388984181183224 mean ms 32.48517416674682,exploratory,phase5/results/timing.csv
+P5 CPU,F10,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 30.953974934459026 mean ms 16.150230541749504,exploratory,phase5/results/timing.csv
+P5 CPU,F10linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 30.766160208779564 mean ms 16.248821041775347,exploratory,phase5/results/timing.csv
+P5 CPU,F10net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 22.56358625142494 mean ms 22.155779041706108,exploratory,phase5/results/timing.csv
+P5 CPU,F20,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 17.2396994448751 mean ms 28.99782754180554,exploratory,phase5/results/timing.csv
+P5 CPU,F20linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 17.176114210082414 mean ms 29.105176250027398,exploratory,phase5/results/timing.csv
+P5 CPU,F20net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 14.078999414041332 mean ms 35.507767041773754,exploratory,phase5/results/timing.csv
+P5 CPU,Fvar,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 12.153675039428435 mean ms 41.13272979187362,exploratory,phase5/results/timing.csv
+P5 CPU,Fvarlinear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 12.129977259998931 mean ms 41.21308891679595,exploratory,phase5/results/timing.csv
+P5 CPU,Fvarnet,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.559899505951227 mean ms 47.34077545845139,exploratory,phase5/results/timing.csv
+P5 CPU,P2event,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 193.09501868219203 mean ms 2.588952500104824,exploratory,phase5/results/timing.csv
+P5 CPU,P2hybrid,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 185.983396850101 mean ms 2.6879487085504175,exploratory,phase5/results/timing.csv
+P5 CPU,P2nom,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 252.7834666658595 mean ms 1.977636583471091,exploratory,phase5/results/timing.csv
+P5 CPU,P3,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.7669584427218898 mean ms 282.92336666671264,exploratory,phase5/results/timing.csv
+P5 CPU,P4,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.7274183686506654 mean ms 289.3993953332483,exploratory,phase5/results/timing.csv
+P5 CPU,P4fast,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 2.1158654496889886 mean ms 236.2691972916006,exploratory,phase5/results/timing.csv
+P5 CPU,gainloss,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.400693299250868 mean ms 32.46047575009925,exploratory,phase5/results/timing.csv
+P5 CPU,grid,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.771870493402899 mean ms 282.139035124942,exploratory,phase5/results/timing.csv
+P5 CPU,linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.775923228977061 mean ms 281.495181333374,exploratory,phase5/results/timing.csv
+P5 CPU,loose4,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 13.471374444684455 mean ms 37.10934125005375,exploratory,phase5/results/timing.csv
+P5 CPU,loose4linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 13.39700560399761 mean ms 37.3153409166207,exploratory,phase5/results/timing.csv
+P5 CPU,loose4net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 11.467799668249299 mean ms 43.59282912476677,exploratory,phase5/results/timing.csv
+P5 CPU,mid8,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 11.892467776761308 mean ms 42.036172875062526,exploratory,phase5/results/timing.csv
+P5 CPU,mid8linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 11.863428775184994 mean ms 42.139067958222164,exploratory,phase5/results/timing.csv
+P5 CPU,mid8net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.208144987049062 mean ms 48.972054375137,exploratory,phase5/results/timing.csv
+P5 CPU,p34,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.828020883163438 mean ms 50.866175124989844,exploratory,phase5/results/timing.csv
+P5 CPU,p54,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.929928105928969 mean ms 45.738071333137974,exploratory,phase5/results/timing.csv
+P5 CPU,p54linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.902152158759947 mean ms 45.854600458255845,exploratory,phase5/results/timing.csv
+P5 CPU,p54net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.464776896906233 mean ms 52.81834287488133,exploratory,phase5/results/timing.csv
+P5 CPU,p57,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.295226343282676 mean ms 32.68430424990735,exploratory,phase5/results/timing.csv
+P5 CPU,p57linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.23734520733771 mean ms 32.808460041602906,exploratory,phase5/results/timing.csv
+P5 CPU,p57net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 12.811732605953265 mean ms 39.020001958419925,exploratory,phase5/results/timing.csv
+P5 CPU,paired,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 15.503018728028811 mean ms 32.24622508332686,exploratory,phase5/results/timing.csv
+P5 CPU,patch,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.7707534033785743 mean ms 282.3170241667867,exploratory,phase5/results/timing.csv
+P5 CPU,patch32,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 1.2073762352386357 mean ms 414.049752500091,exploratory,phase5/results/timing.csv
+P5 CPU,rapid4,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 16.638933409184023 mean ms 30.044824333458564,exploratory,phase5/results/timing.csv
+P5 CPU,rapid4linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 16.587471139431322 mean ms 30.1380377498693,exploratory,phase5/results/timing.csv
+P5 CPU,rapid4net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 13.85309695825394 mean ms 36.08679220837985,exploratory,phase5/results/timing.csv
+P5 CPU,reference,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.066854843941357 mean ms 55.136410583334815,exploratory,phase5/results/timing.csv
+P5 CPU,tight8,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.75145969881482 mean ms 46.497298541718614,exploratory,phase5/results/timing.csv
+P5 CPU,tight8linear,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 10.731869014728849 mean ms 46.58217787497657,exploratory,phase5/results/timing.csv
+P5 CPU,tight8net,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.317979674838881 mean ms 53.650453083188644,exploratory,phase5/results/timing.csv
+P5 CPU,direct,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 2.5105830517724317 mean ms 199.12260262496298,exploratory,phase5/results/timing.csv
+P5 CPU,exact,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 2.8743626861763807 mean ms 173.92162575004022,exploratory,phase5/results/timing.csv
+P5 CPU,D20original,paired CPU benchmark,see source,stock C40 comparator,24 timing cases,see source,—,—,—,—,stock speed 9.233267022578334 mean ms 54.14268104156387,exploratory,phase5/results/timing.csv
+P7 Allen,GLM,historical donor split,see source,L2/3 test,8 donors,see source,5.85389,1.19661,0.01981,0.01340,,exploratory,phase7/fitted-ci.csv
+P7 Allen,LIF,historical donor split,see source,L2/3 test,8 donors,see source,13.42127,2.26975,0.02411,0.01182,,exploratory,phase7/fitted-ci.csv
+P7 Allen,scratch,historical donor split,see source,L2/3 test,8 donors,see source,4.50194,0.71733,0.00000,0.00000,,exploratory,phase7/fitted-ci.csv
+P7 Allen,tune,historical donor split,see source,L2/3 test,8 donors,see source,4.60428,0.84144,0.00000,0.00000,,exploratory,phase7/fitted-ci.csv
+P10 recipe,warm,L5 cosine,7200,long9,128 profiles,11,3.45019,0.18294,0.98291,0.97829,,exploratory,phase10/cold-comparison.csv
+P10 recipe,cold,L5 cosine,7200,long9,128 profiles,11,3.58442,0.19337,0.97636,0.96523,,exploratory,phase10/cold-comparison.csv
+P9 sampling,human5,crossing count,none,2000 Hz,see group,fixed,—,—,—,—,124 sampled / 124 native,exploratory,phase9/grid_summary.csv
+P9 sampling,human5,crossing count,none,8000 Hz,see group,fixed,—,—,—,—,124 sampled / 124 native,exploratory,phase9/grid_summary.csv
+P9 sampling,human23,crossing count,none,2000 Hz,see group,fixed,—,—,—,—,78 sampled / 78 native,exploratory,phase9/grid_summary.csv
+P9 sampling,human23,crossing count,none,8000 Hz,see group,fixed,—,—,—,—,78 sampled / 78 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse5,crossing count,none,2000 Hz,see group,fixed,—,—,—,—,89 sampled / 89 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse5,crossing count,none,8000 Hz,see group,fixed,—,—,—,—,89 sampled / 89 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse23,crossing count,none,2000 Hz,see group,fixed,—,—,—,—,115 sampled / 115 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse23,crossing count,none,8000 Hz,see group,fixed,—,—,—,—,115 sampled / 115 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse5a,crossing count,none,2000 Hz,see group,fixed,—,—,—,—,182 sampled / 430 native,exploratory,phase9/grid_summary.csv
+P9 sampling,mouse5a,crossing count,none,8000 Hz,see group,fixed,—,—,—,—,424 sampled / 430 native,exploratory,phase9/grid_summary.csv
+P11 timing,GRU60,batch and solver dt 1 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 49.45399,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 1 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 24.08374,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 4 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 142.34319,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 4 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 69.32010,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 16 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 333.24906,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 16 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 162.28988,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 64 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 425.41888,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 64 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 207.17592,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 128 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 418.35543,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 128 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 203.73607,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 256 0.025,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 437.94310,exploratory,phase11/cost.csv
+P11 timing,GRU60,batch and solver dt 256 0.05,7200,grid pilot,16 profiles,11/29/67,—,—,—,—,mean speed ratio 213.27512,exploratory,phase11/cost.csv
