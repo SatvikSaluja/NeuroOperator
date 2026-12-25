@@ -7,6 +7,7 @@ exec 7>phase11/cache/resume.lock
 flock -n 7
 bash phase11/library.sh
 "$ML" phase11/library_manifest.py
+"$ML" phase11/prefix.py
 "$SIM" phase11/audit.py
 for r in 1 .8 .9 1.1 1.2; do RATIO=$r "$SIM" phase11/grid.py; done
 "$ML" phase11/transfer.py
@@ -35,6 +36,7 @@ jobs11+=("$!")
 failed=0
 for child in "${jobs11[@]}"; do wait "$child" || failed=1; done
 "$ML" phase11/report.py
+"$ML" phase11/checkpoints.py
 if [ "$failed" -eq 0 ]; then
  "$ML" phase11/finish.py
  "$ML" phase11/transfer.py
