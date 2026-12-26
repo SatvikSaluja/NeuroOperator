@@ -1,0 +1,7 @@
+# Full retraining addendum
+
+From the repository root with Phase 12 circuit caches and env.sh, run `timeout 5h bash phase12/full/run.sh`. The first launch failed at import on an unsupported command-line flag before training. The environment-based runner completed all six fits in about 68 minutes wall time. Checkpoints and predictions stay local under phase12/cache/full. The short and long CSVs report all 23 paired contrasts (92 endpoint differences in the pairs files, pointwise 95% intervals). check.csv contains independent double precision per-seed RMSE from saved predictions. All 46 means agreed within 0.00001 mV.
+
+Longer training sequences reduced average RMSE at all seven strengths. First failure shifted from 1.5× to 2.5× under the registered rule, both triggered by F1. At 2× the long model barely passed with F1 0.90056. At 4× it still failed both criteria. The final 32 ms of the 512 ms rollout improved substantially but 1 ms F1 remained only 0.758.
+
+Exploratory on reused schedules. The 256 ms arm sees four times as many time samples at equal update count and uses a differently scaled clock. The contrast cannot isolate memory. The control here is trained from scratch on the same restricted L2 profiles. This does not establish superiority to the earlier pretrained adaptation, whose 64 ms arm also first failed at 2.5×. Only eight graphs support the long windows. Bootstrap intervals condition on the three fitted seeds.
