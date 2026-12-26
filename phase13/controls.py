@@ -34,7 +34,8 @@ class Control(nn.Module):
             x=torch.cat(parts,1)
         return self.net(x).squeeze(1)
 
-if 'ARM' in os.environ:
+if __name__!='__main__':pass
+elif 'ARM' in os.environ:
     assert abs(sum(p.numel()*(2 if p.is_complex() else 1) for p in Control(os.environ['ARM']).parameters())/24725-1)<.1
     tr.Net=Control
     tr.C=C
