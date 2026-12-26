@@ -1,4 +1,6 @@
 import sys,os,datetime,json,csv,hashlib,subprocess,fcntl
+score_requested=sys.argv[1:]==["--score"]
+sys.argv=sys.argv[:1]
 sys.path[:0]=['phase11','phase12','phase9']
 import human as h
 from cell import Net
@@ -32,7 +34,7 @@ for d in range(5):
         np.testing.assert_allclose(v,np.load(folder/(key+'.npz'))['v'],atol=.00001)
         models.append((arm,d,s,scale,m))
 print('Validation predictions verified for 30 locks',flush=True)
-if '--score' not in sys.argv:sys.exit()
+if not score_requested:sys.exit()
 if (P/'human.csv').exists():raise SystemExit('already scored')
 def log(r,action):
  with (P/'access.jsonl').open('a') as f:
