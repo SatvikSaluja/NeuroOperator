@@ -19,3 +19,13 @@ On 32 synthetic L5 pyramidal profiles with both gains outside the training box, 
 ## Unseen template
 
 The [basket experiment](basket-inference.csv) reversed the extrapolation result. Solver gain MAE 0.00629, hybrid 0.00803, GRU 0.13446 and random 0.01538. The hybrid minus solver interval [−0.00057, 0.00408] crossed zero. The GRU alone failed badly, with independent replay RMSE 21.24 mV. The unseen one-hot code had no training examples. See [paired results](basket-inference_pairs.csv), [individual fits](basket-inference_cases.csv) and [search code](search.py). Three exploratory contrasts.
+
+## Million-parameter comparison
+
+All three methods selected .002 on validation among the two fixed options. All were retrained for 3000 updates per seed. The fresh 768 traces span 64 profiles, three familiar templates and four drive families. The [GRU, TCN and Fourier models](train14.py) respectively used 999965, 991073 and 998465 real parameters. Their [mean trace RMSE](models.csv) was 3.485, 4.933 and 7.347 mV. Primary GRU minus TCN −1.448 mV, [multiplicity-adjusted interval](primary_models.csv) [−1.670, −1.249]. See [all pilot and fit results](training.csv) and [paired comparisons](models_pairs.csv). Two architecture contrasts plus three exploratory validation choices. This budget does not establish convergence or a scaling law. The earlier small GRU trained ten times longer on a different test cohort.
+
+## Leave-one-template-out
+
+Fold numbers 0–3 denote L2 pyramidal, L2 basket, L5 pyramidal, L5 basket. Training and evaluation use disjoint profiles. The shared representation adds learned layer and pyramidal/basket vectors. In four held-out folds, RMSE fell in three but rose for L5 pyramidal. On L2 pyramidal, 1 ms F1 dropped despite lower RMSE. For L5 basket, the primary reduction was 2.339 mV [2.081, 2.584], but 25.297 mV and 0.250 spike F1 at ±1 ms failed the joint acceptance gate. This is not a fix. The learned factors can share net effects across templates, but cannot identify arbitrary morphology from class and layer alone. See [generator](generate.py), [fitting](train14.py), [scores](models.csv) and [adjusted intervals](primary_models.csv).
+
+Run `bash phase14/train.sh` for training and `bash phase14/launch.sh` to resume the separate systemd search queue on the original Linux research machine before the cutoff. Local caches are required to resume. Do not relaunch a running unit. Use `journalctl --user -u neuro14-search` to inspect it. The human evaluation is excluded from both runners.
