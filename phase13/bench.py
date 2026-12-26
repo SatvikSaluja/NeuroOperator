@@ -9,7 +9,7 @@ def data(t,n=8):
 def features(x,p,t):
     from train import features_long,torch
     f=features_long(x,p,128)
-    tag=torch.zeros(len(x),4,128)
+    tag=torch.zeros(len(x),4,x.shape[-1])
     tag[:,t]=1
     return torch.cat((f,tag),1)
 def model(s):
