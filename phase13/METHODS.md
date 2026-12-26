@@ -11,3 +11,13 @@ The initial pilot (bench.py, speed.csv) uses three mixed templates and three tim
 ## Timing result
 
 On the eight 64 ms L5 cases, the 0.025 ms solver was the only variant at or below 1.832 mV. The one-thread GRU needed 1.735 ms individually and 0.170 ms per trace in batches of 64 versus 41.409 ms for serial NEURON. The corresponding 23.87× and 243.24× use one specific reference implementation, including its Python loop. The latter compares GRU throughput to sequential NEURON on one thread, not to vectorized NEURON. Using all eight logical CPUs (eight concurrent solver processes), the same batch-64 ratio fell to 24.81×. At 256 and 512 ms the best eligible solver was the 0.2 ms variant, and the GRU degraded to 16.42 and 17.63 mV. Throughput won all 30 comparisons, without establishing acceptable long-horizon accuracy. See frontier.csv and breakeven.csv. During the first run a fixed length type tag caused a shape exception on long inputs. Generalizing the tag length allowed resumption without changing short-trace inputs or results.
+
+## Prior-work comparison result
+
+| Model | Real parameters | RMSE mV | Centered relative | F1 ±1 / ±0.5 ms | Mean fit seconds | Forward ms per trace |
+|---|---:|---:|---:|---:|---:|---:|
+| GRU |24725|1.994|0.091|0.989 / 0.985|948|0.227|
+| TCN |23233|4.878|0.226|0.923 / 0.914|458|0.145|
+| FNO |23600|7.395|0.369|0.873 / 0.843|244|0.074|
+
+On the 1536-trace cohort and its L5 subset the GRU beat both controls on RMSE beyond observed seed variation. The held-out L5 basket reversed the ordering (29.94 GRU, 26.32 TCN, 27.77 FNO mV). Both reversal intervals excluded zero but only the FNO comparison exceeded both seed ranges. On chirps the GRU beat FNO beyond seed variation but was indistinguishable from TCN on RMSE. Six of eight contrasts passed the combined magnitude and interval test. Intervals are pointwise over matched profiles conditional on seeds. See controls.csv, controls_pairs.csv and control_seeds.csv. This compares small re-implementations on synthetic traces, not original publications' performance.
