@@ -1,31 +1,19 @@
-# NeuroOperator | What carries over from a simulated neuron?
+# NeuroOperator · Where neural surrogates help
 
-**A longer training recipe improved prediction on fresh simulated cells with familiar physiology. The same project found little evidence that simulation pretraining solves spike prediction in recordings.**
+**The clearest use for this GRU was to give an expensive search a better starting point.** It also predicted short traces quickly. Accuracy degraded on long rollouts and unfamiliar cell types.
 
-## Fresh synthetic test
+### Predicting voltage
 
-We froze a 60-unit GRU and its shorter-training control before generating 128 new parameter profiles. Three cell templates and four stimulus families yielded 1,536 traces per seed. We averaged over three fitted seeds and resampled profiles together across both recipes.
+On 1,536 synthetic traces from three familiar HNN-Core templates, the three-seed GRU mean was 1.994 mV RMSE, 0.091 centered relative error and spike F1 of 0.989 at ±1 ms and 0.985 at ±0.5 ms. Matched-size TCN and Fourier re-implementations scored 4.88 and 7.39 mV. All three failed on the held-out L5 basket template, where the GRU was worst. [Comparison](phase13/controls.csv) · [Protocol differences](phase13/METHODS.md)
 
-| Cosine updates | RMSE, mV | Centered relative L2 | Spike F1 ±1 ms | F1 ±0.5 ms |
-|---:|---:|---:|---:|---:|
-| 7,200 | 3.289 | .1504 | .9746 | .9679 |
-| 30,000 | **1.994** | **.0909** | **.9893** | **.9847** |
+### Paying for predictions
 
-RMSE fell by 1.295 mV (paired 95% interval 1.239–1.355). Duration and learning-rate schedule length changed together. Intervals condition on the fitted seeds.
+On a separate eight-trace L5 panel, the GRU scored 1.83 mV at 64 ms. One CPU thread took 1.735 ms per individual trace versus 41.409 ms for the fastest qualifying NEURON variant. At batch 64 the GRU took 0.170 ms per trace, reusing the eight inputs. Estimated break-even was about 29,155 traces for that batch. With eight logical CPUs the batch-64 speed ratio fell to 24.8×. At 512 ms GRU error reached 17.63 mV. [Accuracy](phase13/frontier.csv) · [Costs](phase13/breakeven.csv)
 
-## Where the result stops
+### Fitting two conductances
 
-**Human recordings.** Across 22 validation donors, the normalized pretrained and scratch GRUs scored 7.658 and 7.742 mV. The difference was −0.083 mV (−0.185 to +0.019). Centered relative error favored pretraining (.692 versus .735). Both had zero spike F1 at both tolerances. Each donor counted equally. This exploratory comparison uses recorded baseline voltage.
+On 32 new L5 parameter profiles, GRU search beat NEURON at one second but lost the ten-second primary test. At ten seconds, mean absolute gain errors were 0.02686 for GRU, 0.01781 for random search, 0.00588 for NEURON and 0.00422 for GRU initialization followed by NEURON. The hybrid difference from NEURON was −0.00166 [−0.00311, −0.00029], a secondary comparison. All fitted voltages were replayed in NEURON. Only two noiseless current steps and somatic sodium and potassium gains were tested. [Search table](phase13/inference.csv) · [Intervals](phase13/inference_pairs.csv)
 
-**Timing.** In the earlier L5 cohort, splitting an event between adjacent bins reduced RMSE from 5.374 to 3.929 mV. Cubic placement reached 3.991 mV. The linear-minus-cubic interval included zero. Direct adaptation to fractional inputs did not shrink the advantage over rounding.
+### Claims we withdrew or softened
 
-**Circuits.** After matched short adaptation, the first failed coupling shifted from 2.5× to 2× with longer training windows. In the last 32 ms of the 512 ms rollout, longer adaptation reduced RMSE from 24.20 to 12.09 mV. The window analysis has only eight schedules.
-
-## Claims we withdrew or softened
-
-* The previous 2.163 mV result was a validation estimate. The fresh test above supersedes it as the headline.
-* Linear event splitting is standard interpolation. We measured its effects and make no novelty claim.
-* Changing the output grid alone did not demonstrate input-resolution invariance.
-* A synthetic waveform fit does not establish human spike prediction, identification of circuit mechanisms or a universal coupling boundary.
-
-[Canonical table](CANONICAL_RESULTS.md) · [Comparison details](phase12/NOTES.md) · [Reproduction](phase12/README.md)
+The earlier 2.163 mV was validation only. Standard linear splitting remains competitive with a learned event encoder. Our [six-rate test](phase13/continuous_pairs.csv) kept the internal grid fixed. It does not demonstrate discretization invariance. The [human validation study](phase12/normalized.csv) showed no reliable spike recovery. Neither simulated waveform accuracy nor optimization spread establishes mechanistic identifiability.
