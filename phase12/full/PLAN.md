@@ -1,0 +1,5 @@
+# Authorized follow-up to item 3
+
+New budget of 5 hours maximum per launch, CPU only. Exploratory because the stress schedules have been reported before. Replace both 300-step adaptations with independent from-scratch GRU60 fits, paired initialization and batches for 64 vs 256 ms. Seeds 11,29,67. Same Phase12 adapt inputs (64 profiles x two L2 types x four drives), no circuit fitting. Phase11 Adam cosine .002 to .0001 over exactly 30000 updates, batch 16, normalized voltage MSE, clip 1. No checkpoint selection. Evaluate only terminal weights.
+
+Retain Phase12 item 3 amendment splits and rule. Seven paired 16-cell sparse stress comparisons on 64 schedules (1 to 4 by .5), plus 16 consecutive 32 ms windows on the first eight extended 1x graphs. 23 contrasts, four endpoints each. Mean trace RMSE mV and centered relative error, pooled spike F1 ±1 and ±0.5 ms, 5000 paired graph resamples, average over seeds. First failure at RMSE >10 or F1 ±1 <.90. Require delay ≥0.5x with neither RMSE nor 1 ms F1 worse at original failure to claim improvement. No boundary inferred beyond grid. Preserve prior results.
