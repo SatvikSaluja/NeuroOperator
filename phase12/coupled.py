@@ -5,6 +5,13 @@ sys.path.insert(0, "phase11")
 from train import Net, torch, guard, features_long, F
 
 
+full = os.getenv("FULL_CIRCUIT") == "1"
+out = C / "full" if full else C
+if full:
+    import stats12
+    stats12.P = P / "full"
+    out.mkdir(exist_ok=True)
+
 def stack(files):
     rows = []
     for f in files:
@@ -31,23 +38,26 @@ def fit(s, l):
     assert len(d["x"]) == 128
     x = inp(np.vstack(d["x"])[:, :, :l], d["p"].repeat(4, 0), np.arange(512) // 256, l)
     y = torch.FloatTensor((np.vstack(d["y"])[:, :l] + 65) / 30)
+    torch.manual_seed(s)
     m = Net("w60")
-    m.load_state_dict(
-        torch.load(f"phase11/cache/w60-{s}-512-30000.pt", weights_only=False)[1]
-    )
+    budget = 30000 if full else 300
+    if not full:
+        m.load_state_dict(
+            torch.load(f"phase11/cache/w60-{s}-512-30000.pt", weights_only=False)[1]
+        )
     opt = torch.optim.Adam(m.parameters())
-    ck = C / f"net-{l}-{s}.pt"
+    ck = out / f"net-{l}-{s}.pt"
     start = 0
     if ck.exists():
         start, w, o = torch.load(ck, weights_only=False)
         m.load_state_dict(w)
         opt.load_state_dict(o)
-    for j in range(start, 300):
+    for j in range(start, budget):
         if j % 10 == 0:
             guard()
         ix = np.random.default_rng([s, j]).integers(len(x), size=16)
         opt.param_groups[0]["lr"] = float(
-            0.00001 + 0.000095 * (1 + np.cos(np.pi * j / 299))
+            (10 if full else 1) * (0.00001 + 0.000095 * (1 + np.cos(np.pi * j / (budget - 1))))
         )
         loss = F.mse_loss(m(x[ix]), y[ix])
         opt.zero_grad()
@@ -59,6 +69,9 @@ def fit(s, l):
                 (j + 1, m.state_dict(), opt.state_dict()), ck.with_suffix(".tmp")
             )
             ck.with_suffix(".tmp").replace(ck)
+            if full:
+                import time
+                print(time.time(), s, l, j+1, loss.item(), flush=True)
     return m.eval()
 
 
@@ -102,8 +115,8 @@ seeds = [11, 29, 67]
 gains = np.arange(1.0, 4.1, 0.5)
 if "PART" in os.environ:
     s = seeds[int(os.environ["PART"])]
-    for l in (128, 512):
-        file = C / f"roll-{l}-{s}.npz"
+    for l in ((512, 128) if full else (128, 512)):
+        file = out / f"roll-{l}-{s}.npz"
         if file.exists():
             continue
         m = fit(s, l)
@@ -127,7 +140,7 @@ else:
             for l in [128, 512]:
                 arr = []
                 for s in seeds:
-                    with np.load(C / f"roll-{l}-{s}.npz") as z:
+                    with np.load(out / f"roll-{l}-{s}.npz") as z:
                         v = z[kind]
                     if kind == "short":
                         a = stats(
