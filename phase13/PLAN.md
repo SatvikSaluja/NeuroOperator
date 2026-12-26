@@ -1,0 +1,3 @@
+# Timing protocol
+
+Exploratory replay of Phase12 profiles 870001–870008, all four drives and three templates. Fixed GRU60 30k seeds 11/29/67. One CPU thread, resident model or cells, raw arrays to voltage including features and initialization, excluding loading and construction. Batch 1,8,32 for both, independent simultaneous NEURON cells, one warm call then three full passes, median wall time per trace per template then equal average across templates and seeds. Compare speed ratio of means, >1 faster. Require NEURON replay within 1e-5 mV of archived reference. Report mean trace RMSE, centered relative, pooled F1 ±1/.5 ms. No selection. CUDA only if available.
