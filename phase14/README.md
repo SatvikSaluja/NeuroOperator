@@ -15,3 +15,7 @@ Reanalysis of existing [eight-logical-CPU throughput](../phase13/breakeven.csv) 
 ## Outside the training range
 
 On 32 synthetic L5 pyramidal profiles with both gains outside the training box, the ten-second gain MAEs were 0.05051 for the solver optimizer, 0.02739 GRU, 0.02122 hybrid and 0.03698 uniform random. Even random search beat the solver optimizer. These are [budgeted search results](outside-inference.csv), not evidence that the GRU is more accurate than NEURON. Search bounds were widened for all four methods. Interval and replay metrics are in [paired contrasts](outside-inference_pairs.csv) and [individual fits](outside-inference_cases.csv). [Search code](search.py) pins each worker to one logical CPU, but workers share physical cores and overlap training. Wall-time budgets and differing contention limit interpretation across jobs. The top-four search ranges are not posterior intervals. Three exploratory contrasts.
+
+## Unseen template
+
+The [basket experiment](basket-inference.csv) reversed the extrapolation result. Solver gain MAE 0.00629, hybrid 0.00803, GRU 0.13446 and random 0.01538. The hybrid minus solver interval [−0.00057, 0.00408] crossed zero. The GRU alone failed badly, with independent replay RMSE 21.24 mV. The unseen one-hot code had no training examples. See [paired results](basket-inference_pairs.csv), [individual fits](basket-inference_cases.csv) and [search code](search.py). Three exploratory contrasts.
