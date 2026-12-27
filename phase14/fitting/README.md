@@ -22,3 +22,9 @@ The reporting script only forms comparisons with complete paired cohorts. Time r
 | [Allen, default parameters](real_metrics.csv) | 5% | 13.620 |
 
 The real default simulator also met the threshold on only 5% of cells. These are shifts under the frozen [protocol](FALLBACK.md). Real default scoring on one held-out sweep is separate from fitting, whose optimization settings remain locked. Twelve contrasts against always/never. Policy compute includes scoring and adds measured solver time only on referral. Duplicate inputs cannot establish robustness. The combined fitting plus calibrated fallback claim is unsupported under shift irrespective of search speed.
+
+## Recovery and audit
+
+Run `bash phase14/fitting/resume.sh` after shutdown with the original data cache and power connected. It skips active units, resumes fitting and finite differences, and queues the two fixed sensitivity controls. This excludes the earlier two-gain service. Monitor via `systemctl --user is-active fit14 diff14 sens14`. The fitting service processes eight independent one-CPU jobs before the eight-logical-CPU searches. In-flight checkpoint files under phase14/cache/fit/jobs are saved every 60 CPU seconds. Do not treat partial checkpoint results as paired comparisons. The original Phase 13 and two-gain studies have different CPU accounting. Contention during this extension also limits interpretation of the legacy two-gain wall-time results.
+
+[Preliminary audit](audit.txt) · [Audit script](audit.py) · [Selection and overlap](select_cells.py) · [Panel](panel.json) · [Sweep assignments](sweeps.json) · [Fitting](run.py) · [Metrics](report.py) · [Gate](GATE.md)

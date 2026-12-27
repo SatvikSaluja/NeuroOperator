@@ -21,6 +21,10 @@ A GRU [accelerated short synthetic traces](phase13/breakeven.csv) in a [CPU benc
 | Did learned event placement beat linear splitting? | **Not supported** at either training rate. | [Intervals](phase13/continuous_pairs.csv) · [Encoder](phase13/continuous.py) |
 | Does simulation pretraining establish human spike prediction? | **Not supported** on the exploratory donor validation comparison. | [Scores](phase12/normalized.csv) · [Analysis](phase12/scratch.py) |
 
+## Reliability under shift
+
+The [frozen fallback](phase14/fitting/fallback.py) accepted every case. At a 5 mV tolerance, [61 of 64 standard traces](phase14/fitting/standard_metrics.csv) passed, compared with [zero of 64 held-out basket traces](phase14/fitting/basket_metrics.csv) and [one of 20 Allen recordings](phase14/fitting/real_metrics.csv). [Independent count check](phase14/fitting/audit.txt) · [Audit script](phase14/fitting/audit.py) · [Fitting study and limitations](phase14/fitting/README.md)
+
 ## Limitations
 
 The [speed study](phase13/frontier.csv) uses [repeated synthetic inputs](phase13/speed.py) for throughput. The reference is the training solver. Long traces incurred much larger errors. [Break-even](phase13/breakeven.csv) uses [estimated data generation cost](phase13/frontier.py). The [fitting experiment](phase13/inverse.py) used [noiseless somatic responses](phase13/inference_cases.csv), and its results do not establish recovery of real circuits.

@@ -1,0 +1,10 @@
+20 specimens disjoint by recorded Allen IDs; 80 unique specimen/sweep pairs
+Static order check passed. Full NPZ arrays decoded before slicing, only fit slice supplied to loss.
+Identical initial populations at each dimension
+standard 61 64
+triangle 16 64
+basket 0 64
+256 9 64
+512 0 64
+real 1 20
+Budget and lost-cell checks pending
