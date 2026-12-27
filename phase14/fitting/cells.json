@@ -1,0 +1,82 @@
+[
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 324053705,
+    "donor": 322489498,
+    "file": 491198156,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 325158873,
+    "donor": 324234430,
+    "file": 491201811,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 325479788,
+    "donor": 324234456,
+    "file": 491201756,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 326508751,
+    "donor": 324234508,
+    "file": 663459069,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 329549957,
+    "donor": 328927477,
+    "file": 664827700,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 329554392,
+    "donor": 328927490,
+    "file": 491198205,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 354190013,
+    "donor": 339692176,
+    "file": 491201729,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 395851985,
+    "donor": 339692419,
+    "file": 496894886,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 396903166,
+    "donor": 385562191,
+    "file": 664827072,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 464079491,
+    "donor": 397332055,
+    "file": 491201702,
+    "overlap": []
+  }
+]
