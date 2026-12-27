@@ -24,3 +24,15 @@ for species in ['Homo Sapiens','Mus musculus']:
         seen.update(ids(a));n+=1
  print(species,n)
 json.dump(out,open(P/'cells.json','w'),indent=2)
+old={str(z.get('cell',z.get('id'))) for z in load('phase7/sources.json')['cases']+load('phase9/sources.json')}|{'486940963'}
+block={norm(z['donor']) for z in load('phase10/DANDI_DONORS.json')['records']}
+selected=set()
+for layers in [['5'],['2','3','2/3']]:
+ for a in r:
+    if len(selected)>=10:break
+    d=a['donor__id']
+    if a['donor__species']!='Homo Sapiens' or a['structure__layer'] not in layers or not d or not a['erwkf__id'] or a['tag__dendrite_type']!='spiny' or d in selected or ids(a)&block or str(a['specimen__id']) in old:continue
+    selected.add(d)
+    out.append(dict(species='Homo Sapiens',layer=a['structure__layer'],cell=a['specimen__id'],donor=d,file=a['erwkf__id'],overlap=sorted(ids(a)&prior)))
+assert len(out)==20 and not {str(q['cell']) for q in out}&old
+json.dump(out,open(P/'panel.json','w'),indent=2)

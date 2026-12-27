@@ -1,0 +1,212 @@
+[
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 324053705,
+    "donor": 322489498,
+    "file": 491198156,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 325158873,
+    "donor": 324234430,
+    "file": 491201811,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 325479788,
+    "donor": 324234456,
+    "file": 491201756,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 326508751,
+    "donor": 324234508,
+    "file": 663459069,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 329549957,
+    "donor": 328927477,
+    "file": 664827700,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 329554392,
+    "donor": 328927490,
+    "file": 491198205,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 354190013,
+    "donor": 339692176,
+    "file": 491201729,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 395851985,
+    "donor": 339692419,
+    "file": 496894886,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 396903166,
+    "donor": 385562191,
+    "file": 664827072,
+    "overlap": []
+  },
+  {
+    "species": "Mus musculus",
+    "layer": "5",
+    "cell": 464079491,
+    "donor": 397332055,
+    "file": 491201702,
+    "overlap": []
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 508280385,
+    "donor": 504921484,
+    "file": 616978684,
+    "overlap": [
+      "504921484",
+      "508280385",
+      "h1606004",
+      "h1606004010402"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 519849529,
+    "donor": 518641172,
+    "file": 723187268,
+    "overlap": [
+      "518641172",
+      "519849529",
+      "h1603001",
+      "h1603001010902"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 526732858,
+    "donor": 526633593,
+    "file": 726101388,
+    "overlap": [
+      "526633593",
+      "526732858",
+      "h1603005",
+      "h1603005010603"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 527907460,
+    "donor": 527747035,
+    "file": 725676499,
+    "overlap": [
+      "527747035",
+      "527907460",
+      "h1606008",
+      "h1606008012702"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 528601797,
+    "donor": 528574320,
+    "file": 618203087,
+    "overlap": [
+      "528574320",
+      "528601797",
+      "h1606009",
+      "h160600901010802"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 529833429,
+    "donor": 529678110,
+    "file": 616980838,
+    "overlap": [
+      "529678110",
+      "529833429",
+      "h1606010",
+      "h160601001030802"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 537313158,
+    "donor": 536912860,
+    "file": 618099419,
+    "overlap": [
+      "536912860",
+      "537313158",
+      "h1603006",
+      "h1603006010505"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 539542218,
+    "donor": 539522943,
+    "file": 618097825,
+    "overlap": [
+      "539522943",
+      "539542218",
+      "h1606011",
+      "h160601101011304"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 545188095,
+    "donor": 545106104,
+    "file": 616987620,
+    "overlap": [
+      "545106104",
+      "545188095",
+      "h1603009",
+      "h1603009111401"
+    ]
+  },
+  {
+    "species": "Homo Sapiens",
+    "layer": "5",
+    "cell": 562377597,
+    "donor": 561414332,
+    "file": 742807078,
+    "overlap": [
+      "561414332",
+      "562377597",
+      "h1606013",
+      "h1606013111604"
+    ]
+  }
+]
