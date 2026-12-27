@@ -1,7 +1,8 @@
+import run
 from run import *
 if __name__=='__main__':
  initialize()
- x=steps([.55,1.1]);y=neuron.solve(np.full(20,.5),x)
+ x=steps([.55,1.1]);y=run.neuron.solve(np.full(20,.5),x)
  with ProcessPoolExecutor(7,mp_context=mp.get_context('spawn'),initializer=initialize) as pool:
     for neural in [False,True]:
         a=np.full(20,.5);v=evaluate(a,x,y,False,neural)
