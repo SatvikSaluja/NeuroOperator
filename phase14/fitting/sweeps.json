@@ -1,0 +1,302 @@
+[
+  {
+    "cell": 324053705,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198156",
+    "sha256": "c666e765dd35b924928779ede832114851311a090cd7cee16c940524113fda75",
+    "fit": [
+      "Sweep_43",
+      "Sweep_40"
+    ],
+    "test": [
+      "Sweep_41",
+      "Sweep_44"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 325158873,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201811",
+    "sha256": "25109d009bceb453cc9688aa626a4cb2a8a1df10394bdf9eb87d271196858664",
+    "fit": [
+      "Sweep_33",
+      "Sweep_42"
+    ],
+    "test": [
+      "Sweep_36",
+      "Sweep_39"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 325479788,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201756",
+    "sha256": "e3114980d0469fd1f9bcf061e722b31251fbe149d49302cb7fd968609226f1ce",
+    "fit": [
+      "Sweep_46",
+      "Sweep_39"
+    ],
+    "test": [
+      "Sweep_35",
+      "Sweep_45"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 326508751,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/663459069",
+    "sha256": "c3a8d12a068279536fc649961e20951ff1f9c121675cfeb869ed00aecc21f57e",
+    "fit": [
+      "Sweep_47",
+      "Sweep_49"
+    ],
+    "test": [
+      "Sweep_40",
+      "Sweep_43"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 329549957,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/664827700",
+    "sha256": "194622267c4111bb9bef8313f8ddf040c0eabb2fc9714634a2bdaf0ae54abb3d",
+    "fit": [
+      "Sweep_48",
+      "Sweep_32"
+    ],
+    "test": [
+      "Sweep_38",
+      "Sweep_40"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 329554392,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198205",
+    "sha256": "2bb37234020dd06978b1b8640c2d5377d171c73c1d52cdfd8b4cb41b65a0d547",
+    "fit": [
+      "Sweep_47",
+      "Sweep_53"
+    ],
+    "test": [
+      "Sweep_55",
+      "Sweep_42"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 354190013,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201729",
+    "sha256": "3c24d9ad10a35c8e7382c3b2043c7584285b650217a43e9374d88ca59e8bd136",
+    "fit": [
+      "Sweep_54",
+      "Sweep_43"
+    ],
+    "test": [
+      "Sweep_48",
+      "Sweep_44"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 395851985,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496894886",
+    "sha256": "988f6adaed43a0fd276bad79e73673290065bdc83be2198fb35a2ef0d0b15dc4",
+    "fit": [
+      "Sweep_33",
+      "Sweep_36"
+    ],
+    "test": [
+      "Sweep_28",
+      "Sweep_31"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 396903166,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/664827072",
+    "sha256": "5dcb5ae4cbe745130bcf5682bd74abbf64b3d618a4ff013d0854f4d9de88ad75",
+    "fit": [
+      "Sweep_29",
+      "Sweep_31"
+    ],
+    "test": [
+      "Sweep_41",
+      "Sweep_32"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 464079491,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491201702",
+    "sha256": "12e498f6bc2e0712b29a451217256055c2155f7984432b7cac58894cc3050dc7",
+    "fit": [
+      "Sweep_35",
+      "Sweep_48"
+    ],
+    "test": [
+      "Sweep_38",
+      "Sweep_41"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 508280385,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616978684",
+    "sha256": "581b5ffc188b2c1caeb9eef011a4753d130855cdeef26436fae49b7f19736390",
+    "fit": [
+      "Sweep_50",
+      "Sweep_51"
+    ],
+    "test": [
+      "Sweep_60",
+      "Sweep_52"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 519849529,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/723187268",
+    "sha256": "237146c6e5ba75c623e1624b555630af859ad51ec6d7d5bea967f6f86536f731",
+    "fit": [
+      "Sweep_39",
+      "Sweep_29"
+    ],
+    "test": [
+      "Sweep_38",
+      "Sweep_36"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 526732858,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/726101388",
+    "sha256": "ac6fab48dfc7baa95ea772d95efc24957c20bd6df968b4f3f1f7819614246971",
+    "fit": [
+      "Sweep_57",
+      "Sweep_38"
+    ],
+    "test": [
+      "Sweep_49",
+      "Sweep_47"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 527907460,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/725676499",
+    "sha256": "aaba6483f45e6cd6a4a07906d02af9a6a13a739726dae3dc2d560754a2afcae5",
+    "fit": [
+      "Sweep_59",
+      "Sweep_71"
+    ],
+    "test": [
+      "Sweep_58",
+      "Sweep_74"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 528601797,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618203087",
+    "sha256": "9630bce453a8b03d5ea95bbc75090e0c66c7b68fa1ecf92c47af2ab2242c2a98",
+    "fit": [
+      "Sweep_57",
+      "Sweep_64"
+    ],
+    "test": [
+      "Sweep_55",
+      "Sweep_63"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 529833429,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616980838",
+    "sha256": "06f8ad692b3e288a0256a3678450955a58e33b49bc93ebcae05f13a39acaff62",
+    "fit": [
+      "Sweep_50",
+      "Sweep_45"
+    ],
+    "test": [
+      "Sweep_56",
+      "Sweep_52"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 537313158,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618099419",
+    "sha256": "50ff9183fb04b05648737613df8eafcae1d364b0a092090c5f50d253ac200603",
+    "fit": [
+      "Sweep_27",
+      "Sweep_32"
+    ],
+    "test": [
+      "Sweep_28",
+      "Sweep_30"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 539542218,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618097825",
+    "sha256": "8f5b345c865f1c2fb50692b7b5b77aa4f977704746fda5a9e2505dc73f620998",
+    "fit": [
+      "Sweep_41",
+      "Sweep_48"
+    ],
+    "test": [
+      "Sweep_43",
+      "Sweep_47"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 545188095,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987620",
+    "sha256": "6299b854aaa0cd729dbeaf9924af4ed6380c7fc4b6f049c8469dc6d53a724e8f",
+    "fit": [
+      "Sweep_49",
+      "Sweep_44"
+    ],
+    "test": [
+      "Sweep_46",
+      "Sweep_47"
+    ],
+    "failed": [],
+    "eligible": true
+  },
+  {
+    "cell": 562377597,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807078",
+    "sha256": "6e40365a33c3b9cb9ddf200916251ceeb5332f137a15c2a98b8ebb0a25911ee9",
+    "fit": [
+      "Sweep_45",
+      "Sweep_50"
+    ],
+    "test": [
+      "Sweep_51",
+      "Sweep_46"
+    ],
+    "failed": [],
+    "eligible": true
+  }
+]
