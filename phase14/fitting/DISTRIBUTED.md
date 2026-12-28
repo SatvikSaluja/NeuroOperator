@@ -26,3 +26,5 @@ Before any additional sharded case started, based on host load only, allocate al
 
 ### i3 utilization amendment Dec 28 07:51 UTC
 Two consecutive 2 s vmstat samples showed 17–19% idle on i3, zero on Lenovo and i5. Before changing concurrency, fix one exploratory operational comparison: repeat two 2 s samples after both pools dispatch. Retain the extra low-priority population pool if mean idle <12%, no swap traffic and available memory >1024 MiB. No accuracy comparisons or changed assignments. Use exclusive locks, nice 15 for secondary work, nice 5 for sequential Adam, 5800 MiB service cap including transient pool startup. Recheck Adam and CMA checkpoints. Interpret CPU-use measurements only as utilization, not speedup. Restart i3 with the same command above replacing 5200M with 5800M.
+
+First paired operational check after dispatch: idle 1%, 0% across two 2 s samples, 4182 MiB available, zero swap traffic. Gate passed. Early samples include worker initialization. Retain the extra pool and check progress separately. No claim of a proportional throughput improvement.

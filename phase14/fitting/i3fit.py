@@ -1,4 +1,5 @@
 import os
+import fcntl
 from contextlib import nullcontext
 from distribute import initialize, pool, fit, tasks, guard, D, name
 
@@ -10,11 +11,16 @@ if __name__ == '__main__':
     with (nullcontext() if adam else pool()) as workers:
         for job in jobs:
             guard()
-            if (D/name(job)).exists():
-                continue
-            print('dispatch',job,flush=True)
-            if adam:
-                with pool() as first:
-                    fit(first,*job)
-            else:
-                fit(workers,*job)
+            with (D/(name(job)+'.lock')).open('a') as lock:
+                try:
+                    fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                if (D/name(job)).exists():
+                    continue
+                print('dispatch',job,flush=True)
+                if adam:
+                    with pool() as first:
+                        fit(first,*job)
+                else:
+                    fit(workers,*job)
