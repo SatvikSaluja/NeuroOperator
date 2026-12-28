@@ -105,7 +105,13 @@ def fit(pool,cores,task,i,arm,cap=3600):
  print(stem,flush=True)
 def main():
  cores=int(os.environ['CORES']);rank=int(os.getenv('RANK','0'))
- if cores==1:os.sched_setaffinity(0,{rank})
+ workers=int(os.getenv('FIT_WORKERS','8'))
+ cpus=sorted(os.sched_getaffinity(0))
+ assert 8<=workers<=min(12,len(cpus))
+ if cores==1:
+    assert 0<=rank<workers
+    os.sched_setaffinity(0,{cpus[(rank+8)%len(cpus)]})
+ else:os.sched_setaffinity(0,cpus[:8])
  pool=ProcessPoolExecutor(7,mp_context=mp.get_context('spawn'),initializer=initialize) if cores==8 else nullcontext()
  initialize()
  with pool as po:
@@ -114,6 +120,6 @@ def main():
         for task in tasks:
             cases=panel if task=='real' else range(32)
             for pos,i in enumerate(cases):
-                if cores==1 and pos%8!=rank:continue
+                if cores==1 and pos%workers!=rank:continue
                 for a in np.random.default_rng(i).permutation(methods):fit(po,cores,task,i,str(a))
 if __name__=='__main__':main()
