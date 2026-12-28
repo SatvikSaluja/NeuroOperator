@@ -11,3 +11,6 @@ On Lenovo the local phase14/cache/fit/distributed marker selects cluster.sh thro
     systemd-run --user --collect --unit=fit14-dell --working-directory="$PWD" -p RuntimeMaxSec=432000 -p Nice=5 -p MemoryMax=2900M bash phase14/fitting/dell.sh
 
 Recheck SSH forwarding if WSL addresses change. No automatic restart of Windows or WSL. Do not run the original unpartitioned queue while distributed work is active.
+
+## i3 amendment before any eight-core fit
+Assign all six eight-worker arms of synthetic 10D and 30D cases 16–31 to the i3 (192 CPU hours). No primary or real-cell data. Require the six existing optimizer checks and the original replay tolerance on profiles 0–7 with one and two workers. Log both pilot timings including startup, one exploratory throughput comparison. No new statistical contrasts. Launch only on AC with eight logical CPUs, 5200 MiB cap, nice 8, 115 h maximum. Checkpoint and pause on loss of AC. Keep the solver, snapshots and CPU accounting unchanged. Compare within each host only. Cross-host speed ratios are confounded. Collect completed numeric records separately. Allocation marker on Lenovo is phase14/cache/fit/i3-enabled. If the Dell fails, retain partial checkpoints and do not silently replace its results.
