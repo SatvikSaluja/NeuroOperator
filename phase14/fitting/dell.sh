@@ -3,8 +3,8 @@ exec 9>phase14/cache/fit/lock
 flock -n 9
 export PYTHONPATH="$PWD/.local" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 unset DISPLAY
-export REQUIRE_AC=1
-test "$(cat /sys/class/power_supply/AC*/online)" = 1
+export DELL_POWER=1
+PYTHONPATH="$PYTHONPATH:$PWD/phase14/fitting" env/bin/python -c 'from power14 import wait_for_power; wait_for_power()'
 env/bin/python phase14/fitting/methods.py
 env/bin/python phase14/fitting/physical.py
 export HOST_ROLE=dell SLOTS=8

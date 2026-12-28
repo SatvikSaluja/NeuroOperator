@@ -4,7 +4,9 @@ P=Path('phase14/fitting');C=Path('phase14/cache/fit')
 C.mkdir(exist_ok=True)
 def guard():
  import datetime
- if (os.getenv("I3_FIT") or os.getenv("REQUIRE_AC")) and not any(b.read_text().strip()=="1" for b in Path("/sys/class/power_supply").glob("AC*/online")):raise SystemExit(75)
+ if os.getenv("DELL_POWER"):
+    from power14 import wait_for_power
+    return wait_for_power()
  if datetime.datetime.now(datetime.timezone.utc).date()>datetime.date(2027,1,18) or (P/'STOP').exists():raise SystemExit(75)
  for b in Path('/sys/class/power_supply').glob('BAT*/capacity'):
     if int(b.read_text())<35 and (b.parent/'status').read_text().strip()=='Discharging':raise SystemExit(75)

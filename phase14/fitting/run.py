@@ -49,6 +49,7 @@ def fit(pool,cores,task,i,arm,cap=3600):
  if ck.exists():
     alg,cpu,wall,calls,rows,hit=pickle.load(ck.open('rb'))
  t=clock();w=time.monotonic();base=cpu;start=wall;child=0;last=cpu
+ power_check=w+10 if os.getenv("DELL_POWER") else None
  def record(k):
     if not alg.history:raise ValueError('no candidate at budget')
     group=np.stack([e[1] for e in alg.history])
@@ -87,8 +88,19 @@ def fit(pool,cores,task,i,arm,cap=3600):
     for b in budgets:
         if cpu>=b and str(b) not in rows:record(str(b))
     if calls in (128,256):record(f'calls{calls}')
-    if cpu-last>=60:
-        atomic(ck,(alg,cpu,wall,calls,rows,hit));guard();last=cpu
+    low=False
+    if power_check is not None and time.monotonic()>=power_check:
+        from power14 import power_state
+        low=power_state()=="pause"
+        power_check=time.monotonic()+10
+    if cpu-last>=60 or low:
+        atomic(ck,(alg,cpu,wall,calls,rows,hit))
+        if low:
+            from power14 import wait_for_power
+            w+=wait_for_power(latched=True)
+        else:
+            w+=guard() or 0
+        last=cpu
  if cap<3600:return
  if real:
     with np.load(C/f'{i}.npz') as z:x,y=z['x'][2:],z['y'][2:]
