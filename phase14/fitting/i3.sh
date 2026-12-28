@@ -7,4 +7,9 @@ test "$(nproc --all)" -ge 8
 test "$(cat /sys/class/power_supply/AC*/online)" = 1
 env/bin/python phase14/fitting/methods.py
 env/bin/python -c 'from i5 import batch; print("pilot ratio",batch(1,True)/batch(2,True))'
-exec env/bin/python phase14/fitting/i3fit.py
+HOST_ROLE=adam env/bin/python phase14/fitting/i3fit.py &
+adam=$!
+HOST_ROLE=parallel env/bin/python phase14/fitting/i3fit.py &
+parallel=$!
+wait "$adam"
+wait "$parallel"

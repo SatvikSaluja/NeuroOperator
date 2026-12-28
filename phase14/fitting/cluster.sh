@@ -8,11 +8,11 @@ C=phase14/cache/fit
 mkdir -p "$C/incoming"
 "$ML" "$F/distribute.py"
 function collect_dell() {
- while (( $(find "$C/incoming" -name '*.npz' | wc -l) < 240 )); do
+ while (( $(find "$C/incoming" -name '*.npz' | wc -l) < 384 )); do
     if rsync -az --timeout=90 --ignore-existing --include='*.npz' --exclude='*'       -e "ssh -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=8 -i $HOME/.ssh/neurooperator_i5 -p 2222"       satvik@192.168.29.168:neuro-i5/phase14/cache/fit/jobs/ "$C/incoming/"; then
        "$SIM" "$F/collect.py"
     else echo 'Dell unreachable, retrying in 15 min'; fi
-    if (( $(find "$C/incoming" -name '*.npz' | wc -l) < 240 )); then sleep 900; fi
+    if (( $(find "$C/incoming" -name '*.npz' | wc -l) < 384 )); then sleep 900; fi
  done
  "$SIM" "$F/collect.py"
 }
