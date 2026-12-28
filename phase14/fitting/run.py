@@ -70,6 +70,7 @@ def fit(pool,cores,task,i,arm,cap=3600):
         for fut in pending:
             val,seconds=fut.result();child+=seconds;vals.append(val)
     else:vals=[evaluate(u,x,y,real,alg.neural) for u in a]
+    if pool and os.getenv("HOST_ROLE")=="adam" and not alg.j:pool.shutdown();pool=None
     nextcpu=base+clock()-t+child
     for b in budgets:
         if cpu<b<=nextcpu:

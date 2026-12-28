@@ -1,0 +1,20 @@
+"""Accept only complete, allocated numeric Dell records. Never read remote pickle."""
+import os
+from pathlib import Path
+import numpy as np
+root=Path('phase14/cache/fit')
+for f in sorted((root/'incoming').glob('*.npz')):
+    target=root/'jobs'/f.name
+    if target.exists(): continue
+    n,t,i,a=f.stem.split('-')
+    assert n=='1' and t in ['10','30'] and 12<=int(i)<32
+    assert a in ['abc','hybrid','cma','grad','evo','bo']
+    with np.load(f,allow_pickle=False) as z:
+        np.testing.assert_array_equal(z['truth'],np.random.default_rng(143000+int(i)).random(int(t)))
+        assert z['y'].shape==(2,128) and np.isfinite(z['y']).all()
+        for k in ['60','300','900','3600']:
+            assert z[k].shape==(2,128) and np.isfinite(z[k]).all()
+            assert z[k+'_estimate'].shape==(int(t),) and np.isfinite(z[k+'_estimate']).all()
+            assert 0<z[k+'_cpu']<=int(k)
+    os.link(f,target)
+    print('accepted',f.name,flush=True)
