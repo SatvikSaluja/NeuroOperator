@@ -3,11 +3,15 @@ import os
 from pathlib import Path
 import numpy as np
 root=Path('phase14/cache/fit')
-for f in sorted((root/'incoming').glob('*.npz')):
+i3=os.getenv('FROM_I3')=='1'
+folder='incoming-i3' if i3 else 'incoming'
+for f in sorted((root/folder).glob('*.npz')):
     target=root/'jobs'/f.name
     if target.exists(): continue
     n,t,i,a=f.stem.split('-')
-    assert n=='1' and t in ['10','30'] and 12<=int(i)<32
+    assert t in ['10','30']
+    if i3: assert n=='8' and 16<=int(i)<32
+    else: assert n=='1' and 12<=int(i)<32
     assert a in ['abc','hybrid','cma','grad','evo','bo']
     with np.load(f,allow_pickle=False) as z:
         np.testing.assert_array_equal(z['truth'],np.random.default_rng(143000+int(i)).random(int(t)))

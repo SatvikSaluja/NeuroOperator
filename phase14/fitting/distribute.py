@@ -3,15 +3,23 @@ import fcntl
 from run import *
 
 def tasks(role):
+    if role == 'i3':
+        for t in ['10','30']:
+            for i in range(16,32):
+                for a in np.random.default_rng(i).permutation(arms):
+                    yield 8,t,i,str(a)
+        return
     if role == 'dell':
         for i in range(12,32):
             for t in ['10','30']:
                 for a in np.random.default_rng(i).permutation(arms):
                     yield 1,t,i,str(a)
         return
+    offload=(C/'i3-enabled').exists()
     panel=[z['cell'] for z in json.load(open(P/'sweeps.json')) if z['eligible']]
     for t in ['real','20','10','30']:
         for i in (panel if t=='real' else range(32)):
+            if offload and role!='single' and t in ('10','30') and i>=16: continue
             for a in np.random.default_rng(i).permutation(arms):
                 if role=='single':
                     if t in ('10','30') and i>=12: continue
@@ -26,7 +34,11 @@ def name(job):
 
 def audit():
     groups=[list(tasks(role)) for role in ('dell','single','parallel','adam')]
-    assert list(map(len,groups))==[240,456,580,116]
+    if (C/'i3-enabled').exists():
+        groups.append(list(tasks('i3')))
+        assert list(map(len,groups))==[240,456,420,84,192]
+    else:
+        assert list(map(len,groups))==[240,456,580,116]
     files={name(x) for group in groups for x in group}
     assert len(files)==1392
     print('completed',sum((D/f).exists() for f in files),'of',len(files))

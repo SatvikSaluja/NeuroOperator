@@ -14,3 +14,9 @@ Recheck SSH forwarding if WSL addresses change. No automatic restart of Windows 
 
 ## i3 amendment before any eight-core fit
 Assign all six eight-worker arms of synthetic 10D and 30D cases 16–31 to the i3 (192 CPU hours). No primary or real-cell data. Require the six existing optimizer checks and the original replay tolerance on profiles 0–7 with one and two workers. Log both pilot timings including startup, one exploratory throughput comparison. No new statistical contrasts. Launch only on AC with eight logical CPUs, 5200 MiB cap, nice 8, 115 h maximum. Checkpoint and pause on loss of AC. Keep the solver, snapshots and CPU accounting unchanged. Compare within each host only. Cross-host speed ratios are confounded. Collect completed numeric records separately. Allocation marker on Lenovo is phase14/cache/fit/i3-enabled. If the Dell fails, retain partial checkpoints and do not silently replace its results.
+
+i3 preflight passed six optimizer controls. Replay pilot (i5.py batch function, launched by i3.sh) took 1.294 s vs 0.761 s for 32 traces, max error 1.39e-11 mV. This is within-host startup-inclusive throughput, not full fitting acceleration. On the i3, resume from ~/neuro-i3 only when inactive, on AC and before cutoff
+
+    systemd-run --user --collect --unit=fit14-i3 --working-directory="$PWD" -p RuntimeMaxSec=414000 -p Nice=8 -p MemoryMax=5200M bash phase14/fitting/i3.sh
+
+Lenovo fit14-pull-i3 collects every 15 minutes. Wait for both Dells before reporting. If the local queue finishes before i3, rerun the allocation audit with REQUIRE_ALL=1 before report.py.
