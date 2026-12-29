@@ -24,6 +24,8 @@ def ci(a,primary=False):
  q=.00625 if primary else .025
  return np.quantile(a[ix].mean(1),[q,1-q])
 def main():
+ from budget_audit import audit,deviations
+ late=audit()
  rows=[];pairs=[];costs=[];allgroups=defaultdict(dict)
  for f in sorted((C/'jobs').glob('*.npz')):
     n,t,i,a=f.stem.split('-')
@@ -39,6 +41,7 @@ def main():
                     param_mae=np.abs(z[k+'_estimate']-truth).mean()*.3,width=(high-low).mean()*.3,
                     truth_inside=np.mean((low<=truth)&(truth<=high)) if t!='real' else np.nan,
                     **{v:z[k+'_'+v].item() for v in ['cpu','wall','calls','n','fit','hit']})
+                row['late_s']=max(0.,row['cpu']-int(k)) if k.isdigit() else None
                 rows.append(row)
                 if not kind:allgroups[n,t,k,a][i]=row
  for (n,t,k,a),r in list(allgroups.items()):
@@ -49,13 +52,13 @@ def main():
         p=n=='1' and (t,k,b) in [('20','300','cma'),('real','900','cma'),('20','calls256','abc')]
         d=[r[i]['rmse']-z[i]['rmse'] for i in r]
         lo,hi=ci(d,p)
-        pairs.append(dict(cores=n,task=t,budget=k,vs=b,primary=p,delta=np.mean(d),low=lo,high=hi,lost=' '.join(i for i,v in zip(r,d) if v>0)))
+        pairs.append(dict(cores=n,task=t,budget=k,vs=b,primary=p,**deviations(late,n,t,k,[a,b]),delta=np.mean(d),low=lo,high=hi,lost=' '.join(i for i,v in zip(r,d) if v>0)))
         if k=='3600':
             def crossing(arm,i):
                 return next((u for u in [60,300,900,3600] if allgroups[n,t,str(u),arm][i]['rmse']<=(8 if t=='real' else 2)),None)
             times=[(crossing(b,i),crossing(a,i)) for i in r]
             both=[u/v for u,v in times if u and v]
             ratio,lower,upper=(np.mean(both),*ci(both)) if both else [np.nan]*3
-            costs.append(dict(cores=n,task=t,vs=b,both=len(both),baseline=sum(bool(u) for u,v in times),hybrid=sum(bool(v) for u,v in times),ratio=ratio,low=lower,high=upper))
+            costs.append(dict(cores=n,task=t,vs=b,**deviations(late,n,t,'first_snapshot',[a,b]),both=len(both),baseline=sum(bool(u) for u,v in times),hybrid=sum(bool(v) for u,v in times),ratio=ratio,low=lower,high=upper))
  save('fits.csv',rows);save('paired.csv',pairs);save('time.csv',costs)
 if __name__=='__main__':main()

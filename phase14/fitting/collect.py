@@ -1,5 +1,6 @@
 """Accept only complete, allocated numeric Dell records. Never read remote pickle."""
 import os
+from budget_audit import inspect
 from pathlib import Path
 import numpy as np
 root=Path('phase14/cache/fit')
@@ -19,6 +20,13 @@ for f in sorted((root/folder).glob('*.npz')):
         for k in ['60','300','900','3600']:
             assert z[k].shape==(2,128) and np.isfinite(z[k]).all()
             assert z[k+'_estimate'].shape==(int(t),) and np.isfinite(z[k+'_estimate']).all()
-            assert 0<z[k+'_cpu']<=int(k)
-    os.link(f,target)
-    print('accepted',f.name,flush=True)
+        times=inspect(z)
+    for b,v in times.items():
+        if v>b:
+            print('CPU deviation', f.name, b, v, flush=True)
+    try:
+        os.link(f,target)
+    except FileExistsError:
+        if not target.samefile(f):raise
+    else:
+        print('accepted',f.name,flush=True)
