@@ -16,3 +16,7 @@ The request listed priorities 1–8 and 9A–9B. This is a progress checklist. A
 | 9B. Outside data | [Mouse donor audit](mouse_audit.csv). Negative result for response-based acquisition, fixed optimizer limits, no sealed human assets. |
 
 Use `bash phase16/status.sh remote` for live worker and checkpoint counts, `bash phase16/resume.sh distributed` on the provisioned coordinator for recovery. The two Dell AC monitors resume on charge while WSL remains alive. A host restart can require restoring WSL networking. The aggregate HNN stages require 384 distinct complete profiles. The continuous training panel needs 256 native-grid files followed by nine trained weights. The nonlinear factorial needs 416 profile and subset checkpoints. Only the fixed reference pilot was gated for Step-DAD. All scientific conclusions are limited to their recorded cohorts.
+
+## Checking committed results without the cluster
+
+Run `bash phase16/verify_archive.sh` from Git with Python 3, NumPy and pandas installed. Set PYTHON to an absolute interpreter path for a virtual environment. This extracts only the tracked Phase 16 directory into a temporary directory. It independently recomputes paired intervals and checks recorded decisions. It does not repeat simulation, recover unsaved raw traces, or verify Allen network provenance. Optional studies are checked only when their complete comparison tables are present. Use `python3 phase16/decision_figure.py` with matplotlib to render the figure.
