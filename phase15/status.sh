@@ -11,6 +11,6 @@ done
 if [[ ${1:-} == remote ]];then
  for i in 3 5;do
    ip=207; [[ $i == 5 ]] && ip=168
-   ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=5 -i ~/.ssh/neurooperator_i$i -p2222 satvik@192.168.29.$ip "echo i$i;systemctl --user is-active jac15;ls neuro-i$i/phase15/cache/jac/*.npz|wc -l" || echo offline
+   ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=5 -i ~/.ssh/neurooperator_i$i -p2222 satvik@192.168.29.$ip "echo i$i;systemctl --user is-active jac15 jac15extra;ls neuro-i$i/phase15/cache/jac/*.npz|wc -l" || echo offline
  done
 fi
