@@ -12,6 +12,7 @@ run(){
 if [[ "${1:-}" == distributed ]];then
   "$SIM" phase15/inputs.py
   bash phase15/remote.sh resume
+  bash phase15/remote.sh boost
   if ! systemctl --user is-active --quiet collect15;then
     systemd-run --user --collect --unit=collect15 --working-directory="$PWD" -p Nice=16 -p MemoryMax=1300M -p RuntimeMaxSec=360000 taskset -c 11 bash phase15/collect.sh
   fi

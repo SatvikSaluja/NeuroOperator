@@ -25,3 +25,6 @@ One local parameter comparison per system and regime on standard 64 ms ID/shift,
 
 ### One-step adaptation extension
 Before any adaptive policy evaluation, lock an exploratory semi-amortized contrastive control. For each supplied initial observation reset the pretrained contrastive policy, take ten Adam steps at .003 with 32 draws and 15 negatives from the initial local Gaussian posterior. Use the mean of three frozen FNO Jacobians for candidate likelihoods, initial numerical Fisher only. Compare three-policy probability average against unadapted contrastive policy on 24 ID and 16 shifted cases per system. Paired differences for projected regret and ridge parameter MAE, no search. Report overhead. Candidate truth never enters adaptation.
+
+### 15:12 UTC execution amendment
+Both Dells on external power, 8 logical CPUs each and over 3 GiB available per host. Increase concurrency from 4 to 8 single-thread workers per Dell. Primary slots continue forward and four additional workers process their own corresponding slots from the tail with a four-file buffer. No changes to cohorts, thresholds, stimuli, numerical settings or budgets. Preserve the power reserve and Jan 18 cutoff. Runtime under variable load is operational telemetry only.

@@ -13,12 +13,19 @@ for d in [20,10,30]:
         if i%8!=slot:continue
         z=np.load(f'phase15/cache/input/{d}-{i}.npz')
         jobs.append((d,i,dict(z)))
+queue=[]
 for loc in ['truth','default','hybrid','cma','abc']:
  for dt in [.025,.0125]:
   for h in [.001,.0001]:
    for d,i,z in jobs:
     if loc not in z or (loc=='default' and i>=2):continue
     target=out/f'{d}-{i}-{loc}-{dt}-{h}.npz'
+    queue.append((target,d,i,z,loc,dt,h))
+reverse=os.getenv('REVERSE')=='1'
+if reverse:queue.reverse()
+for idx,(target,d,i,z,loc,dt,h) in enumerate(queue):
+    # Leave the primary worker its in-flight solve plus three more.
+    if reverse and sum(not task[0].exists() for task in queue[idx:])<=4:break
     if target.exists():continue
     guard()
     start=time.monotonic()
@@ -36,8 +43,11 @@ for loc in ['truth','default','hybrid','cma','abc']:
         ranges=np.stack([run(a+e)-run(a-e) for e in np.eye(d)*.5])
     assert np.isfinite(J).all()
     scale=np.array([r[0][2] for r in c.params[:d]])
-    tmp=target.with_suffix('.tmp')
+    tmp=target.with_suffix(f'.{os.getpid()}.tmp')
     with tmp.open('wb') as f:np.savez_compressed(f,J=J,y=y,a=a,scale=scale,ranges=ranges)
-    tmp.replace(target)
+    try:os.link(tmp,target)
+    except FileExistsError:
+        with np.load(target) as old:np.testing.assert_allclose(old['J'],J,atol=1e-8,rtol=1e-8)
+    finally:tmp.unlink()
     print(target,round(time.monotonic()-start,2),flush=True)
     if os.getenv('PILOT'):sys.exit()
