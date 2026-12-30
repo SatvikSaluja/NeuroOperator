@@ -1,5 +1,6 @@
 from library import *
-from metrics import ci, write
+from metrics import write
+from intervals import ci
 
 
 def table(n):

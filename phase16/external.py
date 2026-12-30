@@ -1,6 +1,7 @@
 from reference import networks
 from library import *
-from metrics import write, ci
+from metrics import write
+from intervals import ci
 import torch as t
 
 

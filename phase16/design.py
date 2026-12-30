@@ -1,5 +1,6 @@
 from library import *
-from metrics import write, metrics, ci
+from metrics import write, metrics
+from intervals import ci
 from sklearn.ensemble import ExtraTreesRegressor
 from scipy.optimize import lsq_linear
 import csv, resource

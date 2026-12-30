@@ -1,5 +1,6 @@
 from library import *
-from metrics import write, ci
+from metrics import write
+from intervals import ci
 import torch as t, resource
 from torch import nn
 
@@ -73,25 +74,27 @@ def run(mode, s):
     return q
 
 
-rows = []
-r = {}
-for mode in ["static", "dad", "random"]:
-    r[mode] = np.stack([run(mode, s) for s in [11, 29, 67]])
-    for s, x in zip([11, 29, 67], r[mode]):
-        z = np.load(C / f"dad-{s}-{mode}.npz")
-        rows.append(
-            dict(
-                mode=mode,
-                seed=s,
-                nats=x.mean(),
-                train_s=z["train"],
-                eval_s=z["eval"],
-                peak_kib=z["rss"],
+if __name__=='__main__':
+    rows = []
+    
+    r = {}
+    for mode in ["static", "dad", "random"]:
+        r[mode] = np.stack([run(mode, s) for s in [11, 29, 67]])
+        for s, x in zip([11, 29, 67], r[mode]):
+            z = np.load(C / f"dad-{s}-{mode}.npz")
+            rows.append(
+                dict(
+                    mode=mode,
+                    seed=s,
+                    nats=x.mean(),
+                    train_s=z["train"],
+                    eval_s=z["eval"],
+                    peak_kib=z["rss"],
+                )
             )
-        )
-write(P / "dad.csv", rows)
-print(ci((r["dad"] - r["static"]).mean(0)))
-write(
-    P / "gate.csv",
-    [dict(zip(["delta", "lo", "hi"], ci((r["dad"] - r["static"]).mean(0))))],
-)
+    write(P / "dad.csv", rows)
+    print(ci((r["dad"] - r["static"]).mean(0)))
+    write(
+        P / "gate.csv",
+        [dict(zip(["delta", "lo", "hi"], ci((r["dad"] - r["static"]).mean(0))))],
+    )

@@ -68,6 +68,7 @@ def run(n):
                     upper = m + radius[j]
                     for policy, index in [
                         ("upper", np.argsort(-upper)),
+                        ("mean",np.argsort(-m)),
                         ("random", np.random.default_rng(i + 161).permutation(128)),
                     ]:
                         best = -np.inf

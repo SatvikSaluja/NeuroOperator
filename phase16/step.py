@@ -1,7 +1,8 @@
 from external import mu
 from dad import Policy
 from library import *
-from metrics import ci, write
+from metrics import write
+from intervals import ci
 from copy import deepcopy
 import torch as t, csv
 
