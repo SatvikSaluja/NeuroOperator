@@ -1,0 +1,18 @@
+Started pilot17.service - /usr/bin/taskset -c 8,9 bash phase17/run.sh 4.
+bounds and call counts passed
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Warning: no DISPLAY environment variable.
+--No graphics will be displayed.
+Traceback (most recent call last):
+  File "/home/satvik/Neurooperator/phase17/pilot.py", line 196, in <module>
+    main(*args)
+  File "/home/satvik/Neurooperator/phase17/pilot.py", line 163, in main
+    trace = path(
+            ^^^^^
+  File "/home/satvik/Neurooperator/phase17/pilot.py", line 40, in path
+    u = solve(m, y - v + m @ a, Q, clip)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/satvik/Neurooperator/phase17/pilot.py", line 31, in solve
+    raise ArithmeticError(z.message)
+ArithmeticError: The maximum number of iterations is exceeded.

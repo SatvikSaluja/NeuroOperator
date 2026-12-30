@@ -26,7 +26,12 @@ def solve(M, y, Q, clip=False):
     b = np.r_[y, np.zeros(M.shape[1])]
     if clip:
         return np.clip(np.linalg.lstsq(A, b, rcond=None)[0], -0.15, 0.15)
-    z = lsq_linear(A, b, bounds=(-0.15, 0.15), method="bvls")
+    z = lsq_linear(A, b, bounds=(-0.15, 0.15), method="bvls", max_iter=1000)
+    if not z.success:
+        print("BVLS fallback", z.message, flush=True)
+        z = lsq_linear(
+            A, b, bounds=(-0.15, 0.15), method="trf", max_iter=1000, tol=1e-10
+        )
     if not z.success:
         raise ArithmeticError(z.message)
     return z.x
