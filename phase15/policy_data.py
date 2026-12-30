@@ -5,6 +5,7 @@ if __name__=='__main__':
     d=dims[name]
     if name=='hnn':
         sys.path.insert(0,'phase14/fitting')
+        del sys.argv[1:]  # Phase 6 reads argv[1] as a simulator config path.
         from physical import Cell
         c=Cell()
         c.sim.steps=20

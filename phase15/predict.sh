@@ -9,11 +9,7 @@ for j in $(seq 1 180);do
     for sys in lv heat hh hnn;do "$ML" phase15/predict.py "$sys";done
     last=$n
   fi
-  if [[ $n == 72 ]] && [[ $(find phase15/cache -name 'hnn-*-*-*.npz'|wc -l) -ge 84 ]];then
-    for sys in lv heat hh hnn;do "$ML" phase15/evaluate.py "$sys";done
-    "$ML" phase15/report.py
-    exit
-  fi
+  if [[ $n == 72 ]];then test "$(find phase15/cache -name "pred-*.npz"|wc -l)" == 6048; exit;fi
   sleep 120
 done
 exit 75
