@@ -33,7 +33,8 @@ def ids(a):
 for f in ["panel", "cells"]:
     for z in load("phase14/fitting/" + f + ".json"):
         seen.update(norm(z[k]) for k in ["cell", "donor"])
-for z in load("phase15/panel.json"):seen.update(norm(z[k]) for k in ["cell","donor"])
+for z in load("phase15/panel.json"):
+    seen.update(norm(z[k]) for k in ["cell", "donor"])
 n = -1
 while len(seen) != n:
     n = len(seen)
