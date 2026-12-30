@@ -28,3 +28,6 @@ Before any adaptive policy evaluation, lock an exploratory semi-amortized contra
 
 ### 15:12 UTC execution amendment
 Both Dells on external power, 8 logical CPUs each and over 3 GiB available per host. Increase concurrency from 4 to 8 single-thread workers per Dell. Primary slots continue forward and four additional workers process their own corresponding slots from the tail with a four-file buffer. No changes to cohorts, thresholds, stimuli, numerical settings or budgets. Preserve the power reserve and Jan 18 cutoff. Runtime under variable load is operational telemetry only.
+
+### 15:21 UTC resource reuse
+All forecast training, predictions and reference generation completed. Reuse CPUs 8–15 on the Lenovo for the middle of each remaining slot, last 24 hybrid and first 24 CMA recovered Jacobians. Only after replaying one true profile per Dell locally with waveform and Jacobian tolerances 1e-5 mV and 1e-6 absolute respectively. Send back only immutable completed files for the correct slot on the private network, never overwrite completed remote files. Existing Dell workers can skip these, including after interrupted transfers. Separate mixed-host throughput from the 4/8-worker comparison. No changes to scientific settings or Phase 14.

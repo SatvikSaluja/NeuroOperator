@@ -21,12 +21,18 @@ for loc in ['truth','default','hybrid','cma','abc']:
     if loc not in z or (loc=='default' and i>=2):continue
     target=out/f'{d}-{i}-{loc}-{dt}-{h}.npz'
     queue.append((target,d,i,z,loc,dt,h))
+if os.getenv('CHECK_HOST'):
+    queue=[r for r in queue if r[1]==20 and r[2]==slot and r[3:] and r[4:] == ('truth',.025,.001)]
+    assert len(queue)==1
+elif os.getenv('MIDDLE'):
+    queue=([r for r in queue if r[4]=='hybrid'][-24:][::-1]+[r for r in queue if r[4]=='cma'][:24])
+    assert len(queue)==48
 reverse=os.getenv('REVERSE')=='1'
 if reverse:queue.reverse()
 for idx,(target,d,i,z,loc,dt,h) in enumerate(queue):
     # Leave the primary worker its in-flight solve plus three more.
     if reverse and sum(not task[0].exists() for task in queue[idx:])<=4:break
-    if target.exists():continue
+    if target.exists() and not os.getenv("CHECK_HOST"):continue
     guard()
     start=time.monotonic()
     c.sim.h.dt=dt
@@ -43,6 +49,12 @@ for idx,(target,d,i,z,loc,dt,h) in enumerate(queue):
         ranges=np.stack([run(a+e)-run(a-e) for e in np.eye(d)*.5])
     assert np.isfinite(J).all()
     scale=np.array([r[0][2] for r in c.params[:d]])
+    if os.getenv("CHECK_HOST"):
+        with np.load(target) as old:
+            for key,v,threshold in [('J',J,1e-6),('y',y,1e-5)]:
+                np.testing.assert_allclose(v,old[key],atol=threshold,rtol=0)
+                print(slot,key,float(np.max(abs(v-old[key]))),flush=True)
+        continue
     tmp=target.with_suffix(f'.{os.getpid()}.tmp')
     with tmp.open('wb') as f:np.savez_compressed(f,J=J,y=y,a=a,scale=scale,ranges=ranges)
     try:os.link(tmp,target)
