@@ -5,3 +5,5 @@ Compare center, legacy clipped ridge and four-proposal clipped Broyden, exact bo
 
 ## Mouse diagnostic lock before residual fitting
 Use baseline voltage from first 15 samples as supplied in Phase 16. On three fit sweeps choose passive tau by SSE, nonnegative resistance. Train residual MLP (32,32 tanh Adam, 300 iterations, seeds 11/29/67, average) on eligible prior-panel remaining sweeps as function of amplitude, resistance and tau. Constrained output zero before onset, clipped ±20 mV afterwards. Use saved fixed neural/linear/cubic/RC controls. Descriptive stratification by >150 pA, recorded spikes and distance within 50 pA of first observed fit spike current where defined. No transfer claim.
+
+Pilot execution amendment. SciPy BVLS exhausted its default iteration count before the first full pair finished. Preserve any complete profile and rerun interrupted profiles. Allow 1000 BVLS iterations, then bounded TRF on the same objective with tol 1e-10 if BVLS reports failure. Record fallback. No new objective, thresholds or seeds.
