@@ -7,6 +7,10 @@ from windows9 import window
 records = []
 for row in json.load(open(P / "panel.json")):
     guard()
+    if (P/"sources.json").exists():
+        old={r["cell"]:r for r in json.load(open(P/"sources.json"))}
+        if row["cell"] in old and (C/f"allen{row['cell']}.npz").exists():
+            records.append(old[row["cell"]]);continue
     i = row["cell"]
     f = C / f"{i}.nwb"
     url = "https://api.brain-map.org/api/v2/well_known_file_download/" + str(
