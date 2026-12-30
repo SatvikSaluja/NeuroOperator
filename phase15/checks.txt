@@ -1,0 +1,4 @@
+1752 unique sensitivity archives, 360360 nominal simulated traces, excluding retries and duplicated computation
+rmse 2.293467756559749
+rel 0.13795704115732857
+Recomputed HNN calibrated regret 0.00047802031271755905

@@ -36,3 +36,9 @@ The [DAD paper](https://proceedings.mlr.press/v139/foster21a.html) motivates the
 ![Forecast versus decision error](decisions.png)
 
 See [the manuscript](STUDY.md) for interpretation. All comparisons are exploratory. The 600-update budget is deliberately common. It does not establish the best attainable performance of any architecture.
+
+### Distributed sensitivity run
+
+The Lenovo and two WSL Dells run independent deterministic simulations. The Dells began at four workers each, then used all eight logical CPUs each. The [early throughput snapshot](rate.txt) from [file timestamps](throughput.py) estimated 249,998 combined numerical integration steps per second before the increase and 325,928 afterward. These two windows are unequal and include changing jobs, so the ratio is operational telemetry. It cannot establish a controlled scaling law. We stopped using timestamps for throughput after importing Lenovo outputs. The [host check](hosts.txt) covers one matched profile on each Dell. The Lenovo filled the middle of the queue when its training cores became free. The i3 later helped finish 48 odd-profile cases from the i5 queue. Both transfers were restricted to the configured workers.
+
+After all archives have arrived, run `source env.sh && "$SIM" phase15/weak.py && "$SIM" phase15/audit.py && "$SIM" phase15/check_complete.py`. The archived default-model reference available locally stores sensitivity RMS summaries, not default voltage arrays. We compared those summaries and replayed true and recovered voltages against the archived fitting arrays. The local archive is optional for the default RMS check. The distributed worker rerun uses the original slots, so mid-run load-balancing helpers need not run again.

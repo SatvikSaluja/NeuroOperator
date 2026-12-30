@@ -2,6 +2,8 @@
 
 A GRU [accelerated short synthetic traces](phase13/breakeven.csv) in a [CPU benchmark](phase13/speed.py), but [NEURON refinement](phase13/inverse.py) was crucial for [accurate parameter fitting](phase13/inference.csv).
 
+[Experimental design across four systems](phase15/STUDY.md) · [Paired results](phase15/paired.csv) · [Analysis](phase15/report.py)
+
 | Result | Scope | Evidence |
 |---|---|---|
 | **1.994 mV** mean trace RMSE | 1,536 synthetic traces, three seeds | [Scores](phase12/final.csv) · [Evaluation](phase12/final.py) |

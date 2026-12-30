@@ -25,4 +25,5 @@ if [[ "${1:-}" == legacy ]];then
  for i in {0..7};do PART=$i "$SIM" phase15/hnn.py;done
  "$SIM" phase15/weak.py
  "$SIM" phase15/audit.py
+ "$SIM" phase15/check_complete.py
 fi
