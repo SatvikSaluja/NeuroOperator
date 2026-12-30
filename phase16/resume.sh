@@ -7,7 +7,7 @@ if [[ ! -f phase16/cache/JADAI/checkpoints/location-finding/lf-q30.ckpt ]];then
  git -C "$d" checkout --detach 399da65a7c2dfaf30d6e9be42ac542eff9000a7e
  git -C "$d" sparse-checkout set src checkpoints/location-finding
 fi
-if [[ ${1:-} == distributed ]];then bash phase16/network.sh start;fi
+if [[ ${1:-} == distributed ]];then bash phase16/network.sh start; bash phase16/network.sh watch;fi
 for unit in watch after;do
  script=$unit
  if [[ $unit == watch ]];then script=recover;fi
