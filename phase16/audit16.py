@@ -123,6 +123,7 @@ def counts():
         "hh-diff",
         "hh-selection",
         "masked_diff",
+        "reserve_diff",
         "mouse_diff",
         "reference_pairs",
         "gate",
@@ -150,4 +151,6 @@ if __name__ == "__main__":
     rank()
     if (P / "mouse_diff.csv").exists():
         mouse()
+    import runpy
+    runpy.run_path(str(P / "action_audit.py"),run_name="__main__")
     counts()

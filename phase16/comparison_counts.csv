@@ -11,8 +11,11 @@ budgetdiff-lv.csv,12
 ordering-heat.csv,288
 ordering-hh.csv,288
 ordering-lv.csv,288
+feedback_vs_fixed.csv,256
+feedback_vs_frozen.csv,256
 hh-diff.csv,196
 hh-selection.csv,168
+reserve_diff.csv,27
 mouse_diff.csv,288
 reference_pairs.csv,3
 gate.csv,1

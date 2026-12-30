@@ -1,5 +1,7 @@
 # When is choosing the experiment worth it?
 
+[Scope and remaining gaps by priority](STATUS.md) · [Audit and corrections](CORRECTIONS.md)
+
 This is an exploratory extension. The central distinction is between the value of knowing a local sensitivity matrix, the value of an acquisition policy, and the value of a better inverse solver. See the [prospective decisions](PLAN.md) and [bounds](theory.md).
 
 ## What the comparisons establish
@@ -16,7 +18,23 @@ The ceiling uses the numerical projected log determinant and compares local cent
 
 On the first 16 HH profiles with 32 candidates, learned selection plus trust-region fitting gave [0.00631 parameter MAE and 0.0994 mV held-out chirp RMSE](hh-solver.csv), centered relative error 0.00393 and spike F1 1.0 at ±1 and ±0.5 ms. The [same selection](nonlinear.csv) with local ridge gave 0.02254 MAE. The supplied center alone averaged 0.01309. The [paired comparison to fixed selection](hh-selection.csv) with trust-region fitting was −0.00198 [−0.00416, +0.00037]. The study cannot establish an acquisition advantage. The [solver script](nonlinear.py) checks equivalence of its accelerated HH implementation against archived truth and preserves unconverged fits. The 12-evaluation limit is a solver argument. Finite-difference probes can cost additional calls. These are short synthetic traces with nearby starting values.
 
+### Does reacting to observations improve estimates?
+
+In the [prospectively locked feedback comparison](FEEDBACK_PLAN.md), both policies refit the same nonlinear model after every observation. Only the parameter vector used to choose the next protocol changed. The [experiment](feedback.py) included 128 fresh Hodgkin–Huxley profiles, 32 candidate protocols and one common initial pulse. After four extra measurements, [feedback changed 41 sequences](feedback_audit.csv). It did not pass the improvement gate. The paired difference in normalized parameter MAE was +0.000099 [−0.001155, +0.001344]. [All four measurement counts](feedback_vs_frozen.csv) had intervals spanning zero. [Fixed-design contrasts](feedback_vs_fixed.csv) likewise fail to establish an advantage at four measurements.
+
+| [Four extra measurements](feedback_means.csv) | Parameter MAE | Independent chirp RMSE mV | Centered relative error | Spike F1 ±1 / ±0.5 ms |
+|---|---:|---:|---:|---:|
+| Feedback | 0.00945 | 0.183 | 0.00727 | 1 / 1 |
+| Frozen center for selection | 0.00935 | 0.197 | 0.00786 | 1 / 1 |
+| Fixed protocols | 0.00885 | 0.167 | 0.00668 | 1 / 1 |
+
+All [individual paths](feedback.csv) include cumulative unsuccessful fit stages. The independent chirp is short and noiseless. The high spike scores are specific to that protocol. Feedback used a kernel estimate of local information, not a trained recurrent design network. All methods use numerical inversion. [Audit](audit16.py).
+
+### Can the optimizer use its remaining budget?
+
 The [joint budget prototype](budget.py) uses simulated relative costs and expected posterior trace reduction, ensemble spread and pending parameter motion. It refreshes local information at a fixed center. It has no validated wall-time model. [HH error increased](budgetdiff-hh.csv) by 0.01532 [0.00217, 0.03044] relative to the fixed action schedule. The [calibration analysis](reliable.py) stores absolute, scaled and local coverage and verification diagnostics, including conditional strata. Zero certificate means no further numerical check under that bound, conditional on coverage. Neither uncertainty efficiency nor a performance guarantee under shift is established.
+
+After an [action-log audit](action_audit.py) found spending after the final update, we [locked a reserve rule](RESERVE_PLAN.md) on a separate set of 128 HH profiles. [The replay](reserve.py) first reproduced all 384 original in-range policy paths and their error metrics. [Reserving budget](reserve_means.csv) lowered mean simulated cost from 3.984 to 3.502 units. The [MAE change](reserve_diff.csv) was −0.00058 [−0.00181, +0.00015], with 106 ties, 14 improvements and 8 losses. The fixed schedule still had lower MAE by 0.01170 [0.00334, 0.02131]. These are local linear updates on a separate cohort. Costs exclude the real cost of initial and acquired numerical derivatives. No wall-clock advantage follows.
 
 The [matched sensitivity analysis](factor.py) reused archived fitting errors and observations at the same profiles. In [20 dimensions](factor.csv) the hybrid placed 99.28% of squared error in the weak half, versus 40.58% for clipped local ridge on those same observations. This removes the profile change from that particular contrast. Nonlinear historical optimizers are only compared under their original noiseless settings. Shuffled subsets use tangent simulations at 30-D reference profiles and cannot identify the causal effect of adding a biological compartment.
 
