@@ -124,6 +124,7 @@ def counts():
         "hh-selection",
         "masked_diff",
         "reserve_diff",
+        "closed_diff",
         "mouse_diff",
         "reference_pairs",
         "gate",
