@@ -1,577 +1,577 @@
-system,i,split,policy,spent,measure,verify,update,refresh,mae,rmse,actions
-lv,192,id,adapt,4.0,2,4,2,0,0.01051346720357451,0.011528864408161003,update measure update refresh verify verify verify verify measure
-lv,192,id,fixed,4.0,3,2,2,0,0.0030567124092985842,0.0032135585839917578,verify verify measure update measure measure update
-lv,192,id,measure,3.25,3,0,1,0,0.012058482331557256,0.012171318760560133,measure measure measure update
-lv,193,id,adapt,4.0,1,8,2,1,0.0033890991269271836,0.004625602864812279,update measure update refresh verify verify verify verify verify verify verify verify
-lv,193,id,fixed,4.0,3,2,2,0,0.009860664239104824,0.011270846339331064,verify verify measure update measure measure update
-lv,193,id,measure,3.25,3,0,1,0,0.007820132617165895,0.010656988001260958,measure measure measure update
-lv,194,id,adapt,4.0,2,4,2,0,0.015474420558924853,0.01959377104155217,update measure refresh measure update verify verify verify verify
-lv,194,id,fixed,4.0,3,2,2,0,0.015145974559139075,0.018023691762910188,verify verify measure update measure measure update
-lv,194,id,measure,3.25,3,0,1,0,0.017513449580491017,0.02073758188016415,measure measure measure update
-lv,195,id,adapt,4.0,3,0,4,0,0.007972425215826778,0.008196617409716712,update measure update measure update measure update
-lv,195,id,fixed,4.0,3,2,2,0,0.007972425215825224,0.008196617409715192,verify verify measure update measure measure update
-lv,195,id,measure,3.25,3,0,1,0,0.007972425215826792,0.00819661740971672,measure measure measure update
-lv,196,id,adapt,4.0,1,10,2,0,0.007421845892339407,0.007608339928822877,update measure update verify verify verify verify verify verify verify verify verify verify
-lv,196,id,fixed,4.0,3,2,2,0,0.009163420979412584,0.00977433832469418,verify verify measure update measure measure update
-lv,196,id,measure,3.25,3,0,1,0,0.008946135996322657,0.009130747753885846,measure measure measure update
-lv,197,id,adapt,4.0,2,3,1,1,0.0009500591490488874,0.0011714459932895902,update measure refresh verify verify verify measure refresh
-lv,197,id,fixed,4.0,3,2,2,0,0.00291202350384466,0.0035135525618482264,verify verify measure update measure measure update
-lv,197,id,measure,3.25,3,0,1,0,0.002912023503844355,0.0035135525618477676,measure measure measure update
-lv,198,id,adapt,4.0,1,10,2,0,0.006660705209548562,0.007920970968156171,update verify verify verify verify verify measure update verify verify verify verify verify
-lv,198,id,fixed,4.0,3,2,2,0,0.005659990887962818,0.006932097610530616,verify verify measure update measure measure update
-lv,198,id,measure,3.25,3,0,1,0,0.004363938318436733,0.0053192182484583465,measure measure measure update
-lv,199,id,adapt,4.0,1,10,2,0,0.006593221509885422,0.007916398868714663,update measure update verify verify verify verify verify verify verify verify verify verify
-lv,199,id,fixed,4.0,3,2,2,0,0.006890481983916369,0.007921843900739162,verify verify measure update measure measure update
-lv,199,id,measure,3.25,3,0,1,0,0.006890481983916313,0.007921843900739346,measure measure measure update
-lv,200,id,adapt,4.0,0,15,1,0,0.00488131785415355,0.006034101016182324,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,200,id,fixed,4.0,3,2,2,0,0.008453319307584653,0.008805840120999222,verify verify measure update measure measure update
-lv,200,id,measure,3.25,3,0,1,0,0.0034875126826880987,0.0039059032195450146,measure measure measure update
-lv,201,id,adapt,4.0,2,2,2,1,0.011330303092695282,0.012699127895078932,update measure update refresh verify verify measure refresh
-lv,201,id,fixed,4.0,3,2,2,0,0.0054745763050442625,0.0071370827394074575,verify verify measure update measure measure update
-lv,201,id,measure,3.25,3,0,1,0,0.006779056169026312,0.006879141502092672,measure measure measure update
-lv,202,id,adapt,4.0,1,9,1,1,0.012987106863051878,0.013835074097870369,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,202,id,fixed,4.0,3,2,2,0,0.007335734200508322,0.00742633464124863,verify verify measure update measure measure update
-lv,202,id,measure,3.25,3,0,1,0,0.007207544733760271,0.007690911470557355,measure measure measure update
-lv,203,id,adapt,4.0,1,9,1,1,0.012113510336681198,0.01225392952108647,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,203,id,fixed,4.0,3,2,2,0,0.014938052948830181,0.015485632115068818,verify verify measure update measure measure update
-lv,203,id,measure,3.25,3,0,1,0,0.012033369457032837,0.014326468988309863,measure measure measure update
-lv,204,id,adapt,4.0,2,1,3,1,0.008987531034388693,0.010154170049981426,update measure update refresh measure update refresh verify
-lv,204,id,fixed,4.0,3,2,2,0,0.008544796424109324,0.009504634601369794,verify verify measure update measure measure update
-lv,204,id,measure,3.25,3,0,1,0,0.0014395308880293112,0.0018378776625117216,measure measure measure update
-lv,205,id,adapt,4.0,2,1,3,1,0.010164311387216261,0.010312045602787525,update measure update refresh measure refresh update verify
-lv,205,id,fixed,4.0,3,2,2,0,0.0074660319852643126,0.007582732085241776,verify verify measure update measure measure update
-lv,205,id,measure,3.25,3,0,1,0,0.008763460110943755,0.008894941535716475,measure measure measure update
-lv,206,id,adapt,4.0,2,5,3,0,0.008305615398935984,0.008475366459858547,update measure update verify verify verify verify measure update verify
-lv,206,id,fixed,4.0,3,2,2,0,0.010108044226159893,0.010214008750884521,verify verify measure update measure measure update
-lv,206,id,measure,3.25,3,0,1,0,0.010108044226159296,0.010214008750883925,measure measure measure update
-lv,207,id,adapt,4.0,0,15,1,0,0.010322556062125121,0.010409112226121594,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,207,id,fixed,4.0,3,2,2,0,0.012007960385834168,0.012024976250809576,verify verify measure update measure measure update
-lv,207,id,measure,3.25,3,0,1,0,0.009186218727210607,0.011042206586769803,measure measure measure update
-lv,208,id,adapt,4.0,2,5,3,0,0.02350827115403291,0.025818550922405804,update verify verify verify measure update verify verify measure update
-lv,208,id,fixed,4.0,3,2,2,0,0.023706480666658633,0.02587638164478767,verify verify measure update measure measure update
-lv,208,id,measure,3.25,3,0,1,0,0.02370648066665859,0.025876381644787557,measure measure measure update
-lv,209,id,adapt,4.0,2,4,2,0,0.011939343746980205,0.012779519870823378,update measure refresh verify verify verify measure update verify
-lv,209,id,fixed,4.0,3,2,2,0,0.008103534736247434,0.008752156546461378,verify verify measure update measure measure update
-lv,209,id,measure,3.25,3,0,1,0,0.008103534736248266,0.008752156546463039,measure measure measure update
-lv,210,id,adapt,4.0,2,5,3,0,0.00518502001145088,0.006270702227205853,update measure update measure update verify verify verify verify verify
-lv,210,id,fixed,4.0,3,2,2,0,0.006529955290119169,0.006910604817559187,verify verify measure update measure measure update
-lv,210,id,measure,3.25,3,0,1,0,0.006529955290117781,0.006910604817557783,measure measure measure update
-lv,211,id,adapt,4.0,2,3,3,0,0.008870382807220717,0.009998801931093553,update measure update refresh verify measure update verify verify
-lv,211,id,fixed,4.0,3,2,2,0,0.00647257594435402,0.007237913534587714,verify verify measure update measure measure update
-lv,211,id,measure,3.25,3,0,1,0,0.00647257594435191,0.007237913534585641,measure measure measure update
-lv,212,id,adapt,4.0,3,1,3,0,0.00876138834320539,0.010072821954570597,update measure update measure verify measure update
-lv,212,id,fixed,4.0,3,2,2,0,0.008761388343205521,0.01007282195457051,verify verify measure update measure measure update
-lv,212,id,measure,3.25,3,0,1,0,0.00876138834320616,0.010072821954571124,measure measure measure update
-lv,213,id,adapt,4.0,3,0,4,0,0.005959493221462081,0.00758936823536898,update measure update measure update measure update
-lv,213,id,fixed,4.0,3,2,2,0,0.003620004077087499,0.0038575410163774627,verify verify measure update measure measure update
-lv,213,id,measure,3.25,3,0,1,0,0.005959493221462345,0.007589368235369308,measure measure measure update
-lv,214,id,adapt,4.0,3,0,2,0,0.018112189360073527,0.01829249931595303,update measure update measure refresh measure
-lv,214,id,fixed,4.0,3,2,2,0,0.012057931419790016,0.012288736433136696,verify verify measure update measure measure update
-lv,214,id,measure,3.25,3,0,1,0,0.012057931419791251,0.01228873643313789,measure measure measure update
-lv,215,id,adapt,4.0,1,9,1,1,0.009655822941060793,0.009886631283094707,update verify verify verify verify verify verify verify verify measure refresh verify
-lv,215,id,fixed,4.0,3,2,2,0,0.004355996163149287,0.005082634047725393,verify verify measure update measure measure update
-lv,215,id,measure,3.25,3,0,1,0,0.006272357993594546,0.006866089893000803,measure measure measure update
-lv,216,id,adapt,4.0,2,1,3,1,0.002691268281915085,0.0028791447318825005,update measure update refresh measure update refresh verify
-lv,216,id,fixed,4.0,3,2,2,0,0.0032443951669363924,0.004435320615608896,verify verify measure update measure measure update
-lv,216,id,measure,3.25,3,0,1,0,0.009159434324713459,0.012190962938329249,measure measure measure update
-lv,217,id,adapt,4.0,2,1,3,1,0.012384594121541262,0.015506686268770203,update measure refresh update measure refresh update verify
-lv,217,id,fixed,4.0,3,2,2,0,0.012383085780219405,0.015732425903833332,verify verify measure update measure measure update
-lv,217,id,measure,3.25,3,0,1,0,0.018096834040732063,0.018561867411956107,measure measure measure update
-lv,218,id,adapt,4.0,0,15,1,0,0.00525426796078772,0.005445013756738703,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,218,id,fixed,4.0,3,2,2,0,0.0031647602038827327,0.003414598663127306,verify verify measure update measure measure update
-lv,218,id,measure,3.25,3,0,1,0,0.003567770320016775,0.003949115432559854,measure measure measure update
-lv,219,id,adapt,4.0,0,15,1,0,0.009575844169036521,0.011757693611774544,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,219,id,fixed,4.0,3,2,2,0,0.00847154978394668,0.00905107558295484,verify verify measure update measure measure update
-lv,219,id,measure,3.25,3,0,1,0,0.010484750647842017,0.010685583591492298,measure measure measure update
-lv,220,id,adapt,4.0,0,15,1,0,0.008301773962632014,0.009488351373002083,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,220,id,fixed,4.0,3,2,2,0,0.008038160896710646,0.010267066741256669,verify verify measure update measure measure update
-lv,220,id,measure,3.25,3,0,1,0,0.007875926671835405,0.008168371878912228,measure measure measure update
-lv,221,id,adapt,4.0,3,0,4,0,0.0035059126826881837,0.0035633178328350968,update measure update measure update measure update
-lv,221,id,fixed,4.0,3,2,2,0,0.0035059126826880033,0.003563317832834934,verify verify measure update measure measure update
-lv,221,id,measure,3.25,3,0,1,0,0.0035059126826886555,0.003563317832835577,measure measure measure update
-lv,222,id,adapt,4.0,1,9,1,1,0.02002562144704978,0.020811626931765647,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,222,id,fixed,4.0,3,2,2,0,0.022833915419395806,0.02351334732459965,verify verify measure update measure measure update
-lv,222,id,measure,3.25,3,0,1,0,0.0199623503648447,0.020667137156150376,measure measure measure update
-lv,223,id,adapt,4.0,1,9,1,1,0.014218739564663532,0.014557508691373386,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,223,id,fixed,4.0,3,2,2,0,0.014928709289831588,0.016510764964186537,verify verify measure update measure measure update
-lv,223,id,measure,3.25,3,0,1,0,0.011510264237434176,0.011684858768443303,measure measure measure update
-lv,224,id,adapt,4.0,2,6,2,0,0.012034065208951297,0.012643963141561628,update measure measure update verify verify verify verify verify verify
-lv,224,id,fixed,4.0,3,2,2,0,0.010259655235061615,0.0108604687288908,verify verify measure update measure measure update
-lv,224,id,measure,3.25,3,0,1,0,0.010297676921918311,0.011382689718084257,measure measure measure update
-lv,225,id,adapt,4.0,0,15,1,0,0.007708182679568298,0.009166969415342455,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,225,id,fixed,4.0,3,2,2,0,0.003481979723138795,0.004161488050059169,verify verify measure update measure measure update
-lv,225,id,measure,3.25,3,0,1,0,0.0034819797231389754,0.004161488050059519,measure measure measure update
-lv,226,id,adapt,4.0,2,1,3,1,0.0033018789744823362,0.003935221155751183,update measure update refresh measure refresh update verify
-lv,226,id,fixed,4.0,3,2,2,0,0.008583455887819613,0.010700403328568659,verify verify measure update measure measure update
-lv,226,id,measure,3.25,3,0,1,0,0.00693642665604538,0.00710777611636135,measure measure measure update
-lv,227,id,adapt,4.0,1,9,1,1,0.003774549364468284,0.003982560968896249,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,227,id,fixed,4.0,3,2,2,0,0.0035011243688610263,0.004601033924552171,verify verify measure update measure measure update
-lv,227,id,measure,3.25,3,0,1,0,0.005510887532401955,0.006592260219523944,measure measure measure update
-lv,228,id,adapt,4.0,1,10,2,0,0.0031496769189782586,0.0033570669884121027,update verify verify verify verify verify verify verify measure update verify verify verify
-lv,228,id,fixed,4.0,3,2,2,0,0.0031757907284530526,0.0038834831481870413,verify verify measure update measure measure update
-lv,228,id,measure,3.25,3,0,1,0,0.003175790728451748,0.0038834831481856695,measure measure measure update
-lv,229,id,adapt,4.0,0,16,0,0,0.01426143463843578,0.017170803189525324,verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,229,id,fixed,4.0,3,2,2,0,0.010956369131769159,0.01145007085897809,verify verify measure update measure measure update
-lv,229,id,measure,3.25,3,0,1,0,0.008275968390985253,0.008343910354218314,measure measure measure update
-lv,230,id,adapt,4.0,1,9,1,1,0.0023642688788613753,0.002924981219513164,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,230,id,fixed,4.0,3,2,2,0,0.0030757743886440786,0.0035692858947683867,verify verify measure update measure measure update
-lv,230,id,measure,3.25,3,0,1,0,0.002333880480383521,0.002523559143488264,measure measure measure update
-lv,231,id,adapt,4.0,3,0,4,0,0.004919913528013187,0.006232267180370737,update measure update measure update measure update
-lv,231,id,fixed,4.0,3,2,2,0,0.004919913528012701,0.006232267180370107,verify verify measure update measure measure update
-lv,231,id,measure,3.25,3,0,1,0,0.004919913528012715,0.006232267180370111,measure measure measure update
-lv,232,id,adapt,4.0,2,1,3,1,0.012690509738700645,0.013078831087627309,update measure update refresh measure update refresh verify
-lv,232,id,fixed,4.0,3,2,2,0,0.001898888026188969,0.0022427613246455824,verify verify measure update measure measure update
-lv,232,id,measure,3.25,3,0,1,0,0.0018988880261890662,0.0022427613246456877,measure measure measure update
-lv,233,id,adapt,4.0,0,15,1,0,0.004253229373512385,0.0046852629223542615,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,233,id,fixed,4.0,3,2,2,0,0.004922506406902838,0.005578379284576538,verify verify measure update measure measure update
-lv,233,id,measure,3.25,3,0,1,0,0.004922506406903199,0.0055783792845768764,measure measure measure update
-lv,234,id,adapt,4.0,1,9,1,1,0.005031848014396559,0.0053527061213699415,update verify verify measure refresh verify verify verify verify verify verify verify
-lv,234,id,fixed,4.0,3,2,2,0,0.004920206221661921,0.005595000702569405,verify verify measure update measure measure update
-lv,234,id,measure,3.25,3,0,1,0,0.0069598456280257764,0.0073052913478775785,measure measure measure update
-lv,235,id,adapt,4.0,2,5,1,1,0.0023516466141708103,0.003003175516587484,update measure measure refresh verify verify verify verify verify
-lv,235,id,fixed,4.0,3,2,2,0,0.005102169615029933,0.005195943265330539,verify verify measure update measure measure update
-lv,235,id,measure,3.25,3,0,1,0,0.005204854706305051,0.005697583644834059,measure measure measure update
-lv,236,id,adapt,4.0,1,8,2,1,0.0048989166341986135,0.006432374402312113,update measure update refresh verify verify verify verify verify verify verify verify
-lv,236,id,fixed,4.0,3,2,2,0,0.002873184507711804,0.003128261262740459,verify verify measure update measure measure update
-lv,236,id,measure,3.25,3,0,1,0,0.003912969741229594,0.004567768100113931,measure measure measure update
-lv,237,id,adapt,4.0,2,4,2,0,0.0015920755204318487,0.0017909848069531025,update measure refresh verify measure update verify verify verify
-lv,237,id,fixed,4.0,3,2,2,0,0.0020776316866654154,0.002156626115207967,verify verify measure update measure measure update
-lv,237,id,measure,3.25,3,0,1,0,0.004289706866084188,0.004672363688931033,measure measure measure update
-lv,238,id,adapt,4.0,2,3,3,0,0.009520463295912732,0.011121408634840757,update measure update refresh verify verify measure update verify
-lv,238,id,fixed,4.0,3,2,2,0,0.011463783849343892,0.012687951033826602,verify verify measure update measure measure update
-lv,238,id,measure,3.25,3,0,1,0,0.008860508940871342,0.010242412803273477,measure measure measure update
-lv,239,id,adapt,4.0,2,2,2,1,0.0029335746964077314,0.0031507283902681258,update measure update refresh measure refresh verify verify
-lv,239,id,fixed,4.0,3,2,2,0,0.002067012754869507,0.002414646771501055,verify verify measure update measure measure update
-lv,239,id,measure,3.25,3,0,1,0,0.0040956902666008654,0.004240633636154025,measure measure measure update
-lv,240,id,adapt,4.0,2,3,3,1,0.009056114617995367,0.011179521667438179,update measure update measure update refresh verify verify verify
-lv,240,id,fixed,4.0,3,2,2,0,0.010705159893809546,0.012567332985875486,verify verify measure update measure measure update
-lv,240,id,measure,3.25,3,0,1,0,0.01011534557691915,0.013132865753537804,measure measure measure update
-lv,241,id,adapt,4.0,2,4,2,0,0.006523614453034218,0.007533938141187396,update measure refresh verify verify verify verify measure update
-lv,241,id,fixed,4.0,3,2,2,0,0.005781634326893589,0.0069144533318158145,verify verify measure update measure measure update
-lv,241,id,measure,3.25,3,0,1,0,0.008873477964863527,0.010748138069113742,measure measure measure update
-lv,242,id,adapt,4.0,1,8,2,1,0.0030525082738375314,0.003368506293108262,update measure update refresh verify verify verify verify verify verify verify verify
-lv,242,id,fixed,4.0,3,2,2,0,0.004716025411650754,0.005609421112907802,verify verify measure update measure measure update
-lv,242,id,measure,3.25,3,0,1,0,0.0017257657475835547,0.0020271066846413634,measure measure measure update
-lv,243,id,adapt,4.0,1,9,1,1,0.00631406000216312,0.007187165264592506,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,243,id,fixed,4.0,3,2,2,0,0.002407396998349777,0.002494625852796054,verify verify measure update measure measure update
-lv,243,id,measure,3.25,3,0,1,0,0.008260877312572454,0.009169173625547767,measure measure measure update
-lv,244,id,adapt,4.0,1,8,2,1,0.008113238442173605,0.008472710025636359,update measure update refresh verify verify verify verify verify verify verify verify
-lv,244,id,fixed,4.0,3,2,2,0,0.004948279486158176,0.005284064564269665,verify verify measure update measure measure update
-lv,244,id,measure,3.25,3,0,1,0,0.0070639318203604,0.0074104686421065154,measure measure measure update
-lv,245,id,adapt,4.0,2,2,2,1,0.012560136189107264,0.013392377844864195,update measure update refresh measure refresh verify verify
-lv,245,id,fixed,4.0,3,2,2,0,0.016206177524952188,0.01798868949452987,verify verify measure update measure measure update
-lv,245,id,measure,3.25,3,0,1,0,0.01825200345830562,0.018693273681065076,measure measure measure update
-lv,246,id,adapt,4.0,3,0,4,0,0.015176713821741267,0.018089907680856446,update measure update measure update measure update
-lv,246,id,fixed,4.0,3,2,2,0,0.017856143399498106,0.019179654283634016,verify verify measure update measure measure update
-lv,246,id,measure,3.25,3,0,1,0,0.015176713821742724,0.01808990768085781,measure measure measure update
-lv,247,id,adapt,4.0,2,3,3,0,0.008792984307691945,0.011202963567534264,update measure update refresh verify measure update verify verify
-lv,247,id,fixed,4.0,3,2,2,0,0.009000148690822288,0.01170245048302462,verify verify measure update measure measure update
-lv,247,id,measure,3.25,3,0,1,0,0.009000148690822246,0.011702450483024554,measure measure measure update
-lv,248,id,adapt,4.0,1,8,2,1,0.004012494752059087,0.004935253263283708,update verify verify verify verify verify measure update refresh verify verify verify
-lv,248,id,fixed,4.0,3,2,2,0,0.004088544917743131,0.004404307635118187,verify verify measure update measure measure update
-lv,248,id,measure,3.25,3,0,1,0,0.00706778308165823,0.008341555302292492,measure measure measure update
-lv,249,id,adapt,4.0,1,10,2,0,0.0016319528147309692,0.001730977700637593,update verify measure update verify verify verify verify verify verify verify verify verify
-lv,249,id,fixed,4.0,3,2,2,0,0.005513231450461301,0.005791767439949575,verify verify measure update measure measure update
-lv,249,id,measure,3.25,3,0,1,0,0.0037019525556498817,0.004019709510572946,measure measure measure update
-lv,250,id,adapt,4.0,2,3,3,1,0.012775931748727432,0.01646103238764239,update measure update measure update refresh verify verify verify
-lv,250,id,fixed,4.0,3,2,2,0,0.012512044907256853,0.014030170765698463,verify verify measure update measure measure update
-lv,250,id,measure,3.25,3,0,1,0,0.012512044907256659,0.014030170765698223,measure measure measure update
-lv,251,id,adapt,4.0,1,8,2,1,0.0112045925876042,0.014342018068589629,update measure update refresh verify verify verify verify verify verify verify verify
-lv,251,id,fixed,4.0,3,2,2,0,0.010055621370427661,0.010419779887683217,verify verify measure update measure measure update
-lv,251,id,measure,3.25,3,0,1,0,0.010273942467748917,0.012223914062541846,measure measure measure update
-lv,252,id,adapt,4.0,2,3,3,1,0.006367334796792037,0.008548968668775503,update measure update verify measure update refresh verify verify
-lv,252,id,fixed,4.0,3,2,2,0,0.004897362034350511,0.004943971520084358,verify verify measure update measure measure update
-lv,252,id,measure,3.25,3,0,1,0,0.008127168387749642,0.010034022592767684,measure measure measure update
-lv,253,id,adapt,4.0,2,4,2,1,0.006840639659508013,0.0075659647880910895,update measure update measure refresh verify verify verify verify
-lv,253,id,fixed,4.0,3,2,2,0,0.003603305639714602,0.00471201862343047,verify verify measure update measure measure update
-lv,253,id,measure,3.25,3,0,1,0,0.003603305639714713,0.004712018623430612,measure measure measure update
-lv,254,id,adapt,4.0,1,9,1,1,0.010112574483681622,0.013400844085089772,update verify measure refresh verify verify verify verify verify verify verify verify
-lv,254,id,fixed,4.0,3,2,2,0,0.012865245047256564,0.013195271601270844,verify verify measure update measure measure update
-lv,254,id,measure,3.25,3,0,1,0,0.009306388980296197,0.009532982364352745,measure measure measure update
-lv,255,id,adapt,4.0,2,5,3,0,0.01170963508724207,0.014658151001788494,update verify measure update verify verify verify measure update verify
-lv,255,id,fixed,4.0,3,2,2,0,0.010791969351387695,0.0143620261932746,verify verify measure update measure measure update
-lv,255,id,measure,3.25,3,0,1,0,0.010791969351386307,0.014362026193273416,measure measure measure update
-lv,256,id,adapt,4.0,1,9,1,1,0.009306540363032675,0.010845421626494212,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,256,id,fixed,4.0,3,2,2,0,0.0026262381814364383,0.0029600247971427016,verify verify measure update measure measure update
-lv,256,id,measure,3.25,3,0,1,0,0.002626238181436265,0.0029600247971421135,measure measure measure update
-lv,257,id,adapt,4.0,2,3,3,0,0.00834888807753685,0.009447732399271434,update measure update refresh verify verify measure update verify
-lv,257,id,fixed,4.0,3,2,2,0,0.011561542147364295,0.011956369302526214,verify verify measure update measure measure update
-lv,257,id,measure,3.25,3,0,1,0,0.011561542147364393,0.011956369302526311,measure measure measure update
-lv,258,id,adapt,4.0,2,3,3,1,0.009123646377478159,0.009246791802244716,update measure update measure update refresh verify verify verify
-lv,258,id,fixed,4.0,3,2,2,0,0.010971281007065473,0.012234247517504935,verify verify measure update measure measure update
-lv,258,id,measure,3.25,3,0,1,0,0.010971281007062683,0.012234247517502224,measure measure measure update
-lv,259,id,adapt,4.0,1,9,1,1,0.011129742999924946,0.01186351036506003,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,259,id,fixed,4.0,3,2,2,0,0.005415185233852579,0.005469574106054176,verify verify measure update measure measure update
-lv,259,id,measure,3.25,3,0,1,0,0.007396414887493166,0.007538315533279233,measure measure measure update
-lv,260,id,adapt,4.0,0,15,1,0,0.007912865873589851,0.010973237540189086,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,260,id,fixed,4.0,3,2,2,0,0.0067816434271649045,0.007977290735430069,verify verify measure update measure measure update
-lv,260,id,measure,3.25,3,0,1,0,0.006899604309459947,0.008518990093100358,measure measure measure update
-lv,261,id,adapt,4.0,2,3,1,1,0.01143289472264171,0.011740341526015389,update measure refresh measure refresh verify verify verify
-lv,261,id,fixed,4.0,3,2,2,0,0.011842760166231224,0.012145060971868136,verify verify measure update measure measure update
-lv,261,id,measure,3.25,3,0,1,0,0.008758569350919183,0.009324738846333735,measure measure measure update
-lv,262,id,adapt,4.0,1,8,2,1,0.004764181659937666,0.006149586564201651,update measure update refresh verify verify verify verify verify verify verify verify
-lv,262,id,fixed,4.0,3,2,2,0,0.00339921616666794,0.003861709368271895,verify verify measure update measure measure update
-lv,262,id,measure,3.25,3,0,1,0,0.0033657937123087456,0.004044359050954111,measure measure measure update
-lv,263,id,adapt,4.0,2,5,3,0,0.00748105328997524,0.009311408652688776,update verify verify verify verify verify measure update measure update
-lv,263,id,fixed,4.0,3,2,2,0,0.006628115066177373,0.008386917314675104,verify verify measure update measure measure update
-lv,263,id,measure,3.25,3,0,1,0,0.008428927159895447,0.01061655686095913,measure measure measure update
-lv,264,id,adapt,4.0,2,3,3,1,0.012523741611591532,0.01373733940564663,update measure update measure update refresh verify verify verify
-lv,264,id,fixed,4.0,3,2,2,0,0.01218939913728867,0.013231376325289848,verify verify measure update measure measure update
-lv,264,id,measure,3.25,3,0,1,0,0.01098603076576185,0.013310444364846422,measure measure measure update
-lv,265,id,adapt,4.0,2,3,3,0,0.009611180203046618,0.010404262328006543,update measure update refresh measure update verify verify verify
-lv,265,id,fixed,4.0,3,2,2,0,0.008917221706892707,0.009779747266882854,verify verify measure update measure measure update
-lv,265,id,measure,3.25,3,0,1,0,0.008917221706893276,0.009779747266883574,measure measure measure update
-lv,266,id,adapt,4.0,2,5,3,0,0.007978251019690796,0.0088793362686989,update measure update verify measure update verify verify verify verify
-lv,266,id,fixed,4.0,3,2,2,0,0.008558281216253245,0.009017258914392697,verify verify measure update measure measure update
-lv,266,id,measure,3.25,3,0,1,0,0.008558281216259608,0.009017258914398989,measure measure measure update
-lv,267,id,adapt,4.0,2,3,3,0,0.008653045943802756,0.008667319236186199,update measure update refresh verify verify measure update verify
-lv,267,id,fixed,4.0,3,2,2,0,0.008342458773387823,0.008393332992259757,verify verify measure update measure measure update
-lv,267,id,measure,3.25,3,0,1,0,0.008342458773383105,0.008393332992254948,measure measure measure update
-lv,268,id,adapt,4.0,1,8,2,1,0.0071839910083250635,0.0076273531267782285,update measure update refresh verify verify verify verify verify verify verify verify
-lv,268,id,fixed,4.0,3,2,2,0,0.004083813523834676,0.005224936635896362,verify verify measure update measure measure update
-lv,268,id,measure,3.25,3,0,1,0,0.00408381352383505,0.005224936635897101,measure measure measure update
-lv,269,id,adapt,4.0,2,1,3,1,0.005940260260318839,0.006180003355059717,update measure update refresh measure update refresh verify
-lv,269,id,fixed,4.0,3,2,2,0,0.0023385917020619096,0.0025944222797226434,verify verify measure update measure measure update
-lv,269,id,measure,3.25,3,0,1,0,0.003398676584853197,0.0045495331366586355,measure measure measure update
-lv,270,id,adapt,4.0,1,10,2,0,0.005188360226904665,0.006544904886920992,update verify measure update verify verify verify verify verify verify verify verify verify
-lv,270,id,fixed,4.0,3,2,2,0,0.005488641747152551,0.007391281590026145,verify verify measure update measure measure update
-lv,270,id,measure,3.25,3,0,1,0,0.007560814574592498,0.007719763474334754,measure measure measure update
-lv,271,id,adapt,4.0,1,8,2,1,0.005933294115934837,0.006831429791758637,update measure update refresh verify verify verify verify verify verify verify verify
-lv,271,id,fixed,4.0,3,2,2,0,0.013313191291845577,0.013456466683980315,verify verify measure update measure measure update
-lv,271,id,measure,3.25,3,0,1,0,0.01331319129184376,0.01345646668397838,measure measure measure update
-lv,272,id,adapt,4.0,2,4,2,1,0.006069067399019565,0.006584497071373865,update measure measure update verify verify verify refresh verify
-lv,272,id,fixed,4.0,3,2,2,0,0.007465424106935695,0.007981191036640837,verify verify measure update measure measure update
-lv,272,id,measure,3.25,3,0,1,0,0.007465424106935403,0.007981191036640432,measure measure measure update
-lv,273,id,adapt,4.0,1,9,1,1,0.005964128820235698,0.007272158114749077,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,273,id,fixed,4.0,3,2,2,0,0.005685027868673406,0.007445522030664602,verify verify measure update measure measure update
-lv,273,id,measure,3.25,3,0,1,0,0.005685027868673503,0.0074455220306646865,measure measure measure update
-lv,274,id,adapt,4.0,0,15,1,0,0.012681870832988648,0.014717116675531992,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,274,id,fixed,4.0,3,2,2,0,0.0067551131566577355,0.008476857362311695,verify verify measure update measure measure update
-lv,274,id,measure,3.25,3,0,1,0,0.006755113156657236,0.008476857362310432,measure measure measure update
-lv,275,id,adapt,4.0,3,1,3,0,0.0014843302763257737,0.0017766106190152985,update measure measure update measure update verify
-lv,275,id,fixed,4.0,3,2,2,0,0.0014843302763280636,0.0017766106190193432,verify verify measure update measure measure update
-lv,275,id,measure,3.25,3,0,1,0,0.0014843302763260999,0.0017766106190159011,measure measure measure update
-lv,276,id,adapt,4.0,3,0,2,0,0.007662631675606796,0.009487879601181522,update measure update measure refresh measure
-lv,276,id,fixed,4.0,3,2,2,0,0.012775581167886796,0.013786020626238037,verify verify measure update measure measure update
-lv,276,id,measure,3.25,3,0,1,0,0.011080157037846192,0.01149980472612339,measure measure measure update
-lv,277,id,adapt,4.0,2,5,3,0,0.0035205981478308723,0.0038369510666381554,update measure update verify measure update verify verify verify verify
-lv,277,id,fixed,4.0,3,2,2,0,0.0004810418471348221,0.0005650503570713853,verify verify measure update measure measure update
-lv,277,id,measure,3.25,3,0,1,0,0.00048104184713468334,0.000565050357071215,measure measure measure update
-lv,278,id,adapt,4.0,1,8,2,1,0.013670650720285046,0.017816686179365805,update measure update refresh verify verify verify verify verify verify verify verify
-lv,278,id,fixed,4.0,3,2,2,0,0.015970139497253108,0.020746086950159483,verify verify measure update measure measure update
-lv,278,id,measure,3.25,3,0,1,0,0.014175246413937331,0.018260820532443368,measure measure measure update
-lv,279,id,adapt,4.0,1,8,2,1,0.0033628464284736967,0.003606355294221981,update measure update refresh verify verify verify verify verify verify verify verify
-lv,279,id,fixed,4.0,3,2,2,0,0.007016554946274289,0.007993560528224825,verify verify measure update measure measure update
-lv,279,id,measure,3.25,3,0,1,0,0.007043132949418787,0.007098488746840348,measure measure measure update
-lv,280,id,adapt,4.0,2,3,3,0,0.008429813346855025,0.009145422969331431,update measure refresh update verify verify verify measure update
-lv,280,id,fixed,4.0,3,2,2,0,0.008633158790146048,0.008677904416967764,verify verify measure update measure measure update
-lv,280,id,measure,3.25,3,0,1,0,0.004294892288811122,0.0046487134613120125,measure measure measure update
-lv,281,id,adapt,4.0,2,3,1,1,0.007502561776227941,0.008972247012557298,update measure refresh measure refresh verify verify verify
-lv,281,id,fixed,4.0,3,2,2,0,0.010834704927500168,0.012266664005089939,verify verify measure update measure measure update
-lv,281,id,measure,3.25,3,0,1,0,0.007834603475675994,0.0088142816968377,measure measure measure update
-lv,282,id,adapt,4.0,2,6,2,0,0.005342670933813534,0.006633441478961116,update measure update verify verify verify verify verify verify measure
-lv,282,id,fixed,4.0,3,2,2,0,0.00424853712502702,0.004577813222856774,verify verify measure update measure measure update
-lv,282,id,measure,3.25,3,0,1,0,0.004839587952014175,0.005197114777678056,measure measure measure update
-lv,283,id,adapt,4.0,2,5,1,0,0.013880853244094299,0.014174052394449492,update measure refresh verify verify verify verify verify measure
-lv,283,id,fixed,4.0,3,2,2,0,0.011539490331443525,0.012142968353405685,verify verify measure update measure measure update
-lv,283,id,measure,3.25,3,0,1,0,0.011539490331442706,0.012142968353404815,measure measure measure update
-lv,284,id,adapt,4.0,3,0,4,0,0.007544162872926294,0.007658888549046926,update measure update measure update measure update
-lv,284,id,fixed,4.0,3,2,2,0,0.007544162872925808,0.007658888549046458,verify verify measure update measure measure update
-lv,284,id,measure,3.25,3,0,1,0,0.007544162872926405,0.007658888549047035,measure measure measure update
-lv,285,id,adapt,4.0,3,1,3,0,0.013830949678257654,0.014292144386675028,update measure measure update measure update verify
-lv,285,id,fixed,4.0,3,2,2,0,0.013830949678257279,0.014292144386674685,verify verify measure update measure measure update
-lv,285,id,measure,3.25,3,0,1,0,0.013830949678257543,0.014292144386674943,measure measure measure update
-lv,286,id,adapt,4.0,2,3,1,1,0.009709567791697987,0.010057175818536107,update measure refresh measure refresh verify verify verify
-lv,286,id,fixed,4.0,3,2,2,0,0.009526317295715417,0.010477736952365759,verify verify measure update measure measure update
-lv,286,id,measure,3.25,3,0,1,0,0.01038547035906598,0.010960994599990921,measure measure measure update
-lv,287,id,adapt,4.0,1,9,1,1,0.010906917063388227,0.012338940489977496,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,287,id,fixed,4.0,3,2,2,0,0.006844632543857587,0.009243044925848362,verify verify measure update measure measure update
-lv,287,id,measure,3.25,3,0,1,0,0.005340925627572601,0.006075626523289083,measure measure measure update
-lv,288,id,adapt,4.0,1,10,2,0,0.01453371958182445,0.014859030484023044,update verify verify verify verify verify verify measure update verify verify verify verify
-lv,288,id,fixed,4.0,3,2,2,0,0.016120038054273304,0.01704846477493962,verify verify measure update measure measure update
-lv,288,id,measure,3.25,3,0,1,0,0.0161200380542754,0.017048464774941548,measure measure measure update
-lv,289,id,adapt,4.0,2,3,3,1,0.006739140996141937,0.008954095057421762,update verify verify verify measure update measure update refresh
-lv,289,id,fixed,4.0,3,2,2,0,0.0094021014196672,0.012223191549551161,verify verify measure update measure measure update
-lv,289,id,measure,3.25,3,0,1,0,0.009402101419666686,0.012223191549550459,measure measure measure update
-lv,290,id,adapt,4.0,3,0,2,0,0.006699494851337334,0.008206914862861816,update measure refresh measure update measure
-lv,290,id,fixed,4.0,3,2,2,0,0.008992764226247951,0.009754213790102323,verify verify measure update measure measure update
-lv,290,id,measure,3.25,3,0,1,0,0.012010033277165974,0.013782941038130641,measure measure measure update
-lv,291,id,adapt,4.0,2,1,3,1,0.0011873588224501977,0.001315794368211018,update measure update refresh measure update refresh verify
-lv,291,id,fixed,4.0,3,2,2,0,0.0006938089225891689,0.0007180785990460459,verify verify measure update measure measure update
-lv,291,id,measure,3.25,3,0,1,0,0.004857379811716911,0.005696252113573459,measure measure measure update
-lv,292,id,adapt,4.0,2,5,3,0,0.0041491728502882075,0.004684665902217125,update measure update verify measure update verify verify verify verify
-lv,292,id,fixed,4.0,3,2,2,0,0.004245603777986065,0.004787012239740344,verify verify measure update measure measure update
-lv,292,id,measure,3.25,3,0,1,0,0.012028538735960742,0.012391219797945071,measure measure measure update
-lv,293,id,adapt,4.0,1,9,1,1,0.005860588125935054,0.006380326975156623,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,293,id,fixed,4.0,3,2,2,0,0.0012938214396659153,0.0014862339854591132,verify verify measure update measure measure update
-lv,293,id,measure,3.25,3,0,1,0,0.0012938214396664843,0.0014862339854597052,measure measure measure update
-lv,294,id,adapt,4.0,3,1,3,0,0.0049356958911988755,0.006045613354658737,update measure update measure update measure verify
-lv,294,id,fixed,4.0,3,2,2,0,0.0018601151602275212,0.0022249174737458,verify verify measure update measure measure update
-lv,294,id,measure,3.25,3,0,1,0,0.004527324239182437,0.0054070434202755846,measure measure measure update
-lv,295,id,adapt,4.0,2,3,3,1,0.0028471772158131375,0.0035029281371313026,update measure update verify measure update refresh verify verify
-lv,295,id,fixed,4.0,3,2,2,0,0.0030059818943745376,0.003554158206680186,verify verify measure update measure measure update
-lv,295,id,measure,3.25,3,0,1,0,0.007920110060660984,0.008046620293706605,measure measure measure update
-lv,296,id,adapt,4.0,3,1,3,0,0.00034972496127906594,0.00037202398478504634,update measure measure update verify measure update
-lv,296,id,fixed,4.0,3,2,2,0,0.005256257437147666,0.006322745512754107,verify verify measure update measure measure update
-lv,296,id,measure,3.25,3,0,1,0,0.0003497249612790382,0.00037202398478501165,measure measure measure update
-lv,297,id,adapt,4.0,3,0,2,0,0.006440842051647189,0.007890338935012065,update measure update refresh measure measure
-lv,297,id,fixed,4.0,3,2,2,0,0.005760428690485403,0.006870477061598556,verify verify measure update measure measure update
-lv,297,id,measure,3.25,3,0,1,0,0.0057604286904852225,0.006870477061598498,measure measure measure update
-lv,298,id,adapt,4.0,3,1,3,0,0.00907888469257874,0.010991832975645165,update measure update measure update verify measure
-lv,298,id,fixed,4.0,3,2,2,0,0.005125725820953747,0.006161117269412319,verify verify measure update measure measure update
-lv,298,id,measure,3.25,3,0,1,0,0.00512572582095365,0.006161117269411907,measure measure measure update
-lv,299,id,adapt,4.0,2,3,3,1,0.005784858291431327,0.007755570598963153,update measure update measure update refresh verify verify verify
-lv,299,id,fixed,4.0,3,2,2,0,0.007090537923396589,0.007419566168236676,verify verify measure update measure measure update
-lv,299,id,measure,3.25,3,0,1,0,0.006287366528669583,0.008375347528275352,measure measure measure update
-lv,300,id,adapt,4.0,2,2,2,1,0.0028392622748375507,0.0031615383701949005,update measure refresh measure refresh update verify verify
-lv,300,id,fixed,4.0,3,2,2,0,0.0047943721515817175,0.005646291417035111,verify verify measure update measure measure update
-lv,300,id,measure,3.25,3,0,1,0,0.003218940655222012,0.004111830544504891,measure measure measure update
-lv,301,id,adapt,4.0,2,1,3,1,0.004860768096602859,0.00554508390568472,update measure update refresh measure update refresh verify
-lv,301,id,fixed,4.0,3,2,2,0,0.009516384169343611,0.009866187302414392,verify verify measure update measure measure update
-lv,301,id,measure,3.25,3,0,1,0,0.005548995386979366,0.006408825847500156,measure measure measure update
-lv,302,id,adapt,4.0,1,9,1,1,0.004433425259704485,0.005636569257115298,update measure refresh verify verify verify verify verify verify verify verify verify
-lv,302,id,fixed,4.0,3,2,2,0,0.009024850862663053,0.009959123160512144,verify verify measure update measure measure update
-lv,302,id,measure,3.25,3,0,1,0,0.009024850862663247,0.009959123160512253,measure measure measure update
-lv,303,id,adapt,4.0,1,8,2,1,0.005994229543867656,0.00820574093264452,update verify verify verify measure update refresh verify verify verify verify verify
-lv,303,id,fixed,4.0,3,2,2,0,0.007788067858315886,0.008210455902838268,verify verify measure update measure measure update
-lv,303,id,measure,3.25,3,0,1,0,0.00862161424744498,0.009102590807295611,measure measure measure update
-lv,304,id,adapt,4.0,1,8,2,1,0.0061952902016790545,0.006356786346181997,update verify verify verify verify verify verify measure update refresh verify verify
-lv,304,id,fixed,4.0,3,2,2,0,0.010045278371826574,0.010743848928778924,verify verify measure update measure measure update
-lv,304,id,measure,3.25,3,0,1,0,0.010045278371827462,0.01074384892877978,measure measure measure update
-lv,305,id,adapt,4.0,2,1,3,1,0.0075476688271836345,0.010051566591672598,update measure update refresh measure update refresh verify
-lv,305,id,fixed,4.0,3,2,2,0,0.005296140853718309,0.007139143796881831,verify verify measure update measure measure update
-lv,305,id,measure,3.25,3,0,1,0,0.0030578175922912343,0.003148064750225662,measure measure measure update
-lv,306,id,adapt,4.0,1,10,2,0,0.015188715452142773,0.0159070602187551,update measure update verify verify verify verify verify verify verify verify verify verify
-lv,306,id,fixed,4.0,3,2,2,0,0.009142106949965131,0.009612145901797702,verify verify measure update measure measure update
-lv,306,id,measure,3.25,3,0,1,0,0.010678923435750005,0.011750658170431685,measure measure measure update
-lv,307,id,adapt,4.0,3,1,3,0,0.004385671004035946,0.004523278727901063,update measure update measure update verify measure
-lv,307,id,fixed,4.0,3,2,2,0,0.004426727367563443,0.0044842401364208586,verify verify measure update measure measure update
-lv,307,id,measure,3.25,3,0,1,0,0.004426727367559488,0.004484240136416857,measure measure measure update
-lv,308,id,adapt,4.0,2,2,2,1,0.003784401665550899,0.004075246353221363,update measure update refresh measure refresh verify verify
-lv,308,id,fixed,4.0,3,2,2,0,0.002869393602533854,0.0038848369043733753,verify verify measure update measure measure update
-lv,308,id,measure,3.25,3,0,1,0,0.004715098259135339,0.00489758712268796,measure measure measure update
-lv,309,id,adapt,4.0,1,10,0,1,0.006135020144447889,0.006788670262664682,verify verify verify verify verify measure refresh verify verify verify verify verify
-lv,309,id,fixed,4.0,3,2,2,0,0.0028033348727551366,0.0038372775009918314,verify verify measure update measure measure update
-lv,309,id,measure,3.25,3,0,1,0,0.005890128551859067,0.007091190415271157,measure measure measure update
-lv,310,id,adapt,4.0,3,1,3,0,0.011360924988082693,0.013269084388115733,update measure update measure update verify measure
-lv,310,id,fixed,4.0,3,2,2,0,0.01000800029828472,0.01299314401220699,verify verify measure update measure measure update
-lv,310,id,measure,3.25,3,0,1,0,0.010008000298285732,0.012993144012207762,measure measure measure update
-lv,311,id,adapt,4.0,3,0,4,0,0.001684545502853782,0.0021021724140910317,update measure update measure update measure update
-lv,311,id,fixed,4.0,3,2,2,0,0.0016845455028535877,0.00210217241409087,verify verify measure update measure measure update
-lv,311,id,measure,3.25,3,0,1,0,0.0016845455028537126,0.002102172414091018,measure measure measure update
-lv,312,id,adapt,4.0,2,3,3,1,0.0007959752620320393,0.000986733881526509,update measure update measure update refresh verify verify verify
-lv,312,id,fixed,4.0,3,2,2,0,0.0031870837517466583,0.0035607471608311487,verify verify measure update measure measure update
-lv,312,id,measure,3.25,3,0,1,0,0.0005659516405110976,0.0007210580480046303,measure measure measure update
-lv,313,id,adapt,4.0,2,3,3,1,0.0061554912852653035,0.006635440223012148,update measure update measure update refresh verify verify verify
-lv,313,id,fixed,4.0,3,2,2,0,0.007549741597240908,0.00920787021219133,verify verify measure update measure measure update
-lv,313,id,measure,3.25,3,0,1,0,0.005192652075586085,0.005675532544075983,measure measure measure update
-lv,314,id,adapt,4.0,1,8,2,1,0.006449798316110512,0.00842060330201538,update measure update refresh verify verify verify verify verify verify verify verify
-lv,314,id,fixed,4.0,3,2,2,0,0.007733899442467718,0.009670682893349143,verify verify measure update measure measure update
-lv,314,id,measure,3.25,3,0,1,0,0.006821608747042726,0.00817959403148365,measure measure measure update
-lv,315,id,adapt,4.0,2,4,2,0,0.0009927157706126621,0.0010744752196335176,update measure refresh measure update verify verify verify verify
-lv,315,id,fixed,4.0,3,2,2,0,0.005424107552406229,0.005628976087723205,verify verify measure update measure measure update
-lv,315,id,measure,3.25,3,0,1,0,0.004113495187130306,0.004373046179531354,measure measure measure update
-lv,316,id,adapt,4.0,3,0,2,0,0.015865838985061456,0.016596829883089276,update measure refresh measure update measure
-lv,316,id,fixed,4.0,3,2,2,0,0.014851288216454095,0.01894502808645792,verify verify measure update measure measure update
-lv,316,id,measure,3.25,3,0,1,0,0.014966740459188416,0.016124508088189205,measure measure measure update
-lv,317,id,adapt,4.0,2,3,3,0,0.005883658563305055,0.007338368096651825,update measure update refresh measure update verify verify verify
-lv,317,id,fixed,4.0,3,2,2,0,0.005142374797760314,0.005934487369736725,verify verify measure update measure measure update
-lv,317,id,measure,3.25,3,0,1,0,0.0050843376180380526,0.005339727383077641,measure measure measure update
-lv,318,id,adapt,4.0,2,3,3,1,0.008362360728842777,0.008586073186458912,update measure update measure update refresh verify verify verify
-lv,318,id,fixed,4.0,3,2,2,0,0.013474060495537538,0.013587170902893273,verify verify measure update measure measure update
-lv,318,id,measure,3.25,3,0,1,0,0.013474060495538231,0.013587170902894059,measure measure measure update
-lv,319,id,adapt,4.0,0,15,1,0,0.0060297216295991385,0.006648031184015484,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify
-lv,319,id,fixed,4.0,3,2,2,0,0.0065240640228965835,0.007988847133189052,verify verify measure update measure measure update
-lv,319,id,measure,3.25,3,0,1,0,0.007797403533243916,0.008697505202063643,measure measure measure update
-lv,320,shift,adapt,4.0,2,2,2,1,0.014599929411902215,0.015083972831529896,update measure refresh measure update refresh verify verify
-lv,320,shift,fixed,4.0,3,2,2,0,0.011448893001031015,0.011909379618244308,verify verify measure update measure measure update
-lv,320,shift,measure,3.25,3,0,1,0,0.00870014000724826,0.009159488330732877,measure measure measure update
-lv,321,shift,adapt,4.0,2,1,3,1,0.006969625043229993,0.007916611367606937,update measure update refresh measure update refresh verify
-lv,321,shift,fixed,4.0,3,2,2,0,0.0046835927303707295,0.005084093870443035,verify verify measure update measure measure update
-lv,321,shift,measure,3.25,3,0,1,0,0.004102581422330755,0.004945771388256703,measure measure measure update
-lv,322,shift,adapt,4.0,2,2,2,1,0.00818495016762064,0.010580264003542075,update measure refresh update measure refresh verify verify
-lv,322,shift,fixed,4.0,3,2,2,0,0.007709095838924616,0.00788023927977909,verify verify measure update measure measure update
-lv,322,shift,measure,3.25,3,0,1,0,0.006494574049278116,0.008290011453190907,measure measure measure update
-lv,323,shift,adapt,4.0,2,1,3,1,0.006385015363621991,0.006864991056702109,update measure update refresh measure update refresh verify
-lv,323,shift,fixed,4.0,3,2,2,0,0.006033219291611658,0.0072978622338439976,verify verify measure update measure measure update
-lv,323,shift,measure,3.25,3,0,1,0,0.006033219291611686,0.007297862233843459,measure measure measure update
-lv,324,shift,adapt,4.0,2,1,3,1,0.0055261322101622014,0.0064723315296253935,update measure refresh update measure update refresh verify
-lv,324,shift,fixed,4.0,3,2,2,0,0.00856197759768768,0.010769381050433817,verify verify measure update measure measure update
-lv,324,shift,measure,3.25,3,0,1,0,0.01112853381406204,0.013028853542137031,measure measure measure update
-lv,325,shift,adapt,4.0,2,2,2,1,0.005768728700560742,0.0073466387866836,update measure refresh measure refresh update verify verify
-lv,325,shift,fixed,4.0,3,2,2,0,0.005890177006188758,0.0066793538148041814,verify verify measure update measure measure update
-lv,325,shift,measure,3.25,3,0,1,0,0.004754013455203765,0.006644557063740256,measure measure measure update
-lv,326,shift,adapt,4.0,2,3,1,1,0.011891105701045044,0.012640880102042404,update measure refresh measure refresh verify verify verify
-lv,326,shift,fixed,4.0,3,2,2,0,0.01146684734799306,0.01246987803882197,verify verify measure update measure measure update
-lv,326,shift,measure,3.25,3,0,1,0,0.00983112917790726,0.012043088709443872,measure measure measure update
-lv,327,shift,adapt,4.0,3,0,4,0,0.006488469697243964,0.0068282373078434365,update measure update measure update measure update
-lv,327,shift,fixed,4.0,3,2,2,0,0.006488469697244762,0.006828237307844228,verify verify measure update measure measure update
-lv,327,shift,measure,3.25,3,0,1,0,0.006488469697244693,0.006828237307844146,measure measure measure update
-lv,328,shift,adapt,4.0,2,1,3,1,0.010338746554088594,0.012696681010327771,update measure update refresh measure update refresh verify
-lv,328,shift,fixed,4.0,3,2,2,0,0.004018826722516215,0.004708044983447136,verify verify measure update measure measure update
-lv,328,shift,measure,3.25,3,0,1,0,0.005985661258472693,0.007458590375954228,measure measure measure update
-lv,329,shift,adapt,4.0,3,0,4,0,0.0049837696246627095,0.00616704056675834,update measure update measure update measure update
-lv,329,shift,fixed,4.0,3,2,2,0,0.004983769624663431,0.006167040566758945,verify verify measure update measure measure update
-lv,329,shift,measure,3.25,3,0,1,0,0.004983769624663098,0.006167040566758738,measure measure measure update
-lv,330,shift,adapt,4.0,1,10,2,0,0.004132043902105085,0.005345324318455433,update verify measure update verify verify verify verify verify verify verify verify verify
-lv,330,shift,fixed,4.0,3,2,2,0,0.005270988174248847,0.005705555210869077,verify verify measure update measure measure update
-lv,330,shift,measure,3.25,3,0,1,0,0.0052709881742486284,0.0057055552108687,measure measure measure update
-lv,331,shift,adapt,4.0,2,1,3,1,0.0017037330089750748,0.0019748635179664734,update measure update refresh measure refresh update verify
-lv,331,shift,fixed,4.0,3,2,2,0,0.003902557773198345,0.004050083914274973,verify verify measure update measure measure update
-lv,331,shift,measure,3.25,3,0,1,0,0.0039025577732019704,0.004050083914278684,measure measure measure update
-lv,332,shift,adapt,4.0,2,3,1,1,0.00403964722096963,0.004958279405057181,update measure refresh measure refresh verify verify verify
-lv,332,shift,fixed,4.0,3,2,2,0,0.002293361467082127,0.0028311420931320863,verify verify measure update measure measure update
-lv,332,shift,measure,3.25,3,0,1,0,0.0037791791177151923,0.004109190653311299,measure measure measure update
-lv,333,shift,adapt,4.0,2,3,1,1,0.0086572309687079,0.010781423954897838,update measure refresh measure refresh verify verify verify
-lv,333,shift,fixed,4.0,3,2,2,0,0.008525320936411947,0.008711954456446307,verify verify measure update measure measure update
-lv,333,shift,measure,3.25,3,0,1,0,0.008563782795142754,0.011255108686606364,measure measure measure update
-lv,334,shift,adapt,4.0,2,1,3,1,0.00803696832579321,0.009048785704559475,update measure update refresh measure refresh update verify
-lv,334,shift,fixed,4.0,3,2,2,0,0.008888644712141,0.00935562705480104,verify verify measure update measure measure update
-lv,334,shift,measure,3.25,3,0,1,0,0.008608588784336964,0.008821032738249785,measure measure measure update
-lv,335,shift,adapt,4.0,2,1,3,1,0.0026584237161096508,0.0036455447653059737,update measure refresh update measure refresh update verify
-lv,335,shift,fixed,4.0,3,2,2,0,0.004207825573625534,0.005351207939913613,verify verify measure update measure measure update
-lv,335,shift,measure,3.25,3,0,1,0,0.003398419037265229,0.003906616862462933,measure measure measure update
-lv,336,shift,adapt,4.0,2,2,2,1,0.0013543439220517206,0.0015394000649955307,update measure refresh measure refresh update verify verify
-lv,336,shift,fixed,4.0,3,2,2,0,0.0037929664502040633,0.004197110817319389,verify verify measure update measure measure update
-lv,336,shift,measure,3.25,3,0,1,0,0.0037678119138109464,0.004403131206118557,measure measure measure update
-lv,337,shift,adapt,4.0,2,1,3,1,0.005960424037048179,0.006595239409063654,update measure update refresh measure update refresh verify
-lv,337,shift,fixed,4.0,3,2,2,0,0.007023270884667553,0.007853171664885117,verify verify measure update measure measure update
-lv,337,shift,measure,3.25,3,0,1,0,0.0070232708846668206,0.007853171664884405,measure measure measure update
-lv,338,shift,adapt,4.0,2,1,3,1,0.012222045241107163,0.015332190286747729,update measure update refresh measure update refresh verify
-lv,338,shift,fixed,4.0,3,2,2,0,0.01049259345713938,0.011325113635152956,verify verify measure update measure measure update
-lv,338,shift,measure,3.25,3,0,1,0,0.007025017417520207,0.008562959181222046,measure measure measure update
-lv,339,shift,adapt,4.0,3,0,4,0,0.002677001791809408,0.00303959781128735,update measure update measure update measure update
-lv,339,shift,fixed,4.0,3,2,2,0,0.0031284046420498035,0.003688291771972917,verify verify measure update measure measure update
-lv,339,shift,measure,3.25,3,0,1,0,0.002677001791809519,0.0030395978112874923,measure measure measure update
-lv,340,shift,adapt,4.0,2,1,3,1,0.004521405005025993,0.006645415166754263,update measure refresh update measure refresh update verify
-lv,340,shift,fixed,4.0,3,2,2,0,0.00562262321394939,0.007726046006300934,verify verify measure update measure measure update
-lv,340,shift,measure,3.25,3,0,1,0,0.0051931460331261885,0.007686459423767711,measure measure measure update
-lv,341,shift,adapt,4.0,2,2,2,1,0.00417106813907633,0.00431966857079608,update measure refresh measure refresh update verify verify
-lv,341,shift,fixed,4.0,3,2,2,0,0.0017430098458732137,0.002271395094715105,verify verify measure update measure measure update
-lv,341,shift,measure,3.25,3,0,1,0,0.0021308920827148824,0.002496370784671333,measure measure measure update
-lv,342,shift,adapt,4.0,2,2,2,1,0.007316191045649192,0.008700376577431293,update measure refresh measure update refresh verify verify
-lv,342,shift,fixed,4.0,3,2,2,0,0.008530667300926902,0.010211046284175563,verify verify measure update measure measure update
-lv,342,shift,measure,3.25,3,0,1,0,0.00853066730092646,0.010211046284176666,measure measure measure update
-lv,343,shift,adapt,4.0,2,1,3,1,0.008924618688334152,0.009295961516730351,update measure update refresh measure update refresh verify
-lv,343,shift,fixed,4.0,3,2,2,0,0.006863454009980639,0.0071111700786003745,verify verify measure update measure measure update
-lv,343,shift,measure,3.25,3,0,1,0,0.004422328768601647,0.005477079414069538,measure measure measure update
-lv,344,shift,adapt,4.0,2,2,2,1,0.0029612294650754063,0.003224817648334133,update measure refresh update measure refresh verify verify
-lv,344,shift,fixed,4.0,3,2,2,0,0.006827238956522595,0.007310389244190805,verify verify measure update measure measure update
-lv,344,shift,measure,3.25,3,0,1,0,0.0020413333933006986,0.002171378215400451,measure measure measure update
-lv,345,shift,adapt,4.0,2,1,3,1,0.002418773241974072,0.0026888509669509056,update measure update refresh measure refresh update verify
-lv,345,shift,fixed,4.0,3,2,2,0,0.002094726545553184,0.0022443248799785777,verify verify measure update measure measure update
-lv,345,shift,measure,3.25,3,0,1,0,0.002090233979366824,0.002292077606488692,measure measure measure update
-lv,346,shift,adapt,4.0,2,2,2,1,0.012301222341532171,0.014551742475546704,update measure refresh measure refresh update verify verify
-lv,346,shift,fixed,4.0,3,2,2,0,0.006991372240723288,0.008677931087385784,verify verify measure update measure measure update
-lv,346,shift,measure,3.25,3,0,1,0,0.012295180508852099,0.01458426066599927,measure measure measure update
-lv,347,shift,adapt,4.0,2,2,2,1,0.0003112785296748334,0.0004051641371228552,measure update refresh measure refresh update verify verify
-lv,347,shift,fixed,4.0,3,2,2,0,0.00370417170951394,0.003879223974390826,verify verify measure update measure measure update
-lv,347,shift,measure,3.25,3,0,1,0,0.0035422621096806647,0.004401009025331267,measure measure measure update
-lv,348,shift,adapt,4.0,2,1,3,1,0.003772497024407323,0.0038383718385411733,update measure update refresh measure update refresh verify
-lv,348,shift,fixed,4.0,3,2,2,0,0.004041217316437737,0.004374387243573988,verify verify measure update measure measure update
-lv,348,shift,measure,3.25,3,0,1,0,0.0014794098789992771,0.0016003059182640603,measure measure measure update
-lv,349,shift,adapt,4.0,2,2,2,1,0.0025199232979877147,0.002788863088360499,update measure refresh measure update refresh verify verify
-lv,349,shift,fixed,4.0,3,2,2,0,0.005233500311380226,0.0052775354061294555,verify verify measure update measure measure update
-lv,349,shift,measure,3.25,3,0,1,0,0.0014413941876546682,0.001547444391515557,measure measure measure update
-lv,350,shift,adapt,4.0,2,2,2,1,0.0040987604410655035,0.005561735654454219,update measure refresh measure update refresh verify verify
-lv,350,shift,fixed,4.0,3,2,2,0,0.004432018142193118,0.005620529746291076,verify verify measure update measure measure update
-lv,350,shift,measure,3.25,3,0,1,0,0.005093756466162103,0.006711988577172218,measure measure measure update
-lv,351,shift,adapt,4.0,2,3,1,1,0.007090011506980468,0.008869088388097662,update measure refresh measure refresh verify verify verify
-lv,351,shift,fixed,4.0,3,2,2,0,0.008959591151037297,0.009347224648433567,verify verify measure update measure measure update
-lv,351,shift,measure,3.25,3,0,1,0,0.008100777421304741,0.00853359894652199,measure measure measure update
-lv,352,shift,adapt,4.0,2,1,3,1,0.0015628409107779177,0.002328776754788357,update measure update refresh measure update refresh verify
-lv,352,shift,fixed,4.0,3,2,2,0,0.007733138639176299,0.008381958301077295,verify verify measure update measure measure update
-lv,352,shift,measure,3.25,3,0,1,0,0.004455480930992623,0.0050302263805593736,measure measure measure update
-lv,353,shift,adapt,4.0,2,2,2,1,0.010840702983636406,0.01176587989907738,update measure update refresh measure refresh verify verify
-lv,353,shift,fixed,4.0,3,2,2,0,0.011346374700497378,0.011418957894523142,verify verify measure update measure measure update
-lv,353,shift,measure,3.25,3,0,1,0,0.01098638957272658,0.011805922174221497,measure measure measure update
-lv,354,shift,adapt,4.0,2,1,3,1,0.010066814247750838,0.011167029678105013,update measure update refresh measure update refresh verify
-lv,354,shift,fixed,4.0,3,2,2,0,0.006201568085491136,0.00679979564134914,verify verify measure update measure measure update
-lv,354,shift,measure,3.25,3,0,1,0,0.006315911794115399,0.006949423972030843,measure measure measure update
-lv,355,shift,adapt,4.0,2,5,3,0,0.008506089717549025,0.011021980470653244,update measure update verify measure update verify verify verify verify
-lv,355,shift,fixed,4.0,3,2,2,0,0.0063545799570024816,0.0070351859167442415,verify verify measure update measure measure update
-lv,355,shift,measure,3.25,3,0,1,0,0.006354579957002705,0.007035185916744473,measure measure measure update
-lv,356,shift,adapt,4.0,3,0,4,0,0.0012490515682521304,0.001345614161058117,update measure update measure update measure update
-lv,356,shift,fixed,4.0,3,2,2,0,0.0012490515682522518,0.0013456141610579714,verify verify measure update measure measure update
-lv,356,shift,measure,3.25,3,0,1,0,0.0012490515682522102,0.0013456141610580312,measure measure measure update
-lv,357,shift,adapt,4.0,2,2,2,1,0.0085579954610142,0.008926084924888392,update measure refresh measure refresh update verify verify
-lv,357,shift,fixed,4.0,3,2,2,0,0.004945857934506128,0.005864708005108575,verify verify measure update measure measure update
-lv,357,shift,measure,3.25,3,0,1,0,0.009244939835303917,0.009727130607496002,measure measure measure update
-lv,358,shift,adapt,4.0,2,1,3,1,0.0046471976828387634,0.004989168554984392,update measure refresh update measure refresh update verify
-lv,358,shift,fixed,4.0,3,2,2,0,0.002530598309548271,0.0034457871925767337,verify verify measure update measure measure update
-lv,358,shift,measure,3.25,3,0,1,0,0.001493547502715395,0.0021574798166433752,measure measure measure update
-lv,359,shift,adapt,4.0,2,2,2,1,0.01200103885852927,0.01267174990874614,update measure refresh measure update refresh verify verify
-lv,359,shift,fixed,4.0,3,2,2,0,0.01005743265390905,0.010778072342551945,verify verify measure update measure measure update
-lv,359,shift,measure,3.25,3,0,1,0,0.01041845612372844,0.01155526871562943,measure measure measure update
-lv,360,shift,adapt,4.0,2,2,2,1,0.0029857084754104837,0.0034579618608947646,update measure update refresh measure refresh verify verify
-lv,360,shift,fixed,4.0,3,2,2,0,0.0036126291445861547,0.00452277842380293,verify verify measure update measure measure update
-lv,360,shift,measure,3.25,3,0,1,0,0.003783367686600883,0.0038410688526460714,measure measure measure update
-lv,361,shift,adapt,4.0,2,2,2,1,0.005421196046951193,0.0067340431530201845,update measure refresh measure update refresh verify verify
-lv,361,shift,fixed,4.0,3,2,2,0,0.0031869280075287366,0.003969617746982808,verify verify measure update measure measure update
-lv,361,shift,measure,3.25,3,0,1,0,0.006177846692257821,0.007823664240335367,measure measure measure update
-lv,362,shift,adapt,4.0,2,3,1,1,0.013019722966560295,0.013189069719335757,measure refresh measure refresh update verify verify verify
-lv,362,shift,fixed,4.0,3,2,2,0,0.012711308828121888,0.012910022731575191,verify verify measure update measure measure update
-lv,362,shift,measure,3.25,3,0,1,0,0.013483570251151766,0.017410413986158106,measure measure measure update
-lv,363,shift,adapt,4.0,2,2,2,1,0.007843023849371808,0.008313214822642058,update measure refresh measure update refresh verify verify
-lv,363,shift,fixed,4.0,3,2,2,0,0.009002763041472597,0.009290696314528942,verify verify measure update measure measure update
-lv,363,shift,measure,3.25,3,0,1,0,0.009408609206438738,0.01095332109018239,measure measure measure update
-lv,364,shift,adapt,4.0,2,3,1,1,0.003451699691895892,0.003962283291518654,measure refresh measure update refresh verify verify verify
-lv,364,shift,fixed,4.0,3,2,2,0,0.006978870524888981,0.0077999186514660646,verify verify measure update measure measure update
-lv,364,shift,measure,3.25,3,0,1,0,0.011298135033946496,0.011842322734207187,measure measure measure update
-lv,365,shift,adapt,4.0,2,2,2,1,0.00813022810447894,0.008495303669635261,update measure refresh update measure refresh verify verify
-lv,365,shift,fixed,4.0,3,2,2,0,0.008440464913290993,0.00959232442513814,verify verify measure update measure measure update
-lv,365,shift,measure,3.25,3,0,1,0,0.008394605928492255,0.009605204885605833,measure measure measure update
-lv,366,shift,adapt,4.0,2,1,3,1,0.005549009962585659,0.0072887946977102155,update measure update refresh measure update refresh verify
-lv,366,shift,fixed,4.0,3,2,2,0,0.005973177799674842,0.008151527294782942,verify verify measure update measure measure update
-lv,366,shift,measure,3.25,3,0,1,0,0.003994943602926385,0.004897951137781179,measure measure measure update
-lv,367,shift,adapt,4.0,3,0,0,0,0.011498983905363191,0.013276149480370817,measure refresh measure refresh measure
-lv,367,shift,fixed,4.0,3,2,2,0,0.005800302181129424,0.006999010686949347,verify verify measure update measure measure update
-lv,367,shift,measure,3.25,3,0,1,0,0.002798998077651299,0.0037852888622034774,measure measure measure update
-lv,368,shift,adapt,4.0,1,8,2,1,0.008128259562623641,0.010770420800469426,update measure update refresh verify verify verify verify verify verify verify verify
-lv,368,shift,fixed,4.0,3,2,2,0,0.012246187981980728,0.01492874009289507,verify verify measure update measure measure update
-lv,368,shift,measure,3.25,3,0,1,0,0.010948617712019678,0.014366949472720774,measure measure measure update
-lv,369,shift,adapt,4.0,2,2,2,1,0.0022598877927932654,0.0027906722970888315,measure update refresh measure refresh update verify verify
-lv,369,shift,fixed,4.0,3,2,2,0,0.008348876464474476,0.009107669088043334,verify verify measure update measure measure update
-lv,369,shift,measure,3.25,3,0,1,0,0.008348876464473682,0.009107669088042588,measure measure measure update
-lv,370,shift,adapt,4.0,2,2,2,1,0.013748838528961764,0.016617606032757675,measure refresh update measure update refresh verify verify
-lv,370,shift,fixed,4.0,3,2,2,0,0.012968788390865148,0.015013090885841202,verify verify measure update measure measure update
-lv,370,shift,measure,3.25,3,0,1,0,0.013579307355846807,0.014278261899984731,measure measure measure update
-lv,371,shift,adapt,4.0,2,2,2,1,0.008607512752696164,0.008755758728029604,update measure refresh update measure refresh verify verify
-lv,371,shift,fixed,4.0,3,2,2,0,0.009205740907217758,0.009598289499869822,verify verify measure update measure measure update
-lv,371,shift,measure,3.25,3,0,1,0,0.004246171419062302,0.004736972061583191,measure measure measure update
-lv,372,shift,adapt,4.0,2,2,2,1,0.0036398721736960182,0.004616400281351434,update measure refresh measure update refresh verify verify
-lv,372,shift,fixed,4.0,3,2,2,0,0.0031829907453753414,0.003331404699068153,verify verify measure update measure measure update
-lv,372,shift,measure,3.25,3,0,1,0,0.003182990745374807,0.0033314046990676636,measure measure measure update
-lv,373,shift,adapt,4.0,2,3,3,1,0.0016172636575817788,0.0016901894775316567,update measure update measure update refresh verify verify verify
-lv,373,shift,fixed,4.0,3,2,2,0,0.0008212989768408875,0.0009477923658408405,verify verify measure update measure measure update
-lv,373,shift,measure,3.25,3,0,1,0,0.0008212989768406958,0.0009477923658405701,measure measure measure update
-lv,374,shift,adapt,4.0,2,1,3,1,0.005338251434910417,0.007230019662849614,update measure update refresh measure refresh update verify
-lv,374,shift,fixed,4.0,3,2,2,0,0.006134951740502385,0.007400443852014255,verify verify measure update measure measure update
-lv,374,shift,measure,3.25,3,0,1,0,0.007210568047513287,0.007765292164665867,measure measure measure update
-lv,375,shift,adapt,4.0,2,1,3,1,0.0027238293796622223,0.003509241147414932,update measure update refresh measure update refresh verify
-lv,375,shift,fixed,4.0,3,2,2,0,0.009402549673889019,0.009967953000613445,verify verify measure update measure measure update
-lv,375,shift,measure,3.25,3,0,1,0,0.006610525945085316,0.007185077461311866,measure measure measure update
-lv,376,shift,adapt,4.0,2,1,3,1,0.0031299699398900857,0.0032035885186215956,update measure update refresh measure refresh update verify
-lv,376,shift,fixed,4.0,3,2,2,0,0.006185312211229518,0.00660099723213441,verify verify measure update measure measure update
-lv,376,shift,measure,3.25,3,0,1,0,0.006219806647321545,0.007309367239575284,measure measure measure update
-lv,377,shift,adapt,4.0,2,2,2,1,0.002323617447505387,0.0026280265156821696,update measure refresh measure refresh update verify verify
-lv,377,shift,fixed,4.0,3,2,2,0,0.0018214641206037684,0.002224874576674217,verify verify measure update measure measure update
-lv,377,shift,measure,3.25,3,0,1,0,0.0012049536824215237,0.0013703323847591201,measure measure measure update
-lv,378,shift,adapt,4.0,2,3,1,1,0.017955603826951362,0.019876906150143737,update measure refresh measure refresh verify verify verify
-lv,378,shift,fixed,4.0,3,2,2,0,0.01862489102173222,0.020037600941778092,verify verify measure update measure measure update
-lv,378,shift,measure,3.25,3,0,1,0,0.018783154460182784,0.019925765139455775,measure measure measure update
-lv,379,shift,adapt,4.0,2,1,3,1,0.006315844074384347,0.0066504304058990354,update measure update refresh measure update refresh verify
-lv,379,shift,fixed,4.0,3,2,2,0,0.004830431544412999,0.005090021735305416,verify verify measure update measure measure update
-lv,379,shift,measure,3.25,3,0,1,0,0.004456474556143949,0.0050692763966263855,measure measure measure update
-lv,380,shift,adapt,4.0,2,1,3,1,0.009453186024250115,0.010185501688469862,update measure update refresh measure update refresh verify
-lv,380,shift,fixed,4.0,3,2,2,0,0.008702637884149805,0.008917268171788676,verify verify measure update measure measure update
-lv,380,shift,measure,3.25,3,0,1,0,0.007163141186885092,0.007388039200622509,measure measure measure update
-lv,381,shift,adapt,4.0,2,1,3,1,0.0010948435312578622,0.0013434031687572336,update measure update refresh measure refresh update verify
-lv,381,shift,fixed,4.0,3,2,2,0,0.0006933928334722991,0.00073083060563982,verify verify measure update measure measure update
-lv,381,shift,measure,3.25,3,0,1,0,0.0030012515384022238,0.0033768032558955945,measure measure measure update
-lv,382,shift,adapt,4.0,2,1,3,1,0.006731492242053563,0.0072733816104076435,update measure update refresh measure update refresh verify
-lv,382,shift,fixed,4.0,3,2,2,0,0.004346981745317021,0.00567112963496716,verify verify measure update measure measure update
-lv,382,shift,measure,3.25,3,0,1,0,0.004346981745317304,0.005671129634967349,measure measure measure update
-lv,383,shift,adapt,4.0,2,2,2,1,0.004251926443213389,0.005580936084151555,update measure refresh measure update refresh verify verify
-lv,383,shift,fixed,4.0,3,2,2,0,0.0037511910110778965,0.00427612389733661,verify verify measure update measure measure update
-lv,383,shift,measure,3.25,3,0,1,0,0.008485438732151504,0.009001920375824719,measure measure measure update
+system,i,split,policy,spent,measure,verify,update,refresh,mae,rmse,actions,fresh_at_end
+lv,192,id,adapt,4.0,2,4,2,1,0.01051346720357451,0.011528864408161003,update measure update refresh verify verify verify verify measure,0
+lv,192,id,fixed,4.0,3,2,2,0,0.0030567124092985842,0.0032135585839917578,verify verify measure update measure measure update,0
+lv,192,id,measure,3.25,3,0,1,0,0.012058482331557256,0.012171318760560133,measure measure measure update,0
+lv,193,id,adapt,4.0,1,8,2,1,0.0033890991269271836,0.004625602864812279,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,193,id,fixed,4.0,3,2,2,0,0.009860664239104824,0.011270846339331064,verify verify measure update measure measure update,0
+lv,193,id,measure,3.25,3,0,1,0,0.007820132617165895,0.010656988001260958,measure measure measure update,0
+lv,194,id,adapt,4.0,2,4,2,1,0.015474420558924853,0.01959377104155217,update measure refresh measure update verify verify verify verify,0
+lv,194,id,fixed,4.0,3,2,2,0,0.015145974559139075,0.018023691762910188,verify verify measure update measure measure update,0
+lv,194,id,measure,3.25,3,0,1,0,0.017513449580491017,0.02073758188016415,measure measure measure update,0
+lv,195,id,adapt,4.0,3,0,4,0,0.007972425215826778,0.008196617409716712,update measure update measure update measure update,0
+lv,195,id,fixed,4.0,3,2,2,0,0.007972425215825224,0.008196617409715192,verify verify measure update measure measure update,0
+lv,195,id,measure,3.25,3,0,1,0,0.007972425215826792,0.00819661740971672,measure measure measure update,0
+lv,196,id,adapt,4.0,1,10,2,0,0.007421845892339407,0.007608339928822877,update measure update verify verify verify verify verify verify verify verify verify verify,0
+lv,196,id,fixed,4.0,3,2,2,0,0.009163420979412584,0.00977433832469418,verify verify measure update measure measure update,0
+lv,196,id,measure,3.25,3,0,1,0,0.008946135996322657,0.009130747753885846,measure measure measure update,0
+lv,197,id,adapt,4.0,2,3,1,2,0.0009500591490488874,0.0011714459932895902,update measure refresh verify verify verify measure refresh,1
+lv,197,id,fixed,4.0,3,2,2,0,0.00291202350384466,0.0035135525618482264,verify verify measure update measure measure update,0
+lv,197,id,measure,3.25,3,0,1,0,0.002912023503844355,0.0035135525618477676,measure measure measure update,0
+lv,198,id,adapt,4.0,1,10,2,0,0.006660705209548562,0.007920970968156171,update verify verify verify verify verify measure update verify verify verify verify verify,0
+lv,198,id,fixed,4.0,3,2,2,0,0.005659990887962818,0.006932097610530616,verify verify measure update measure measure update,0
+lv,198,id,measure,3.25,3,0,1,0,0.004363938318436733,0.0053192182484583465,measure measure measure update,0
+lv,199,id,adapt,4.0,1,10,2,0,0.006593221509885422,0.007916398868714663,update measure update verify verify verify verify verify verify verify verify verify verify,0
+lv,199,id,fixed,4.0,3,2,2,0,0.006890481983916369,0.007921843900739162,verify verify measure update measure measure update,0
+lv,199,id,measure,3.25,3,0,1,0,0.006890481983916313,0.007921843900739346,measure measure measure update,0
+lv,200,id,adapt,4.0,0,15,1,0,0.00488131785415355,0.006034101016182324,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,200,id,fixed,4.0,3,2,2,0,0.008453319307584653,0.008805840120999222,verify verify measure update measure measure update,0
+lv,200,id,measure,3.25,3,0,1,0,0.0034875126826880987,0.0039059032195450146,measure measure measure update,0
+lv,201,id,adapt,4.0,2,2,2,2,0.011330303092695282,0.012699127895078932,update measure update refresh verify verify measure refresh,1
+lv,201,id,fixed,4.0,3,2,2,0,0.0054745763050442625,0.0071370827394074575,verify verify measure update measure measure update,0
+lv,201,id,measure,3.25,3,0,1,0,0.006779056169026312,0.006879141502092672,measure measure measure update,0
+lv,202,id,adapt,4.0,1,9,1,1,0.012987106863051878,0.013835074097870369,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,202,id,fixed,4.0,3,2,2,0,0.007335734200508322,0.00742633464124863,verify verify measure update measure measure update,0
+lv,202,id,measure,3.25,3,0,1,0,0.007207544733760271,0.007690911470557355,measure measure measure update,0
+lv,203,id,adapt,4.0,1,9,1,1,0.012113510336681198,0.01225392952108647,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,203,id,fixed,4.0,3,2,2,0,0.014938052948830181,0.015485632115068818,verify verify measure update measure measure update,0
+lv,203,id,measure,3.25,3,0,1,0,0.012033369457032837,0.014326468988309863,measure measure measure update,0
+lv,204,id,adapt,4.0,2,1,3,2,0.008987531034388693,0.010154170049981426,update measure update refresh measure update refresh verify,1
+lv,204,id,fixed,4.0,3,2,2,0,0.008544796424109324,0.009504634601369794,verify verify measure update measure measure update,0
+lv,204,id,measure,3.25,3,0,1,0,0.0014395308880293112,0.0018378776625117216,measure measure measure update,0
+lv,205,id,adapt,4.0,2,1,3,2,0.010164311387216261,0.010312045602787525,update measure update refresh measure refresh update verify,1
+lv,205,id,fixed,4.0,3,2,2,0,0.0074660319852643126,0.007582732085241776,verify verify measure update measure measure update,0
+lv,205,id,measure,3.25,3,0,1,0,0.008763460110943755,0.008894941535716475,measure measure measure update,0
+lv,206,id,adapt,4.0,2,5,3,0,0.008305615398935984,0.008475366459858547,update measure update verify verify verify verify measure update verify,0
+lv,206,id,fixed,4.0,3,2,2,0,0.010108044226159893,0.010214008750884521,verify verify measure update measure measure update,0
+lv,206,id,measure,3.25,3,0,1,0,0.010108044226159296,0.010214008750883925,measure measure measure update,0
+lv,207,id,adapt,4.0,0,15,1,0,0.010322556062125121,0.010409112226121594,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,207,id,fixed,4.0,3,2,2,0,0.012007960385834168,0.012024976250809576,verify verify measure update measure measure update,0
+lv,207,id,measure,3.25,3,0,1,0,0.009186218727210607,0.011042206586769803,measure measure measure update,0
+lv,208,id,adapt,4.0,2,5,3,0,0.02350827115403291,0.025818550922405804,update verify verify verify measure update verify verify measure update,0
+lv,208,id,fixed,4.0,3,2,2,0,0.023706480666658633,0.02587638164478767,verify verify measure update measure measure update,0
+lv,208,id,measure,3.25,3,0,1,0,0.02370648066665859,0.025876381644787557,measure measure measure update,0
+lv,209,id,adapt,4.0,2,4,2,1,0.011939343746980205,0.012779519870823378,update measure refresh verify verify verify measure update verify,0
+lv,209,id,fixed,4.0,3,2,2,0,0.008103534736247434,0.008752156546461378,verify verify measure update measure measure update,0
+lv,209,id,measure,3.25,3,0,1,0,0.008103534736248266,0.008752156546463039,measure measure measure update,0
+lv,210,id,adapt,4.0,2,5,3,0,0.00518502001145088,0.006270702227205853,update measure update measure update verify verify verify verify verify,0
+lv,210,id,fixed,4.0,3,2,2,0,0.006529955290119169,0.006910604817559187,verify verify measure update measure measure update,0
+lv,210,id,measure,3.25,3,0,1,0,0.006529955290117781,0.006910604817557783,measure measure measure update,0
+lv,211,id,adapt,4.0,2,3,3,1,0.008870382807220717,0.009998801931093553,update measure update refresh verify measure update verify verify,0
+lv,211,id,fixed,4.0,3,2,2,0,0.00647257594435402,0.007237913534587714,verify verify measure update measure measure update,0
+lv,211,id,measure,3.25,3,0,1,0,0.00647257594435191,0.007237913534585641,measure measure measure update,0
+lv,212,id,adapt,4.0,3,1,3,0,0.00876138834320539,0.010072821954570597,update measure update measure verify measure update,0
+lv,212,id,fixed,4.0,3,2,2,0,0.008761388343205521,0.01007282195457051,verify verify measure update measure measure update,0
+lv,212,id,measure,3.25,3,0,1,0,0.00876138834320616,0.010072821954571124,measure measure measure update,0
+lv,213,id,adapt,4.0,3,0,4,0,0.005959493221462081,0.00758936823536898,update measure update measure update measure update,0
+lv,213,id,fixed,4.0,3,2,2,0,0.003620004077087499,0.0038575410163774627,verify verify measure update measure measure update,0
+lv,213,id,measure,3.25,3,0,1,0,0.005959493221462345,0.007589368235369308,measure measure measure update,0
+lv,214,id,adapt,4.0,3,0,2,1,0.018112189360073527,0.01829249931595303,update measure update measure refresh measure,0
+lv,214,id,fixed,4.0,3,2,2,0,0.012057931419790016,0.012288736433136696,verify verify measure update measure measure update,0
+lv,214,id,measure,3.25,3,0,1,0,0.012057931419791251,0.01228873643313789,measure measure measure update,0
+lv,215,id,adapt,4.0,1,9,1,1,0.009655822941060793,0.009886631283094707,update verify verify verify verify verify verify verify verify measure refresh verify,1
+lv,215,id,fixed,4.0,3,2,2,0,0.004355996163149287,0.005082634047725393,verify verify measure update measure measure update,0
+lv,215,id,measure,3.25,3,0,1,0,0.006272357993594546,0.006866089893000803,measure measure measure update,0
+lv,216,id,adapt,4.0,2,1,3,2,0.002691268281915085,0.0028791447318825005,update measure update refresh measure update refresh verify,1
+lv,216,id,fixed,4.0,3,2,2,0,0.0032443951669363924,0.004435320615608896,verify verify measure update measure measure update,0
+lv,216,id,measure,3.25,3,0,1,0,0.009159434324713459,0.012190962938329249,measure measure measure update,0
+lv,217,id,adapt,4.0,2,1,3,2,0.012384594121541262,0.015506686268770203,update measure refresh update measure refresh update verify,1
+lv,217,id,fixed,4.0,3,2,2,0,0.012383085780219405,0.015732425903833332,verify verify measure update measure measure update,0
+lv,217,id,measure,3.25,3,0,1,0,0.018096834040732063,0.018561867411956107,measure measure measure update,0
+lv,218,id,adapt,4.0,0,15,1,0,0.00525426796078772,0.005445013756738703,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,218,id,fixed,4.0,3,2,2,0,0.0031647602038827327,0.003414598663127306,verify verify measure update measure measure update,0
+lv,218,id,measure,3.25,3,0,1,0,0.003567770320016775,0.003949115432559854,measure measure measure update,0
+lv,219,id,adapt,4.0,0,15,1,0,0.009575844169036521,0.011757693611774544,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,219,id,fixed,4.0,3,2,2,0,0.00847154978394668,0.00905107558295484,verify verify measure update measure measure update,0
+lv,219,id,measure,3.25,3,0,1,0,0.010484750647842017,0.010685583591492298,measure measure measure update,0
+lv,220,id,adapt,4.0,0,15,1,0,0.008301773962632014,0.009488351373002083,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,220,id,fixed,4.0,3,2,2,0,0.008038160896710646,0.010267066741256669,verify verify measure update measure measure update,0
+lv,220,id,measure,3.25,3,0,1,0,0.007875926671835405,0.008168371878912228,measure measure measure update,0
+lv,221,id,adapt,4.0,3,0,4,0,0.0035059126826881837,0.0035633178328350968,update measure update measure update measure update,0
+lv,221,id,fixed,4.0,3,2,2,0,0.0035059126826880033,0.003563317832834934,verify verify measure update measure measure update,0
+lv,221,id,measure,3.25,3,0,1,0,0.0035059126826886555,0.003563317832835577,measure measure measure update,0
+lv,222,id,adapt,4.0,1,9,1,1,0.02002562144704978,0.020811626931765647,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,222,id,fixed,4.0,3,2,2,0,0.022833915419395806,0.02351334732459965,verify verify measure update measure measure update,0
+lv,222,id,measure,3.25,3,0,1,0,0.0199623503648447,0.020667137156150376,measure measure measure update,0
+lv,223,id,adapt,4.0,1,9,1,1,0.014218739564663532,0.014557508691373386,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,223,id,fixed,4.0,3,2,2,0,0.014928709289831588,0.016510764964186537,verify verify measure update measure measure update,0
+lv,223,id,measure,3.25,3,0,1,0,0.011510264237434176,0.011684858768443303,measure measure measure update,0
+lv,224,id,adapt,4.0,2,6,2,0,0.012034065208951297,0.012643963141561628,update measure measure update verify verify verify verify verify verify,0
+lv,224,id,fixed,4.0,3,2,2,0,0.010259655235061615,0.0108604687288908,verify verify measure update measure measure update,0
+lv,224,id,measure,3.25,3,0,1,0,0.010297676921918311,0.011382689718084257,measure measure measure update,0
+lv,225,id,adapt,4.0,0,15,1,0,0.007708182679568298,0.009166969415342455,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,225,id,fixed,4.0,3,2,2,0,0.003481979723138795,0.004161488050059169,verify verify measure update measure measure update,0
+lv,225,id,measure,3.25,3,0,1,0,0.0034819797231389754,0.004161488050059519,measure measure measure update,0
+lv,226,id,adapt,4.0,2,1,3,2,0.0033018789744823362,0.003935221155751183,update measure update refresh measure refresh update verify,1
+lv,226,id,fixed,4.0,3,2,2,0,0.008583455887819613,0.010700403328568659,verify verify measure update measure measure update,0
+lv,226,id,measure,3.25,3,0,1,0,0.00693642665604538,0.00710777611636135,measure measure measure update,0
+lv,227,id,adapt,4.0,1,9,1,1,0.003774549364468284,0.003982560968896249,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,227,id,fixed,4.0,3,2,2,0,0.0035011243688610263,0.004601033924552171,verify verify measure update measure measure update,0
+lv,227,id,measure,3.25,3,0,1,0,0.005510887532401955,0.006592260219523944,measure measure measure update,0
+lv,228,id,adapt,4.0,1,10,2,0,0.0031496769189782586,0.0033570669884121027,update verify verify verify verify verify verify verify measure update verify verify verify,0
+lv,228,id,fixed,4.0,3,2,2,0,0.0031757907284530526,0.0038834831481870413,verify verify measure update measure measure update,0
+lv,228,id,measure,3.25,3,0,1,0,0.003175790728451748,0.0038834831481856695,measure measure measure update,0
+lv,229,id,adapt,4.0,0,16,0,0,0.01426143463843578,0.017170803189525324,verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,229,id,fixed,4.0,3,2,2,0,0.010956369131769159,0.01145007085897809,verify verify measure update measure measure update,0
+lv,229,id,measure,3.25,3,0,1,0,0.008275968390985253,0.008343910354218314,measure measure measure update,0
+lv,230,id,adapt,4.0,1,9,1,1,0.0023642688788613753,0.002924981219513164,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,230,id,fixed,4.0,3,2,2,0,0.0030757743886440786,0.0035692858947683867,verify verify measure update measure measure update,0
+lv,230,id,measure,3.25,3,0,1,0,0.002333880480383521,0.002523559143488264,measure measure measure update,0
+lv,231,id,adapt,4.0,3,0,4,0,0.004919913528013187,0.006232267180370737,update measure update measure update measure update,0
+lv,231,id,fixed,4.0,3,2,2,0,0.004919913528012701,0.006232267180370107,verify verify measure update measure measure update,0
+lv,231,id,measure,3.25,3,0,1,0,0.004919913528012715,0.006232267180370111,measure measure measure update,0
+lv,232,id,adapt,4.0,2,1,3,2,0.012690509738700645,0.013078831087627309,update measure update refresh measure update refresh verify,1
+lv,232,id,fixed,4.0,3,2,2,0,0.001898888026188969,0.0022427613246455824,verify verify measure update measure measure update,0
+lv,232,id,measure,3.25,3,0,1,0,0.0018988880261890662,0.0022427613246456877,measure measure measure update,0
+lv,233,id,adapt,4.0,0,15,1,0,0.004253229373512385,0.0046852629223542615,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,233,id,fixed,4.0,3,2,2,0,0.004922506406902838,0.005578379284576538,verify verify measure update measure measure update,0
+lv,233,id,measure,3.25,3,0,1,0,0.004922506406903199,0.0055783792845768764,measure measure measure update,0
+lv,234,id,adapt,4.0,1,9,1,1,0.005031848014396559,0.0053527061213699415,update verify verify measure refresh verify verify verify verify verify verify verify,1
+lv,234,id,fixed,4.0,3,2,2,0,0.004920206221661921,0.005595000702569405,verify verify measure update measure measure update,0
+lv,234,id,measure,3.25,3,0,1,0,0.0069598456280257764,0.0073052913478775785,measure measure measure update,0
+lv,235,id,adapt,4.0,2,5,1,1,0.0023516466141708103,0.003003175516587484,update measure measure refresh verify verify verify verify verify,1
+lv,235,id,fixed,4.0,3,2,2,0,0.005102169615029933,0.005195943265330539,verify verify measure update measure measure update,0
+lv,235,id,measure,3.25,3,0,1,0,0.005204854706305051,0.005697583644834059,measure measure measure update,0
+lv,236,id,adapt,4.0,1,8,2,1,0.0048989166341986135,0.006432374402312113,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,236,id,fixed,4.0,3,2,2,0,0.002873184507711804,0.003128261262740459,verify verify measure update measure measure update,0
+lv,236,id,measure,3.25,3,0,1,0,0.003912969741229594,0.004567768100113931,measure measure measure update,0
+lv,237,id,adapt,4.0,2,4,2,1,0.0015920755204318487,0.0017909848069531025,update measure refresh verify measure update verify verify verify,0
+lv,237,id,fixed,4.0,3,2,2,0,0.0020776316866654154,0.002156626115207967,verify verify measure update measure measure update,0
+lv,237,id,measure,3.25,3,0,1,0,0.004289706866084188,0.004672363688931033,measure measure measure update,0
+lv,238,id,adapt,4.0,2,3,3,1,0.009520463295912732,0.011121408634840757,update measure update refresh verify verify measure update verify,0
+lv,238,id,fixed,4.0,3,2,2,0,0.011463783849343892,0.012687951033826602,verify verify measure update measure measure update,0
+lv,238,id,measure,3.25,3,0,1,0,0.008860508940871342,0.010242412803273477,measure measure measure update,0
+lv,239,id,adapt,4.0,2,2,2,2,0.0029335746964077314,0.0031507283902681258,update measure update refresh measure refresh verify verify,1
+lv,239,id,fixed,4.0,3,2,2,0,0.002067012754869507,0.002414646771501055,verify verify measure update measure measure update,0
+lv,239,id,measure,3.25,3,0,1,0,0.0040956902666008654,0.004240633636154025,measure measure measure update,0
+lv,240,id,adapt,4.0,2,3,3,1,0.009056114617995367,0.011179521667438179,update measure update measure update refresh verify verify verify,1
+lv,240,id,fixed,4.0,3,2,2,0,0.010705159893809546,0.012567332985875486,verify verify measure update measure measure update,0
+lv,240,id,measure,3.25,3,0,1,0,0.01011534557691915,0.013132865753537804,measure measure measure update,0
+lv,241,id,adapt,4.0,2,4,2,1,0.006523614453034218,0.007533938141187396,update measure refresh verify verify verify verify measure update,0
+lv,241,id,fixed,4.0,3,2,2,0,0.005781634326893589,0.0069144533318158145,verify verify measure update measure measure update,0
+lv,241,id,measure,3.25,3,0,1,0,0.008873477964863527,0.010748138069113742,measure measure measure update,0
+lv,242,id,adapt,4.0,1,8,2,1,0.0030525082738375314,0.003368506293108262,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,242,id,fixed,4.0,3,2,2,0,0.004716025411650754,0.005609421112907802,verify verify measure update measure measure update,0
+lv,242,id,measure,3.25,3,0,1,0,0.0017257657475835547,0.0020271066846413634,measure measure measure update,0
+lv,243,id,adapt,4.0,1,9,1,1,0.00631406000216312,0.007187165264592506,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,243,id,fixed,4.0,3,2,2,0,0.002407396998349777,0.002494625852796054,verify verify measure update measure measure update,0
+lv,243,id,measure,3.25,3,0,1,0,0.008260877312572454,0.009169173625547767,measure measure measure update,0
+lv,244,id,adapt,4.0,1,8,2,1,0.008113238442173605,0.008472710025636359,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,244,id,fixed,4.0,3,2,2,0,0.004948279486158176,0.005284064564269665,verify verify measure update measure measure update,0
+lv,244,id,measure,3.25,3,0,1,0,0.0070639318203604,0.0074104686421065154,measure measure measure update,0
+lv,245,id,adapt,4.0,2,2,2,2,0.012560136189107264,0.013392377844864195,update measure update refresh measure refresh verify verify,1
+lv,245,id,fixed,4.0,3,2,2,0,0.016206177524952188,0.01798868949452987,verify verify measure update measure measure update,0
+lv,245,id,measure,3.25,3,0,1,0,0.01825200345830562,0.018693273681065076,measure measure measure update,0
+lv,246,id,adapt,4.0,3,0,4,0,0.015176713821741267,0.018089907680856446,update measure update measure update measure update,0
+lv,246,id,fixed,4.0,3,2,2,0,0.017856143399498106,0.019179654283634016,verify verify measure update measure measure update,0
+lv,246,id,measure,3.25,3,0,1,0,0.015176713821742724,0.01808990768085781,measure measure measure update,0
+lv,247,id,adapt,4.0,2,3,3,1,0.008792984307691945,0.011202963567534264,update measure update refresh verify measure update verify verify,0
+lv,247,id,fixed,4.0,3,2,2,0,0.009000148690822288,0.01170245048302462,verify verify measure update measure measure update,0
+lv,247,id,measure,3.25,3,0,1,0,0.009000148690822246,0.011702450483024554,measure measure measure update,0
+lv,248,id,adapt,4.0,1,8,2,1,0.004012494752059087,0.004935253263283708,update verify verify verify verify verify measure update refresh verify verify verify,1
+lv,248,id,fixed,4.0,3,2,2,0,0.004088544917743131,0.004404307635118187,verify verify measure update measure measure update,0
+lv,248,id,measure,3.25,3,0,1,0,0.00706778308165823,0.008341555302292492,measure measure measure update,0
+lv,249,id,adapt,4.0,1,10,2,0,0.0016319528147309692,0.001730977700637593,update verify measure update verify verify verify verify verify verify verify verify verify,0
+lv,249,id,fixed,4.0,3,2,2,0,0.005513231450461301,0.005791767439949575,verify verify measure update measure measure update,0
+lv,249,id,measure,3.25,3,0,1,0,0.0037019525556498817,0.004019709510572946,measure measure measure update,0
+lv,250,id,adapt,4.0,2,3,3,1,0.012775931748727432,0.01646103238764239,update measure update measure update refresh verify verify verify,1
+lv,250,id,fixed,4.0,3,2,2,0,0.012512044907256853,0.014030170765698463,verify verify measure update measure measure update,0
+lv,250,id,measure,3.25,3,0,1,0,0.012512044907256659,0.014030170765698223,measure measure measure update,0
+lv,251,id,adapt,4.0,1,8,2,1,0.0112045925876042,0.014342018068589629,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,251,id,fixed,4.0,3,2,2,0,0.010055621370427661,0.010419779887683217,verify verify measure update measure measure update,0
+lv,251,id,measure,3.25,3,0,1,0,0.010273942467748917,0.012223914062541846,measure measure measure update,0
+lv,252,id,adapt,4.0,2,3,3,1,0.006367334796792037,0.008548968668775503,update measure update verify measure update refresh verify verify,1
+lv,252,id,fixed,4.0,3,2,2,0,0.004897362034350511,0.004943971520084358,verify verify measure update measure measure update,0
+lv,252,id,measure,3.25,3,0,1,0,0.008127168387749642,0.010034022592767684,measure measure measure update,0
+lv,253,id,adapt,4.0,2,4,2,1,0.006840639659508013,0.0075659647880910895,update measure update measure refresh verify verify verify verify,1
+lv,253,id,fixed,4.0,3,2,2,0,0.003603305639714602,0.00471201862343047,verify verify measure update measure measure update,0
+lv,253,id,measure,3.25,3,0,1,0,0.003603305639714713,0.004712018623430612,measure measure measure update,0
+lv,254,id,adapt,4.0,1,9,1,1,0.010112574483681622,0.013400844085089772,update verify measure refresh verify verify verify verify verify verify verify verify,1
+lv,254,id,fixed,4.0,3,2,2,0,0.012865245047256564,0.013195271601270844,verify verify measure update measure measure update,0
+lv,254,id,measure,3.25,3,0,1,0,0.009306388980296197,0.009532982364352745,measure measure measure update,0
+lv,255,id,adapt,4.0,2,5,3,0,0.01170963508724207,0.014658151001788494,update verify measure update verify verify verify measure update verify,0
+lv,255,id,fixed,4.0,3,2,2,0,0.010791969351387695,0.0143620261932746,verify verify measure update measure measure update,0
+lv,255,id,measure,3.25,3,0,1,0,0.010791969351386307,0.014362026193273416,measure measure measure update,0
+lv,256,id,adapt,4.0,1,9,1,1,0.009306540363032675,0.010845421626494212,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,256,id,fixed,4.0,3,2,2,0,0.0026262381814364383,0.0029600247971427016,verify verify measure update measure measure update,0
+lv,256,id,measure,3.25,3,0,1,0,0.002626238181436265,0.0029600247971421135,measure measure measure update,0
+lv,257,id,adapt,4.0,2,3,3,1,0.00834888807753685,0.009447732399271434,update measure update refresh verify verify measure update verify,0
+lv,257,id,fixed,4.0,3,2,2,0,0.011561542147364295,0.011956369302526214,verify verify measure update measure measure update,0
+lv,257,id,measure,3.25,3,0,1,0,0.011561542147364393,0.011956369302526311,measure measure measure update,0
+lv,258,id,adapt,4.0,2,3,3,1,0.009123646377478159,0.009246791802244716,update measure update measure update refresh verify verify verify,1
+lv,258,id,fixed,4.0,3,2,2,0,0.010971281007065473,0.012234247517504935,verify verify measure update measure measure update,0
+lv,258,id,measure,3.25,3,0,1,0,0.010971281007062683,0.012234247517502224,measure measure measure update,0
+lv,259,id,adapt,4.0,1,9,1,1,0.011129742999924946,0.01186351036506003,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,259,id,fixed,4.0,3,2,2,0,0.005415185233852579,0.005469574106054176,verify verify measure update measure measure update,0
+lv,259,id,measure,3.25,3,0,1,0,0.007396414887493166,0.007538315533279233,measure measure measure update,0
+lv,260,id,adapt,4.0,0,15,1,0,0.007912865873589851,0.010973237540189086,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,260,id,fixed,4.0,3,2,2,0,0.0067816434271649045,0.007977290735430069,verify verify measure update measure measure update,0
+lv,260,id,measure,3.25,3,0,1,0,0.006899604309459947,0.008518990093100358,measure measure measure update,0
+lv,261,id,adapt,4.0,2,3,1,2,0.01143289472264171,0.011740341526015389,update measure refresh measure refresh verify verify verify,1
+lv,261,id,fixed,4.0,3,2,2,0,0.011842760166231224,0.012145060971868136,verify verify measure update measure measure update,0
+lv,261,id,measure,3.25,3,0,1,0,0.008758569350919183,0.009324738846333735,measure measure measure update,0
+lv,262,id,adapt,4.0,1,8,2,1,0.004764181659937666,0.006149586564201651,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,262,id,fixed,4.0,3,2,2,0,0.00339921616666794,0.003861709368271895,verify verify measure update measure measure update,0
+lv,262,id,measure,3.25,3,0,1,0,0.0033657937123087456,0.004044359050954111,measure measure measure update,0
+lv,263,id,adapt,4.0,2,5,3,0,0.00748105328997524,0.009311408652688776,update verify verify verify verify verify measure update measure update,0
+lv,263,id,fixed,4.0,3,2,2,0,0.006628115066177373,0.008386917314675104,verify verify measure update measure measure update,0
+lv,263,id,measure,3.25,3,0,1,0,0.008428927159895447,0.01061655686095913,measure measure measure update,0
+lv,264,id,adapt,4.0,2,3,3,1,0.012523741611591532,0.01373733940564663,update measure update measure update refresh verify verify verify,1
+lv,264,id,fixed,4.0,3,2,2,0,0.01218939913728867,0.013231376325289848,verify verify measure update measure measure update,0
+lv,264,id,measure,3.25,3,0,1,0,0.01098603076576185,0.013310444364846422,measure measure measure update,0
+lv,265,id,adapt,4.0,2,3,3,1,0.009611180203046618,0.010404262328006543,update measure update refresh measure update verify verify verify,0
+lv,265,id,fixed,4.0,3,2,2,0,0.008917221706892707,0.009779747266882854,verify verify measure update measure measure update,0
+lv,265,id,measure,3.25,3,0,1,0,0.008917221706893276,0.009779747266883574,measure measure measure update,0
+lv,266,id,adapt,4.0,2,5,3,0,0.007978251019690796,0.0088793362686989,update measure update verify measure update verify verify verify verify,0
+lv,266,id,fixed,4.0,3,2,2,0,0.008558281216253245,0.009017258914392697,verify verify measure update measure measure update,0
+lv,266,id,measure,3.25,3,0,1,0,0.008558281216259608,0.009017258914398989,measure measure measure update,0
+lv,267,id,adapt,4.0,2,3,3,1,0.008653045943802756,0.008667319236186199,update measure update refresh verify verify measure update verify,0
+lv,267,id,fixed,4.0,3,2,2,0,0.008342458773387823,0.008393332992259757,verify verify measure update measure measure update,0
+lv,267,id,measure,3.25,3,0,1,0,0.008342458773383105,0.008393332992254948,measure measure measure update,0
+lv,268,id,adapt,4.0,1,8,2,1,0.0071839910083250635,0.0076273531267782285,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,268,id,fixed,4.0,3,2,2,0,0.004083813523834676,0.005224936635896362,verify verify measure update measure measure update,0
+lv,268,id,measure,3.25,3,0,1,0,0.00408381352383505,0.005224936635897101,measure measure measure update,0
+lv,269,id,adapt,4.0,2,1,3,2,0.005940260260318839,0.006180003355059717,update measure update refresh measure update refresh verify,1
+lv,269,id,fixed,4.0,3,2,2,0,0.0023385917020619096,0.0025944222797226434,verify verify measure update measure measure update,0
+lv,269,id,measure,3.25,3,0,1,0,0.003398676584853197,0.0045495331366586355,measure measure measure update,0
+lv,270,id,adapt,4.0,1,10,2,0,0.005188360226904665,0.006544904886920992,update verify measure update verify verify verify verify verify verify verify verify verify,0
+lv,270,id,fixed,4.0,3,2,2,0,0.005488641747152551,0.007391281590026145,verify verify measure update measure measure update,0
+lv,270,id,measure,3.25,3,0,1,0,0.007560814574592498,0.007719763474334754,measure measure measure update,0
+lv,271,id,adapt,4.0,1,8,2,1,0.005933294115934837,0.006831429791758637,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,271,id,fixed,4.0,3,2,2,0,0.013313191291845577,0.013456466683980315,verify verify measure update measure measure update,0
+lv,271,id,measure,3.25,3,0,1,0,0.01331319129184376,0.01345646668397838,measure measure measure update,0
+lv,272,id,adapt,4.0,2,4,2,1,0.006069067399019565,0.006584497071373865,update measure measure update verify verify verify refresh verify,1
+lv,272,id,fixed,4.0,3,2,2,0,0.007465424106935695,0.007981191036640837,verify verify measure update measure measure update,0
+lv,272,id,measure,3.25,3,0,1,0,0.007465424106935403,0.007981191036640432,measure measure measure update,0
+lv,273,id,adapt,4.0,1,9,1,1,0.005964128820235698,0.007272158114749077,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,273,id,fixed,4.0,3,2,2,0,0.005685027868673406,0.007445522030664602,verify verify measure update measure measure update,0
+lv,273,id,measure,3.25,3,0,1,0,0.005685027868673503,0.0074455220306646865,measure measure measure update,0
+lv,274,id,adapt,4.0,0,15,1,0,0.012681870832988648,0.014717116675531992,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,274,id,fixed,4.0,3,2,2,0,0.0067551131566577355,0.008476857362311695,verify verify measure update measure measure update,0
+lv,274,id,measure,3.25,3,0,1,0,0.006755113156657236,0.008476857362310432,measure measure measure update,0
+lv,275,id,adapt,4.0,3,1,3,0,0.0014843302763257737,0.0017766106190152985,update measure measure update measure update verify,0
+lv,275,id,fixed,4.0,3,2,2,0,0.0014843302763280636,0.0017766106190193432,verify verify measure update measure measure update,0
+lv,275,id,measure,3.25,3,0,1,0,0.0014843302763260999,0.0017766106190159011,measure measure measure update,0
+lv,276,id,adapt,4.0,3,0,2,1,0.007662631675606796,0.009487879601181522,update measure update measure refresh measure,0
+lv,276,id,fixed,4.0,3,2,2,0,0.012775581167886796,0.013786020626238037,verify verify measure update measure measure update,0
+lv,276,id,measure,3.25,3,0,1,0,0.011080157037846192,0.01149980472612339,measure measure measure update,0
+lv,277,id,adapt,4.0,2,5,3,0,0.0035205981478308723,0.0038369510666381554,update measure update verify measure update verify verify verify verify,0
+lv,277,id,fixed,4.0,3,2,2,0,0.0004810418471348221,0.0005650503570713853,verify verify measure update measure measure update,0
+lv,277,id,measure,3.25,3,0,1,0,0.00048104184713468334,0.000565050357071215,measure measure measure update,0
+lv,278,id,adapt,4.0,1,8,2,1,0.013670650720285046,0.017816686179365805,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,278,id,fixed,4.0,3,2,2,0,0.015970139497253108,0.020746086950159483,verify verify measure update measure measure update,0
+lv,278,id,measure,3.25,3,0,1,0,0.014175246413937331,0.018260820532443368,measure measure measure update,0
+lv,279,id,adapt,4.0,1,8,2,1,0.0033628464284736967,0.003606355294221981,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,279,id,fixed,4.0,3,2,2,0,0.007016554946274289,0.007993560528224825,verify verify measure update measure measure update,0
+lv,279,id,measure,3.25,3,0,1,0,0.007043132949418787,0.007098488746840348,measure measure measure update,0
+lv,280,id,adapt,4.0,2,3,3,1,0.008429813346855025,0.009145422969331431,update measure refresh update verify verify verify measure update,0
+lv,280,id,fixed,4.0,3,2,2,0,0.008633158790146048,0.008677904416967764,verify verify measure update measure measure update,0
+lv,280,id,measure,3.25,3,0,1,0,0.004294892288811122,0.0046487134613120125,measure measure measure update,0
+lv,281,id,adapt,4.0,2,3,1,2,0.007502561776227941,0.008972247012557298,update measure refresh measure refresh verify verify verify,1
+lv,281,id,fixed,4.0,3,2,2,0,0.010834704927500168,0.012266664005089939,verify verify measure update measure measure update,0
+lv,281,id,measure,3.25,3,0,1,0,0.007834603475675994,0.0088142816968377,measure measure measure update,0
+lv,282,id,adapt,4.0,2,6,2,0,0.005342670933813534,0.006633441478961116,update measure update verify verify verify verify verify verify measure,0
+lv,282,id,fixed,4.0,3,2,2,0,0.00424853712502702,0.004577813222856774,verify verify measure update measure measure update,0
+lv,282,id,measure,3.25,3,0,1,0,0.004839587952014175,0.005197114777678056,measure measure measure update,0
+lv,283,id,adapt,4.0,2,5,1,1,0.013880853244094299,0.014174052394449492,update measure refresh verify verify verify verify verify measure,0
+lv,283,id,fixed,4.0,3,2,2,0,0.011539490331443525,0.012142968353405685,verify verify measure update measure measure update,0
+lv,283,id,measure,3.25,3,0,1,0,0.011539490331442706,0.012142968353404815,measure measure measure update,0
+lv,284,id,adapt,4.0,3,0,4,0,0.007544162872926294,0.007658888549046926,update measure update measure update measure update,0
+lv,284,id,fixed,4.0,3,2,2,0,0.007544162872925808,0.007658888549046458,verify verify measure update measure measure update,0
+lv,284,id,measure,3.25,3,0,1,0,0.007544162872926405,0.007658888549047035,measure measure measure update,0
+lv,285,id,adapt,4.0,3,1,3,0,0.013830949678257654,0.014292144386675028,update measure measure update measure update verify,0
+lv,285,id,fixed,4.0,3,2,2,0,0.013830949678257279,0.014292144386674685,verify verify measure update measure measure update,0
+lv,285,id,measure,3.25,3,0,1,0,0.013830949678257543,0.014292144386674943,measure measure measure update,0
+lv,286,id,adapt,4.0,2,3,1,2,0.009709567791697987,0.010057175818536107,update measure refresh measure refresh verify verify verify,1
+lv,286,id,fixed,4.0,3,2,2,0,0.009526317295715417,0.010477736952365759,verify verify measure update measure measure update,0
+lv,286,id,measure,3.25,3,0,1,0,0.01038547035906598,0.010960994599990921,measure measure measure update,0
+lv,287,id,adapt,4.0,1,9,1,1,0.010906917063388227,0.012338940489977496,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,287,id,fixed,4.0,3,2,2,0,0.006844632543857587,0.009243044925848362,verify verify measure update measure measure update,0
+lv,287,id,measure,3.25,3,0,1,0,0.005340925627572601,0.006075626523289083,measure measure measure update,0
+lv,288,id,adapt,4.0,1,10,2,0,0.01453371958182445,0.014859030484023044,update verify verify verify verify verify verify measure update verify verify verify verify,0
+lv,288,id,fixed,4.0,3,2,2,0,0.016120038054273304,0.01704846477493962,verify verify measure update measure measure update,0
+lv,288,id,measure,3.25,3,0,1,0,0.0161200380542754,0.017048464774941548,measure measure measure update,0
+lv,289,id,adapt,4.0,2,3,3,1,0.006739140996141937,0.008954095057421762,update verify verify verify measure update measure update refresh,1
+lv,289,id,fixed,4.0,3,2,2,0,0.0094021014196672,0.012223191549551161,verify verify measure update measure measure update,0
+lv,289,id,measure,3.25,3,0,1,0,0.009402101419666686,0.012223191549550459,measure measure measure update,0
+lv,290,id,adapt,4.0,3,0,2,1,0.006699494851337334,0.008206914862861816,update measure refresh measure update measure,0
+lv,290,id,fixed,4.0,3,2,2,0,0.008992764226247951,0.009754213790102323,verify verify measure update measure measure update,0
+lv,290,id,measure,3.25,3,0,1,0,0.012010033277165974,0.013782941038130641,measure measure measure update,0
+lv,291,id,adapt,4.0,2,1,3,2,0.0011873588224501977,0.001315794368211018,update measure update refresh measure update refresh verify,1
+lv,291,id,fixed,4.0,3,2,2,0,0.0006938089225891689,0.0007180785990460459,verify verify measure update measure measure update,0
+lv,291,id,measure,3.25,3,0,1,0,0.004857379811716911,0.005696252113573459,measure measure measure update,0
+lv,292,id,adapt,4.0,2,5,3,0,0.0041491728502882075,0.004684665902217125,update measure update verify measure update verify verify verify verify,0
+lv,292,id,fixed,4.0,3,2,2,0,0.004245603777986065,0.004787012239740344,verify verify measure update measure measure update,0
+lv,292,id,measure,3.25,3,0,1,0,0.012028538735960742,0.012391219797945071,measure measure measure update,0
+lv,293,id,adapt,4.0,1,9,1,1,0.005860588125935054,0.006380326975156623,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,293,id,fixed,4.0,3,2,2,0,0.0012938214396659153,0.0014862339854591132,verify verify measure update measure measure update,0
+lv,293,id,measure,3.25,3,0,1,0,0.0012938214396664843,0.0014862339854597052,measure measure measure update,0
+lv,294,id,adapt,4.0,3,1,3,0,0.0049356958911988755,0.006045613354658737,update measure update measure update measure verify,0
+lv,294,id,fixed,4.0,3,2,2,0,0.0018601151602275212,0.0022249174737458,verify verify measure update measure measure update,0
+lv,294,id,measure,3.25,3,0,1,0,0.004527324239182437,0.0054070434202755846,measure measure measure update,0
+lv,295,id,adapt,4.0,2,3,3,1,0.0028471772158131375,0.0035029281371313026,update measure update verify measure update refresh verify verify,1
+lv,295,id,fixed,4.0,3,2,2,0,0.0030059818943745376,0.003554158206680186,verify verify measure update measure measure update,0
+lv,295,id,measure,3.25,3,0,1,0,0.007920110060660984,0.008046620293706605,measure measure measure update,0
+lv,296,id,adapt,4.0,3,1,3,0,0.00034972496127906594,0.00037202398478504634,update measure measure update verify measure update,0
+lv,296,id,fixed,4.0,3,2,2,0,0.005256257437147666,0.006322745512754107,verify verify measure update measure measure update,0
+lv,296,id,measure,3.25,3,0,1,0,0.0003497249612790382,0.00037202398478501165,measure measure measure update,0
+lv,297,id,adapt,4.0,3,0,2,1,0.006440842051647189,0.007890338935012065,update measure update refresh measure measure,0
+lv,297,id,fixed,4.0,3,2,2,0,0.005760428690485403,0.006870477061598556,verify verify measure update measure measure update,0
+lv,297,id,measure,3.25,3,0,1,0,0.0057604286904852225,0.006870477061598498,measure measure measure update,0
+lv,298,id,adapt,4.0,3,1,3,0,0.00907888469257874,0.010991832975645165,update measure update measure update verify measure,0
+lv,298,id,fixed,4.0,3,2,2,0,0.005125725820953747,0.006161117269412319,verify verify measure update measure measure update,0
+lv,298,id,measure,3.25,3,0,1,0,0.00512572582095365,0.006161117269411907,measure measure measure update,0
+lv,299,id,adapt,4.0,2,3,3,1,0.005784858291431327,0.007755570598963153,update measure update measure update refresh verify verify verify,1
+lv,299,id,fixed,4.0,3,2,2,0,0.007090537923396589,0.007419566168236676,verify verify measure update measure measure update,0
+lv,299,id,measure,3.25,3,0,1,0,0.006287366528669583,0.008375347528275352,measure measure measure update,0
+lv,300,id,adapt,4.0,2,2,2,2,0.0028392622748375507,0.0031615383701949005,update measure refresh measure refresh update verify verify,1
+lv,300,id,fixed,4.0,3,2,2,0,0.0047943721515817175,0.005646291417035111,verify verify measure update measure measure update,0
+lv,300,id,measure,3.25,3,0,1,0,0.003218940655222012,0.004111830544504891,measure measure measure update,0
+lv,301,id,adapt,4.0,2,1,3,2,0.004860768096602859,0.00554508390568472,update measure update refresh measure update refresh verify,1
+lv,301,id,fixed,4.0,3,2,2,0,0.009516384169343611,0.009866187302414392,verify verify measure update measure measure update,0
+lv,301,id,measure,3.25,3,0,1,0,0.005548995386979366,0.006408825847500156,measure measure measure update,0
+lv,302,id,adapt,4.0,1,9,1,1,0.004433425259704485,0.005636569257115298,update measure refresh verify verify verify verify verify verify verify verify verify,1
+lv,302,id,fixed,4.0,3,2,2,0,0.009024850862663053,0.009959123160512144,verify verify measure update measure measure update,0
+lv,302,id,measure,3.25,3,0,1,0,0.009024850862663247,0.009959123160512253,measure measure measure update,0
+lv,303,id,adapt,4.0,1,8,2,1,0.005994229543867656,0.00820574093264452,update verify verify verify measure update refresh verify verify verify verify verify,1
+lv,303,id,fixed,4.0,3,2,2,0,0.007788067858315886,0.008210455902838268,verify verify measure update measure measure update,0
+lv,303,id,measure,3.25,3,0,1,0,0.00862161424744498,0.009102590807295611,measure measure measure update,0
+lv,304,id,adapt,4.0,1,8,2,1,0.0061952902016790545,0.006356786346181997,update verify verify verify verify verify verify measure update refresh verify verify,1
+lv,304,id,fixed,4.0,3,2,2,0,0.010045278371826574,0.010743848928778924,verify verify measure update measure measure update,0
+lv,304,id,measure,3.25,3,0,1,0,0.010045278371827462,0.01074384892877978,measure measure measure update,0
+lv,305,id,adapt,4.0,2,1,3,2,0.0075476688271836345,0.010051566591672598,update measure update refresh measure update refresh verify,1
+lv,305,id,fixed,4.0,3,2,2,0,0.005296140853718309,0.007139143796881831,verify verify measure update measure measure update,0
+lv,305,id,measure,3.25,3,0,1,0,0.0030578175922912343,0.003148064750225662,measure measure measure update,0
+lv,306,id,adapt,4.0,1,10,2,0,0.015188715452142773,0.0159070602187551,update measure update verify verify verify verify verify verify verify verify verify verify,0
+lv,306,id,fixed,4.0,3,2,2,0,0.009142106949965131,0.009612145901797702,verify verify measure update measure measure update,0
+lv,306,id,measure,3.25,3,0,1,0,0.010678923435750005,0.011750658170431685,measure measure measure update,0
+lv,307,id,adapt,4.0,3,1,3,0,0.004385671004035946,0.004523278727901063,update measure update measure update verify measure,0
+lv,307,id,fixed,4.0,3,2,2,0,0.004426727367563443,0.0044842401364208586,verify verify measure update measure measure update,0
+lv,307,id,measure,3.25,3,0,1,0,0.004426727367559488,0.004484240136416857,measure measure measure update,0
+lv,308,id,adapt,4.0,2,2,2,2,0.003784401665550899,0.004075246353221363,update measure update refresh measure refresh verify verify,1
+lv,308,id,fixed,4.0,3,2,2,0,0.002869393602533854,0.0038848369043733753,verify verify measure update measure measure update,0
+lv,308,id,measure,3.25,3,0,1,0,0.004715098259135339,0.00489758712268796,measure measure measure update,0
+lv,309,id,adapt,4.0,1,10,0,1,0.006135020144447889,0.006788670262664682,verify verify verify verify verify measure refresh verify verify verify verify verify,1
+lv,309,id,fixed,4.0,3,2,2,0,0.0028033348727551366,0.0038372775009918314,verify verify measure update measure measure update,0
+lv,309,id,measure,3.25,3,0,1,0,0.005890128551859067,0.007091190415271157,measure measure measure update,0
+lv,310,id,adapt,4.0,3,1,3,0,0.011360924988082693,0.013269084388115733,update measure update measure update verify measure,0
+lv,310,id,fixed,4.0,3,2,2,0,0.01000800029828472,0.01299314401220699,verify verify measure update measure measure update,0
+lv,310,id,measure,3.25,3,0,1,0,0.010008000298285732,0.012993144012207762,measure measure measure update,0
+lv,311,id,adapt,4.0,3,0,4,0,0.001684545502853782,0.0021021724140910317,update measure update measure update measure update,0
+lv,311,id,fixed,4.0,3,2,2,0,0.0016845455028535877,0.00210217241409087,verify verify measure update measure measure update,0
+lv,311,id,measure,3.25,3,0,1,0,0.0016845455028537126,0.002102172414091018,measure measure measure update,0
+lv,312,id,adapt,4.0,2,3,3,1,0.0007959752620320393,0.000986733881526509,update measure update measure update refresh verify verify verify,1
+lv,312,id,fixed,4.0,3,2,2,0,0.0031870837517466583,0.0035607471608311487,verify verify measure update measure measure update,0
+lv,312,id,measure,3.25,3,0,1,0,0.0005659516405110976,0.0007210580480046303,measure measure measure update,0
+lv,313,id,adapt,4.0,2,3,3,1,0.0061554912852653035,0.006635440223012148,update measure update measure update refresh verify verify verify,1
+lv,313,id,fixed,4.0,3,2,2,0,0.007549741597240908,0.00920787021219133,verify verify measure update measure measure update,0
+lv,313,id,measure,3.25,3,0,1,0,0.005192652075586085,0.005675532544075983,measure measure measure update,0
+lv,314,id,adapt,4.0,1,8,2,1,0.006449798316110512,0.00842060330201538,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,314,id,fixed,4.0,3,2,2,0,0.007733899442467718,0.009670682893349143,verify verify measure update measure measure update,0
+lv,314,id,measure,3.25,3,0,1,0,0.006821608747042726,0.00817959403148365,measure measure measure update,0
+lv,315,id,adapt,4.0,2,4,2,1,0.0009927157706126621,0.0010744752196335176,update measure refresh measure update verify verify verify verify,0
+lv,315,id,fixed,4.0,3,2,2,0,0.005424107552406229,0.005628976087723205,verify verify measure update measure measure update,0
+lv,315,id,measure,3.25,3,0,1,0,0.004113495187130306,0.004373046179531354,measure measure measure update,0
+lv,316,id,adapt,4.0,3,0,2,1,0.015865838985061456,0.016596829883089276,update measure refresh measure update measure,0
+lv,316,id,fixed,4.0,3,2,2,0,0.014851288216454095,0.01894502808645792,verify verify measure update measure measure update,0
+lv,316,id,measure,3.25,3,0,1,0,0.014966740459188416,0.016124508088189205,measure measure measure update,0
+lv,317,id,adapt,4.0,2,3,3,1,0.005883658563305055,0.007338368096651825,update measure update refresh measure update verify verify verify,0
+lv,317,id,fixed,4.0,3,2,2,0,0.005142374797760314,0.005934487369736725,verify verify measure update measure measure update,0
+lv,317,id,measure,3.25,3,0,1,0,0.0050843376180380526,0.005339727383077641,measure measure measure update,0
+lv,318,id,adapt,4.0,2,3,3,1,0.008362360728842777,0.008586073186458912,update measure update measure update refresh verify verify verify,1
+lv,318,id,fixed,4.0,3,2,2,0,0.013474060495537538,0.013587170902893273,verify verify measure update measure measure update,0
+lv,318,id,measure,3.25,3,0,1,0,0.013474060495538231,0.013587170902894059,measure measure measure update,0
+lv,319,id,adapt,4.0,0,15,1,0,0.0060297216295991385,0.006648031184015484,update verify verify verify verify verify verify verify verify verify verify verify verify verify verify verify,0
+lv,319,id,fixed,4.0,3,2,2,0,0.0065240640228965835,0.007988847133189052,verify verify measure update measure measure update,0
+lv,319,id,measure,3.25,3,0,1,0,0.007797403533243916,0.008697505202063643,measure measure measure update,0
+lv,320,shift,adapt,4.0,2,2,2,2,0.014599929411902215,0.015083972831529896,update measure refresh measure update refresh verify verify,1
+lv,320,shift,fixed,4.0,3,2,2,0,0.011448893001031015,0.011909379618244308,verify verify measure update measure measure update,0
+lv,320,shift,measure,3.25,3,0,1,0,0.00870014000724826,0.009159488330732877,measure measure measure update,0
+lv,321,shift,adapt,4.0,2,1,3,2,0.006969625043229993,0.007916611367606937,update measure update refresh measure update refresh verify,1
+lv,321,shift,fixed,4.0,3,2,2,0,0.0046835927303707295,0.005084093870443035,verify verify measure update measure measure update,0
+lv,321,shift,measure,3.25,3,0,1,0,0.004102581422330755,0.004945771388256703,measure measure measure update,0
+lv,322,shift,adapt,4.0,2,2,2,2,0.00818495016762064,0.010580264003542075,update measure refresh update measure refresh verify verify,1
+lv,322,shift,fixed,4.0,3,2,2,0,0.007709095838924616,0.00788023927977909,verify verify measure update measure measure update,0
+lv,322,shift,measure,3.25,3,0,1,0,0.006494574049278116,0.008290011453190907,measure measure measure update,0
+lv,323,shift,adapt,4.0,2,1,3,2,0.006385015363621991,0.006864991056702109,update measure update refresh measure update refresh verify,1
+lv,323,shift,fixed,4.0,3,2,2,0,0.006033219291611658,0.0072978622338439976,verify verify measure update measure measure update,0
+lv,323,shift,measure,3.25,3,0,1,0,0.006033219291611686,0.007297862233843459,measure measure measure update,0
+lv,324,shift,adapt,4.0,2,1,3,2,0.0055261322101622014,0.0064723315296253935,update measure refresh update measure update refresh verify,1
+lv,324,shift,fixed,4.0,3,2,2,0,0.00856197759768768,0.010769381050433817,verify verify measure update measure measure update,0
+lv,324,shift,measure,3.25,3,0,1,0,0.01112853381406204,0.013028853542137031,measure measure measure update,0
+lv,325,shift,adapt,4.0,2,2,2,2,0.005768728700560742,0.0073466387866836,update measure refresh measure refresh update verify verify,1
+lv,325,shift,fixed,4.0,3,2,2,0,0.005890177006188758,0.0066793538148041814,verify verify measure update measure measure update,0
+lv,325,shift,measure,3.25,3,0,1,0,0.004754013455203765,0.006644557063740256,measure measure measure update,0
+lv,326,shift,adapt,4.0,2,3,1,2,0.011891105701045044,0.012640880102042404,update measure refresh measure refresh verify verify verify,1
+lv,326,shift,fixed,4.0,3,2,2,0,0.01146684734799306,0.01246987803882197,verify verify measure update measure measure update,0
+lv,326,shift,measure,3.25,3,0,1,0,0.00983112917790726,0.012043088709443872,measure measure measure update,0
+lv,327,shift,adapt,4.0,3,0,4,0,0.006488469697243964,0.0068282373078434365,update measure update measure update measure update,0
+lv,327,shift,fixed,4.0,3,2,2,0,0.006488469697244762,0.006828237307844228,verify verify measure update measure measure update,0
+lv,327,shift,measure,3.25,3,0,1,0,0.006488469697244693,0.006828237307844146,measure measure measure update,0
+lv,328,shift,adapt,4.0,2,1,3,2,0.010338746554088594,0.012696681010327771,update measure update refresh measure update refresh verify,1
+lv,328,shift,fixed,4.0,3,2,2,0,0.004018826722516215,0.004708044983447136,verify verify measure update measure measure update,0
+lv,328,shift,measure,3.25,3,0,1,0,0.005985661258472693,0.007458590375954228,measure measure measure update,0
+lv,329,shift,adapt,4.0,3,0,4,0,0.0049837696246627095,0.00616704056675834,update measure update measure update measure update,0
+lv,329,shift,fixed,4.0,3,2,2,0,0.004983769624663431,0.006167040566758945,verify verify measure update measure measure update,0
+lv,329,shift,measure,3.25,3,0,1,0,0.004983769624663098,0.006167040566758738,measure measure measure update,0
+lv,330,shift,adapt,4.0,1,10,2,0,0.004132043902105085,0.005345324318455433,update verify measure update verify verify verify verify verify verify verify verify verify,0
+lv,330,shift,fixed,4.0,3,2,2,0,0.005270988174248847,0.005705555210869077,verify verify measure update measure measure update,0
+lv,330,shift,measure,3.25,3,0,1,0,0.0052709881742486284,0.0057055552108687,measure measure measure update,0
+lv,331,shift,adapt,4.0,2,1,3,2,0.0017037330089750748,0.0019748635179664734,update measure update refresh measure refresh update verify,1
+lv,331,shift,fixed,4.0,3,2,2,0,0.003902557773198345,0.004050083914274973,verify verify measure update measure measure update,0
+lv,331,shift,measure,3.25,3,0,1,0,0.0039025577732019704,0.004050083914278684,measure measure measure update,0
+lv,332,shift,adapt,4.0,2,3,1,2,0.00403964722096963,0.004958279405057181,update measure refresh measure refresh verify verify verify,1
+lv,332,shift,fixed,4.0,3,2,2,0,0.002293361467082127,0.0028311420931320863,verify verify measure update measure measure update,0
+lv,332,shift,measure,3.25,3,0,1,0,0.0037791791177151923,0.004109190653311299,measure measure measure update,0
+lv,333,shift,adapt,4.0,2,3,1,2,0.0086572309687079,0.010781423954897838,update measure refresh measure refresh verify verify verify,1
+lv,333,shift,fixed,4.0,3,2,2,0,0.008525320936411947,0.008711954456446307,verify verify measure update measure measure update,0
+lv,333,shift,measure,3.25,3,0,1,0,0.008563782795142754,0.011255108686606364,measure measure measure update,0
+lv,334,shift,adapt,4.0,2,1,3,2,0.00803696832579321,0.009048785704559475,update measure update refresh measure refresh update verify,1
+lv,334,shift,fixed,4.0,3,2,2,0,0.008888644712141,0.00935562705480104,verify verify measure update measure measure update,0
+lv,334,shift,measure,3.25,3,0,1,0,0.008608588784336964,0.008821032738249785,measure measure measure update,0
+lv,335,shift,adapt,4.0,2,1,3,2,0.0026584237161096508,0.0036455447653059737,update measure refresh update measure refresh update verify,1
+lv,335,shift,fixed,4.0,3,2,2,0,0.004207825573625534,0.005351207939913613,verify verify measure update measure measure update,0
+lv,335,shift,measure,3.25,3,0,1,0,0.003398419037265229,0.003906616862462933,measure measure measure update,0
+lv,336,shift,adapt,4.0,2,2,2,2,0.0013543439220517206,0.0015394000649955307,update measure refresh measure refresh update verify verify,1
+lv,336,shift,fixed,4.0,3,2,2,0,0.0037929664502040633,0.004197110817319389,verify verify measure update measure measure update,0
+lv,336,shift,measure,3.25,3,0,1,0,0.0037678119138109464,0.004403131206118557,measure measure measure update,0
+lv,337,shift,adapt,4.0,2,1,3,2,0.005960424037048179,0.006595239409063654,update measure update refresh measure update refresh verify,1
+lv,337,shift,fixed,4.0,3,2,2,0,0.007023270884667553,0.007853171664885117,verify verify measure update measure measure update,0
+lv,337,shift,measure,3.25,3,0,1,0,0.0070232708846668206,0.007853171664884405,measure measure measure update,0
+lv,338,shift,adapt,4.0,2,1,3,2,0.012222045241107163,0.015332190286747729,update measure update refresh measure update refresh verify,1
+lv,338,shift,fixed,4.0,3,2,2,0,0.01049259345713938,0.011325113635152956,verify verify measure update measure measure update,0
+lv,338,shift,measure,3.25,3,0,1,0,0.007025017417520207,0.008562959181222046,measure measure measure update,0
+lv,339,shift,adapt,4.0,3,0,4,0,0.002677001791809408,0.00303959781128735,update measure update measure update measure update,0
+lv,339,shift,fixed,4.0,3,2,2,0,0.0031284046420498035,0.003688291771972917,verify verify measure update measure measure update,0
+lv,339,shift,measure,3.25,3,0,1,0,0.002677001791809519,0.0030395978112874923,measure measure measure update,0
+lv,340,shift,adapt,4.0,2,1,3,2,0.004521405005025993,0.006645415166754263,update measure refresh update measure refresh update verify,1
+lv,340,shift,fixed,4.0,3,2,2,0,0.00562262321394939,0.007726046006300934,verify verify measure update measure measure update,0
+lv,340,shift,measure,3.25,3,0,1,0,0.0051931460331261885,0.007686459423767711,measure measure measure update,0
+lv,341,shift,adapt,4.0,2,2,2,2,0.00417106813907633,0.00431966857079608,update measure refresh measure refresh update verify verify,1
+lv,341,shift,fixed,4.0,3,2,2,0,0.0017430098458732137,0.002271395094715105,verify verify measure update measure measure update,0
+lv,341,shift,measure,3.25,3,0,1,0,0.0021308920827148824,0.002496370784671333,measure measure measure update,0
+lv,342,shift,adapt,4.0,2,2,2,2,0.007316191045649192,0.008700376577431293,update measure refresh measure update refresh verify verify,1
+lv,342,shift,fixed,4.0,3,2,2,0,0.008530667300926902,0.010211046284175563,verify verify measure update measure measure update,0
+lv,342,shift,measure,3.25,3,0,1,0,0.00853066730092646,0.010211046284176666,measure measure measure update,0
+lv,343,shift,adapt,4.0,2,1,3,2,0.008924618688334152,0.009295961516730351,update measure update refresh measure update refresh verify,1
+lv,343,shift,fixed,4.0,3,2,2,0,0.006863454009980639,0.0071111700786003745,verify verify measure update measure measure update,0
+lv,343,shift,measure,3.25,3,0,1,0,0.004422328768601647,0.005477079414069538,measure measure measure update,0
+lv,344,shift,adapt,4.0,2,2,2,2,0.0029612294650754063,0.003224817648334133,update measure refresh update measure refresh verify verify,1
+lv,344,shift,fixed,4.0,3,2,2,0,0.006827238956522595,0.007310389244190805,verify verify measure update measure measure update,0
+lv,344,shift,measure,3.25,3,0,1,0,0.0020413333933006986,0.002171378215400451,measure measure measure update,0
+lv,345,shift,adapt,4.0,2,1,3,2,0.002418773241974072,0.0026888509669509056,update measure update refresh measure refresh update verify,1
+lv,345,shift,fixed,4.0,3,2,2,0,0.002094726545553184,0.0022443248799785777,verify verify measure update measure measure update,0
+lv,345,shift,measure,3.25,3,0,1,0,0.002090233979366824,0.002292077606488692,measure measure measure update,0
+lv,346,shift,adapt,4.0,2,2,2,2,0.012301222341532171,0.014551742475546704,update measure refresh measure refresh update verify verify,1
+lv,346,shift,fixed,4.0,3,2,2,0,0.006991372240723288,0.008677931087385784,verify verify measure update measure measure update,0
+lv,346,shift,measure,3.25,3,0,1,0,0.012295180508852099,0.01458426066599927,measure measure measure update,0
+lv,347,shift,adapt,4.0,2,2,2,2,0.0003112785296748334,0.0004051641371228552,measure update refresh measure refresh update verify verify,1
+lv,347,shift,fixed,4.0,3,2,2,0,0.00370417170951394,0.003879223974390826,verify verify measure update measure measure update,0
+lv,347,shift,measure,3.25,3,0,1,0,0.0035422621096806647,0.004401009025331267,measure measure measure update,0
+lv,348,shift,adapt,4.0,2,1,3,2,0.003772497024407323,0.0038383718385411733,update measure update refresh measure update refresh verify,1
+lv,348,shift,fixed,4.0,3,2,2,0,0.004041217316437737,0.004374387243573988,verify verify measure update measure measure update,0
+lv,348,shift,measure,3.25,3,0,1,0,0.0014794098789992771,0.0016003059182640603,measure measure measure update,0
+lv,349,shift,adapt,4.0,2,2,2,2,0.0025199232979877147,0.002788863088360499,update measure refresh measure update refresh verify verify,1
+lv,349,shift,fixed,4.0,3,2,2,0,0.005233500311380226,0.0052775354061294555,verify verify measure update measure measure update,0
+lv,349,shift,measure,3.25,3,0,1,0,0.0014413941876546682,0.001547444391515557,measure measure measure update,0
+lv,350,shift,adapt,4.0,2,2,2,2,0.0040987604410655035,0.005561735654454219,update measure refresh measure update refresh verify verify,1
+lv,350,shift,fixed,4.0,3,2,2,0,0.004432018142193118,0.005620529746291076,verify verify measure update measure measure update,0
+lv,350,shift,measure,3.25,3,0,1,0,0.005093756466162103,0.006711988577172218,measure measure measure update,0
+lv,351,shift,adapt,4.0,2,3,1,2,0.007090011506980468,0.008869088388097662,update measure refresh measure refresh verify verify verify,1
+lv,351,shift,fixed,4.0,3,2,2,0,0.008959591151037297,0.009347224648433567,verify verify measure update measure measure update,0
+lv,351,shift,measure,3.25,3,0,1,0,0.008100777421304741,0.00853359894652199,measure measure measure update,0
+lv,352,shift,adapt,4.0,2,1,3,2,0.0015628409107779177,0.002328776754788357,update measure update refresh measure update refresh verify,1
+lv,352,shift,fixed,4.0,3,2,2,0,0.007733138639176299,0.008381958301077295,verify verify measure update measure measure update,0
+lv,352,shift,measure,3.25,3,0,1,0,0.004455480930992623,0.0050302263805593736,measure measure measure update,0
+lv,353,shift,adapt,4.0,2,2,2,2,0.010840702983636406,0.01176587989907738,update measure update refresh measure refresh verify verify,1
+lv,353,shift,fixed,4.0,3,2,2,0,0.011346374700497378,0.011418957894523142,verify verify measure update measure measure update,0
+lv,353,shift,measure,3.25,3,0,1,0,0.01098638957272658,0.011805922174221497,measure measure measure update,0
+lv,354,shift,adapt,4.0,2,1,3,2,0.010066814247750838,0.011167029678105013,update measure update refresh measure update refresh verify,1
+lv,354,shift,fixed,4.0,3,2,2,0,0.006201568085491136,0.00679979564134914,verify verify measure update measure measure update,0
+lv,354,shift,measure,3.25,3,0,1,0,0.006315911794115399,0.006949423972030843,measure measure measure update,0
+lv,355,shift,adapt,4.0,2,5,3,0,0.008506089717549025,0.011021980470653244,update measure update verify measure update verify verify verify verify,0
+lv,355,shift,fixed,4.0,3,2,2,0,0.0063545799570024816,0.0070351859167442415,verify verify measure update measure measure update,0
+lv,355,shift,measure,3.25,3,0,1,0,0.006354579957002705,0.007035185916744473,measure measure measure update,0
+lv,356,shift,adapt,4.0,3,0,4,0,0.0012490515682521304,0.001345614161058117,update measure update measure update measure update,0
+lv,356,shift,fixed,4.0,3,2,2,0,0.0012490515682522518,0.0013456141610579714,verify verify measure update measure measure update,0
+lv,356,shift,measure,3.25,3,0,1,0,0.0012490515682522102,0.0013456141610580312,measure measure measure update,0
+lv,357,shift,adapt,4.0,2,2,2,2,0.0085579954610142,0.008926084924888392,update measure refresh measure refresh update verify verify,1
+lv,357,shift,fixed,4.0,3,2,2,0,0.004945857934506128,0.005864708005108575,verify verify measure update measure measure update,0
+lv,357,shift,measure,3.25,3,0,1,0,0.009244939835303917,0.009727130607496002,measure measure measure update,0
+lv,358,shift,adapt,4.0,2,1,3,2,0.0046471976828387634,0.004989168554984392,update measure refresh update measure refresh update verify,1
+lv,358,shift,fixed,4.0,3,2,2,0,0.002530598309548271,0.0034457871925767337,verify verify measure update measure measure update,0
+lv,358,shift,measure,3.25,3,0,1,0,0.001493547502715395,0.0021574798166433752,measure measure measure update,0
+lv,359,shift,adapt,4.0,2,2,2,2,0.01200103885852927,0.01267174990874614,update measure refresh measure update refresh verify verify,1
+lv,359,shift,fixed,4.0,3,2,2,0,0.01005743265390905,0.010778072342551945,verify verify measure update measure measure update,0
+lv,359,shift,measure,3.25,3,0,1,0,0.01041845612372844,0.01155526871562943,measure measure measure update,0
+lv,360,shift,adapt,4.0,2,2,2,2,0.0029857084754104837,0.0034579618608947646,update measure update refresh measure refresh verify verify,1
+lv,360,shift,fixed,4.0,3,2,2,0,0.0036126291445861547,0.00452277842380293,verify verify measure update measure measure update,0
+lv,360,shift,measure,3.25,3,0,1,0,0.003783367686600883,0.0038410688526460714,measure measure measure update,0
+lv,361,shift,adapt,4.0,2,2,2,2,0.005421196046951193,0.0067340431530201845,update measure refresh measure update refresh verify verify,1
+lv,361,shift,fixed,4.0,3,2,2,0,0.0031869280075287366,0.003969617746982808,verify verify measure update measure measure update,0
+lv,361,shift,measure,3.25,3,0,1,0,0.006177846692257821,0.007823664240335367,measure measure measure update,0
+lv,362,shift,adapt,4.0,2,3,1,2,0.013019722966560295,0.013189069719335757,measure refresh measure refresh update verify verify verify,1
+lv,362,shift,fixed,4.0,3,2,2,0,0.012711308828121888,0.012910022731575191,verify verify measure update measure measure update,0
+lv,362,shift,measure,3.25,3,0,1,0,0.013483570251151766,0.017410413986158106,measure measure measure update,0
+lv,363,shift,adapt,4.0,2,2,2,2,0.007843023849371808,0.008313214822642058,update measure refresh measure update refresh verify verify,1
+lv,363,shift,fixed,4.0,3,2,2,0,0.009002763041472597,0.009290696314528942,verify verify measure update measure measure update,0
+lv,363,shift,measure,3.25,3,0,1,0,0.009408609206438738,0.01095332109018239,measure measure measure update,0
+lv,364,shift,adapt,4.0,2,3,1,2,0.003451699691895892,0.003962283291518654,measure refresh measure update refresh verify verify verify,1
+lv,364,shift,fixed,4.0,3,2,2,0,0.006978870524888981,0.0077999186514660646,verify verify measure update measure measure update,0
+lv,364,shift,measure,3.25,3,0,1,0,0.011298135033946496,0.011842322734207187,measure measure measure update,0
+lv,365,shift,adapt,4.0,2,2,2,2,0.00813022810447894,0.008495303669635261,update measure refresh update measure refresh verify verify,1
+lv,365,shift,fixed,4.0,3,2,2,0,0.008440464913290993,0.00959232442513814,verify verify measure update measure measure update,0
+lv,365,shift,measure,3.25,3,0,1,0,0.008394605928492255,0.009605204885605833,measure measure measure update,0
+lv,366,shift,adapt,4.0,2,1,3,2,0.005549009962585659,0.0072887946977102155,update measure update refresh measure update refresh verify,1
+lv,366,shift,fixed,4.0,3,2,2,0,0.005973177799674842,0.008151527294782942,verify verify measure update measure measure update,0
+lv,366,shift,measure,3.25,3,0,1,0,0.003994943602926385,0.004897951137781179,measure measure measure update,0
+lv,367,shift,adapt,4.0,3,0,0,2,0.011498983905363191,0.013276149480370817,measure refresh measure refresh measure,0
+lv,367,shift,fixed,4.0,3,2,2,0,0.005800302181129424,0.006999010686949347,verify verify measure update measure measure update,0
+lv,367,shift,measure,3.25,3,0,1,0,0.002798998077651299,0.0037852888622034774,measure measure measure update,0
+lv,368,shift,adapt,4.0,1,8,2,1,0.008128259562623641,0.010770420800469426,update measure update refresh verify verify verify verify verify verify verify verify,1
+lv,368,shift,fixed,4.0,3,2,2,0,0.012246187981980728,0.01492874009289507,verify verify measure update measure measure update,0
+lv,368,shift,measure,3.25,3,0,1,0,0.010948617712019678,0.014366949472720774,measure measure measure update,0
+lv,369,shift,adapt,4.0,2,2,2,2,0.0022598877927932654,0.0027906722970888315,measure update refresh measure refresh update verify verify,1
+lv,369,shift,fixed,4.0,3,2,2,0,0.008348876464474476,0.009107669088043334,verify verify measure update measure measure update,0
+lv,369,shift,measure,3.25,3,0,1,0,0.008348876464473682,0.009107669088042588,measure measure measure update,0
+lv,370,shift,adapt,4.0,2,2,2,2,0.013748838528961764,0.016617606032757675,measure refresh update measure update refresh verify verify,1
+lv,370,shift,fixed,4.0,3,2,2,0,0.012968788390865148,0.015013090885841202,verify verify measure update measure measure update,0
+lv,370,shift,measure,3.25,3,0,1,0,0.013579307355846807,0.014278261899984731,measure measure measure update,0
+lv,371,shift,adapt,4.0,2,2,2,2,0.008607512752696164,0.008755758728029604,update measure refresh update measure refresh verify verify,1
+lv,371,shift,fixed,4.0,3,2,2,0,0.009205740907217758,0.009598289499869822,verify verify measure update measure measure update,0
+lv,371,shift,measure,3.25,3,0,1,0,0.004246171419062302,0.004736972061583191,measure measure measure update,0
+lv,372,shift,adapt,4.0,2,2,2,2,0.0036398721736960182,0.004616400281351434,update measure refresh measure update refresh verify verify,1
+lv,372,shift,fixed,4.0,3,2,2,0,0.0031829907453753414,0.003331404699068153,verify verify measure update measure measure update,0
+lv,372,shift,measure,3.25,3,0,1,0,0.003182990745374807,0.0033314046990676636,measure measure measure update,0
+lv,373,shift,adapt,4.0,2,3,3,1,0.0016172636575817788,0.0016901894775316567,update measure update measure update refresh verify verify verify,1
+lv,373,shift,fixed,4.0,3,2,2,0,0.0008212989768408875,0.0009477923658408405,verify verify measure update measure measure update,0
+lv,373,shift,measure,3.25,3,0,1,0,0.0008212989768406958,0.0009477923658405701,measure measure measure update,0
+lv,374,shift,adapt,4.0,2,1,3,2,0.005338251434910417,0.007230019662849614,update measure update refresh measure refresh update verify,1
+lv,374,shift,fixed,4.0,3,2,2,0,0.006134951740502385,0.007400443852014255,verify verify measure update measure measure update,0
+lv,374,shift,measure,3.25,3,0,1,0,0.007210568047513287,0.007765292164665867,measure measure measure update,0
+lv,375,shift,adapt,4.0,2,1,3,2,0.0027238293796622223,0.003509241147414932,update measure update refresh measure update refresh verify,1
+lv,375,shift,fixed,4.0,3,2,2,0,0.009402549673889019,0.009967953000613445,verify verify measure update measure measure update,0
+lv,375,shift,measure,3.25,3,0,1,0,0.006610525945085316,0.007185077461311866,measure measure measure update,0
+lv,376,shift,adapt,4.0,2,1,3,2,0.0031299699398900857,0.0032035885186215956,update measure update refresh measure refresh update verify,1
+lv,376,shift,fixed,4.0,3,2,2,0,0.006185312211229518,0.00660099723213441,verify verify measure update measure measure update,0
+lv,376,shift,measure,3.25,3,0,1,0,0.006219806647321545,0.007309367239575284,measure measure measure update,0
+lv,377,shift,adapt,4.0,2,2,2,2,0.002323617447505387,0.0026280265156821696,update measure refresh measure refresh update verify verify,1
+lv,377,shift,fixed,4.0,3,2,2,0,0.0018214641206037684,0.002224874576674217,verify verify measure update measure measure update,0
+lv,377,shift,measure,3.25,3,0,1,0,0.0012049536824215237,0.0013703323847591201,measure measure measure update,0
+lv,378,shift,adapt,4.0,2,3,1,2,0.017955603826951362,0.019876906150143737,update measure refresh measure refresh verify verify verify,1
+lv,378,shift,fixed,4.0,3,2,2,0,0.01862489102173222,0.020037600941778092,verify verify measure update measure measure update,0
+lv,378,shift,measure,3.25,3,0,1,0,0.018783154460182784,0.019925765139455775,measure measure measure update,0
+lv,379,shift,adapt,4.0,2,1,3,2,0.006315844074384347,0.0066504304058990354,update measure update refresh measure update refresh verify,1
+lv,379,shift,fixed,4.0,3,2,2,0,0.004830431544412999,0.005090021735305416,verify verify measure update measure measure update,0
+lv,379,shift,measure,3.25,3,0,1,0,0.004456474556143949,0.0050692763966263855,measure measure measure update,0
+lv,380,shift,adapt,4.0,2,1,3,2,0.009453186024250115,0.010185501688469862,update measure update refresh measure update refresh verify,1
+lv,380,shift,fixed,4.0,3,2,2,0,0.008702637884149805,0.008917268171788676,verify verify measure update measure measure update,0
+lv,380,shift,measure,3.25,3,0,1,0,0.007163141186885092,0.007388039200622509,measure measure measure update,0
+lv,381,shift,adapt,4.0,2,1,3,2,0.0010948435312578622,0.0013434031687572336,update measure update refresh measure refresh update verify,1
+lv,381,shift,fixed,4.0,3,2,2,0,0.0006933928334722991,0.00073083060563982,verify verify measure update measure measure update,0
+lv,381,shift,measure,3.25,3,0,1,0,0.0030012515384022238,0.0033768032558955945,measure measure measure update,0
+lv,382,shift,adapt,4.0,2,1,3,2,0.006731492242053563,0.0072733816104076435,update measure update refresh measure update refresh verify,1
+lv,382,shift,fixed,4.0,3,2,2,0,0.004346981745317021,0.00567112963496716,verify verify measure update measure measure update,0
+lv,382,shift,measure,3.25,3,0,1,0,0.004346981745317304,0.005671129634967349,measure measure measure update,0
+lv,383,shift,adapt,4.0,2,2,2,2,0.004251926443213389,0.005580936084151555,update measure refresh measure update refresh verify verify,1
+lv,383,shift,fixed,4.0,3,2,2,0,0.0037511910110778965,0.00427612389733661,verify verify measure update measure measure update,0
+lv,383,shift,measure,3.25,3,0,1,0,0.008485438732151504,0.009001920375824719,measure measure measure update,0
