@@ -1,0 +1,29 @@
+# What the numerical ceiling and the certificate measure
+
+All claims below are local. Let B be positive definite prior plus initial information, V and N orthonormal bases for weak and complementary coordinates, F the added whitened Gram matrix. The conditional criterion subtracts log det of VᵀBV from log det of Vᵀ(B+F)V. The joint-estimation criterion instead differences
+
+    L(M) = log det M − log det(NᵀMN).
+
+Block Gaussian elimination in [V,N] shows this is log determinant of the weak Schur complement. Its inverse is the weak block of the full covariance. If B is diagonal in this basis, the new cross block subtracts positive semidefinite information. Thus conditional scoring can overstate marginal precision, even with perfect slopes.
+
+## Projected error
+
+Write H=VᵀBV, X=Σ^(−1/2)JV H^(−1/2). Utility is the sum of log(1+s²) over singular values of X. The derivative 2s/(1+s²) is bounded by one on the nonnegative axis. Cauchy–Schwarz and the singular-value perturbation inequality therefore bound the absolute utility error by
+
+    sqrt(k) ||Σ^(−1/2)(Jhat−J)V H^(−1/2)||_F.
+
+This ignores perturbations orthogonal to the weak subspace. It can be smaller than the global phase 15 bound but requires an actual upper bound on projected error. For marginal utility apply the bound twice with full and nuisance spaces and add the radii.
+
+## Subspace uncertainty
+
+Align Vhat with V by an orthogonal Procrustes rotation. Write e for the resulting spectral norm distance, bounded by sqrt(2) times the sine of the largest principal angle by the principal-angle formula. Expand Vhatᵀ M Vhat − Vᵀ M V into two terms each containing one basis difference. Its norm is at most 2e ||M||. Both restrictions exceed λmin(M)I. Integrating the log determinant differential along their convex combination bounds the absolute log determinant difference by 2ke κ(M). Add these terms at B and B+F. This is conditional on common B,F. A tiny eigenvalue gap allows large rotations. A tied cutoff may have no unique weak space.
+
+## When utility improves recovery
+
+In a correctly specified linear Gaussian model with fixed actions or actions based only on observed history, posterior mean has conditional squared weak loss tr(Cw). If the weak posterior covariance is spherical, information gain g yields loss k c0 exp(−g/k) where c0 is the geometric mean initial variance. Regret r thus multiplies expected squared loss by exp(r/k) for one fixed history. More generally if condition number is at most K, each eigenvalue is at most K times its geometric mean, giving a ratio bound K exp(r/k). This does not order MAE, biased local estimates or individual realized errors. For example covariance diag(.01,1) has smaller determinant but larger trace than diag(.2,.2).
+
+## Value of adaptation
+
+For a finite action set, expected max minus max expected utility is nonnegative. Equality holds exactly if a common maximizing action exists almost surely, since the gap to a best fixed action is nonnegative and has zero mean only when zero almost surely. Under partial information H replace each score by its conditional expectation given H. Conditional Jensen bounds its ceiling by the fully informed ceiling. This is the relevant difference between a supplied center and an unknown true profile. Estimated development ceilings are optimistic from maximizing noisy averages. The independent evaluation compares to a frozen fitted fixed action, so it can overstate the benefit versus the population-best fixed design.
+
+Any policy with expected loss to the numerical ceiling below the fixed gap beats that fixed action on utility. It need not beat it after costs. Under simultaneous utility errors bounded by r_i, sorting by upper endpoints and verifying b actions leaves regret at most positive part of largest remaining upper endpoint minus best verified score. This statement follows by partitioning candidates into checked and unchecked sets. Calibration applies to one exchangeable profile and one specified candidate library. Adaptive histories outside that calibration regime require new guarantees.
