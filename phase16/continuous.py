@@ -30,10 +30,11 @@ def generate_traces():
         print(i, flush=True)
 
 
-def fit_and_test(mode, seed):
+def fit_and_test(mode, seed, band=False):
     from models import t, Model, tensor, nn
 
-    out = P / f"continuous-{mode}-{seed}.csv"
+    prefix = "band" if band else "continuous"
+    out = P / f"{prefix}-{mode}-{seed}.csv"
     if out.exists():
         return
     guard()
@@ -52,13 +53,25 @@ def fit_and_test(mode, seed):
     t.manual_seed(seed)
     m = Model(10, "secant")
 
+    if band and mode in ("scaled", "both"):
+        from band_layers import set_grid
+
+        set_grid(m)
+
     def wrap(module, args):
         z = args[0].clone()
+        block = t.floor(z[:, :, -1])
         z[:, :, -1] %= 1
+        if band and mode in ("clock", "both"):
+            z[:, :, -1] += 1 - t.exp(-block)
         return (z,)
 
     m.enc.register_forward_pre_hook(wrap)
-    f = C / f"continuous-{mode}-{seed}.pt"
+    if mode == "mixed" and band:
+        prefix = "continuous"
+    f = C / f"{prefix}-{mode}-{seed}.pt"
+    if band and mode == "mixed":
+        assert f.exists()
     if not f.exists():
         start = time.process_time()
         opt = t.optim.Adam(m.parameters(), lr=0.003)
@@ -107,6 +120,20 @@ def fit_and_test(mode, seed):
             y = (m(q, x, dt) * sd + mu).numpy().reshape(21, 5, -1)
             J = ((y[1:11] - y[11:]) / 0.002).transpose(1, 2, 0)
             r = z["J"][1:]
+            diagnostics = {}
+            if band:
+
+                def variation(v):
+                    blocks = v.reshape(5, H // 64, -1).astype(float)
+                    return np.sqrt(
+                        ((blocks - blocks.mean(axis=1, keepdims=True)) ** 2).mean()
+                    )
+
+                diagnostics = dict(
+                    floor=variation(z["y"][1:]), variation=variation(y[0])
+                )
+                if dt == 0.5 and mode in ("mixed", "scaled"):
+                    assert diagnostics["variation"] < 0.01
             rows.append(
                 dict(
                     mode=mode,
@@ -117,6 +144,7 @@ def fit_and_test(mode, seed):
                     cpu=ck["cpu"],
                     jac=np.linalg.norm(J - r) / np.linalg.norm(r),
                     **metrics(z["y"][1:], y[0], dt, True),
+                    **diagnostics,
                 )
             )
     write(out, rows)

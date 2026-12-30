@@ -2,6 +2,8 @@
 
 A GRU [accelerated short synthetic traces](phase13/breakeven.csv) in a [CPU benchmark](phase13/speed.py), but [NEURON refinement](phase13/inverse.py) was crucial for [accurate parameter fitting](phase13/inference.csv).
 
+[Phase 16 · Does feedback help?](phase16/README.md) · [Paired estimates](phase16/feedback_vs_frozen.csv) · [Experiment](phase16/feedback.py)
+
 [Experimental design across four systems](phase15/STUDY.md) · [Paired results](phase15/paired.csv) · [Analysis](phase15/report.py)
 
 | Result | Scope | Evidence |

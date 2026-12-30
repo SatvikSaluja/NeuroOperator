@@ -4,6 +4,10 @@
 
 This is an exploratory extension. The central distinction is between the value of knowing a local sensitivity matrix, the value of an acquisition policy, and the value of a better inverse solver. See the [prospective decisions](PLAN.md) and [bounds](theory.md).
 
+![Paired recovery and held-out mouse sweep comparisons](decisions.png)
+
+[Figure script](decision_figure.py) · [Profile means](feedback_means.csv) · [Feedback contrasts](feedback_vs_frozen.csv) · [Donor contrasts](mouse_diff.csv)
+
 ## What the comparisons establish
 
 The [numerical score experiment](ceiling.py) compared the best per-profile protocol at a supplied center against the best mean protocol on 64 independent development profiles. The first 128 in-range test draws per system gave the following differences for the 128-protocol library. Intervals resample test profiles with the fixed choice held fixed. They omit development-selection variability.
@@ -40,6 +44,8 @@ The [matched sensitivity analysis](factor.py) reused archived fitting errors and
 
 At 1,024 ms the [clock ablation](horizon.py) lowered the three-seed RMSE from 333.20 to 17.64 mV by wrapping time, yet centered relative error remained 1.010 and both spike F1 scores were zero. The same four profiles were reused from Phase 15. See [wrapped seed 11](horizon-wrap-11.csv), [29](horizon-wrap-29.csv), [67](horizon-wrap-67.csv) and [native 11](horizon-native-11.csv), [29](horizon-native-29.csv), [67](horizon-native-67.csv). Concatenated training labels encode a reset and grid interpolation adds no new solver information.
 
+Using [continuous native-grid training](continuous.py) instead of concatenation, the [mixed-horizon arm](continuous.csv) reduced 256 ms RMSE from 30.91 to 16.03 mV relative to its matched 64 ms control. Centered relative error went from 1.490 to 0.867, yet mixed-horizon spike F1 was zero at both tolerances. At 1,024 ms all three arms had zero F1 and relative error above one. Each arm uses three seeds and 128 training profiles. These controls reuse the same four evaluation profiles, so the results are exploratory. They cannot be pooled with the larger original training set.
+
 ## Outside data and negative controls
 
 In [the Allen mouse replay](mouse.py), 63 of [64 distinct reserved donors](sources.json) had sufficient long-square sweeps. Training used the prior mouse panel. The [independent check](evidence.py) verified donor separation and disjoint acquisition and scoring sweeps. The [response-weighted policy](mouse_diff.csv) increased neural predictor RMSE by 0.383 mV versus fixed selection (paired donor 95% interval 0.125 to 0.654). Covariance-only selection differed by +0.086 mV (−0.214 to 0.394). All five training fits reached the [iteration cap](mouse_warnings.txt). These are exploratory comparisons of short windows.
@@ -57,6 +63,12 @@ Spike F1 excludes both-silent windows. The passive baseline has lower voltage er
 The reduced [DAD policy](dad.py) failed its [gate](gate.csv). On [shared source-location draws](reference_check.py), DAD scored 3.812 nats, the optimized static policy 4.482, random 3.912 and the published JADAI checkpoint 4.784 at eight measurements. See [paired contrasts](reference_pairs.csv) and [all training seeds](matched_reference.csv). Seed 67 scored 2.198 for DAD. Its largest action norm was 23.68. We retained it and skipped Step-DAD. The checkpoint comparison lacks training-cost parity and concerns a different system.
 
 The [correction log](CORRECTIONS.md) explains earlier limitations. An [archive comparison](interval_audit.py) found [no changed point estimates](interval_audit.csv) across 6,394 rows, with 5,178 changed bootstrap intervals. Verification now includes mean-order and random-order baselines. At four checks in the in-range HH flat projected setting, [upper-bound ordering tied mean ordering](ordering-hh.csv) and reduced mean regret by 3.45 against random order. [Paired verification audit](audit16.py).
+
+## A tighter bound did not save simulator calls
+
+The [projected bound](theory.md) uses a nonlinear upper bound on changes in log determinant. In the [separate fixed-order replay](certificate.py), all policies scored the **mean Jacobian**. The original verifier averaged scores from separate Jacobians, so comparisons stay within each experiment.
+
+Across the 128 [in-range HH profiles](cert_means-hh.csv), the mean upper bound on regret after eight checks fell from 2,571.38 for the global linear bound to 860.74 for the projected linear bound and 10.76 for the projected asinh bound. Mean realized regret remained 2.08. All three performed all eight checks. Direct utility calibration gave an even smaller mean bound of 8.01, but its simultaneous coverage fell from 92.2% in range to 60.9% on 64 shifted profiles. The corresponding projected asinh coverages were 100% and 90.6%. These empirical fractions confer no guarantee under shift. [Paired contrasts](cert_diff-hh.csv) · [Heat](cert_means-heat.csv) · [Lotka–Volterra](cert_means-lv.csv)
 
 ## Reproduction and pending work
 

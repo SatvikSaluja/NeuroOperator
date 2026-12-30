@@ -125,6 +125,8 @@ def counts():
         "masked_diff",
         "reserve_diff",
         "closed_diff",
+        "band_diff",
+        "cert_diff-*",
         "mouse_diff",
         "reference_pairs",
         "gate",

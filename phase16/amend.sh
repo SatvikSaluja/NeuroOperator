@@ -18,9 +18,11 @@ for j in $(seq 1 6000);do
  if [[ ! -s phase16/reserve_diff.csv ]];then start_once reserve16 phase16/reserve.sh;fi
  if [[ ! -s phase16/continuous.csv ]];then start_once continuous16 phase16/continuous.sh;fi
  if [[ -s phase16/ceiling-hnn.csv && -s phase16/masked_diff.csv && -s phase16/continuous.csv && ! -s phase16/closed_diff.csv ]];then start_once closed16 phase16/closed.sh;fi
+ if [[ -s phase16/continuous.csv && ! -s phase16/band_diff.csv ]];then start_once band16 phase16/band.sh;fi
+ if [[ ! -s phase16/cert_diff-hh.csv || ( -s phase16/ceiling-hnn.csv && ! -s phase16/cert_diff-hnn.csv ) ]];then start_once cert16 phase16/cert.sh;fi
  if [[ ! -s phase16/masked_diff.csv ]];then start_once masked16 phase16/masked.sh;fi
  if [[ ! -s phase16/verify-hh.csv ]] || ! grep -q ',mean,' phase16/verify-hh.csv;then start_once correct16 phase16/correct.sh;fi
  if [[ -s phase16/feedback_vs_fixed.csv && ! -s phase16/feedback_audit.csv ]];then "$ML" phase16/audit16.py;fi
- if [[ -s phase16/closed_diff.csv && -s phase16/reserve_diff.csv && -s phase16/continuous.csv && -s phase16/crossfit-hnn.csv && -s phase16/verify-hnn.csv && -s phase16/paired-hnn.csv && -s phase16/masked_diff.csv && -s phase16/mouse_diff.csv && -s phase16/feedback_audit.csv ]];then "$ML" phase16/audit16.py;exit;fi
+ if [[ -s phase16/band_diff.csv && -s phase16/cert_diff-hnn.csv && -s phase16/closed_diff.csv && -s phase16/reserve_diff.csv && -s phase16/continuous.csv && -s phase16/crossfit-hnn.csv && -s phase16/verify-hnn.csv && -s phase16/paired-hnn.csv && -s phase16/masked_diff.csv && -s phase16/mouse_diff.csv && -s phase16/feedback_audit.csv ]];then "$ML" phase16/audit16.py;exit;fi
  sleep 90
 done
