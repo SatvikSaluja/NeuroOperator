@@ -1,0 +1,12 @@
+file,rows,changed_noninterval_rows,changed_intervals
+ceiling-heat.csv,18,0,0
+ceiling-hh.csv,18,0,18
+ceiling-lv.csv,18,0,18
+budgetdiff-heat.csv,12,0,8
+budgetdiff-hh.csv,12,0,9
+budgetdiff-lv.csv,12,0,8
+paired-heat.csv,1980,0,972
+paired-hh.csv,1980,0,1980
+paired-lv.csv,1980,0,1920
+hh-diff.csv,196,0,140
+hh-selection.csv,168,0,105
