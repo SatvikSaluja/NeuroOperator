@@ -6,6 +6,7 @@ for i in 3 5; do
  case "$1" in
  pilot) tar czf - phase15/{hnn.py,dell.sh,cache/input}|$cmd "$host" "cd neuro-i$i; tar xzf -; PILOT=1 PART=$p DELL_POWER=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=\$PWD/.local env/bin/python phase15/hnn.py";;
  start) $cmd "$host" "cd neuro-i$i; systemd-run --user --collect --unit=jac15 --working-directory=\$PWD -p Nice=8 -p MemoryMax=1800M -p RuntimeMaxSec=360000 bash phase15/dell.sh $p";;
- pull) mkdir -p phase15/cache/jac; rsync -az --ignore-existing --include='*.npz' --exclude='*' -e "$cmd" "$host:neuro-i$i/phase15/cache/jac/" phase15/cache/jac/;;
+ pull) mkdir -p phase15/cache/jac; rsync -az --ignore-existing --include='*.npz' --exclude='*' -e "$cmd" "$host:neuro-i$i/phase15/cache/jac/" phase15/cache/jac/ || rc=1;;
  esac
 done
+exit ${rc:-0}
