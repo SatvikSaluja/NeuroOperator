@@ -22,3 +22,7 @@ run policies15 8-11 1600M phase15/policies.sh
 run train15 12-15 5300M phase15/train.sh
 run predict15 8-11 2100M phase15/predict.sh
 run finalize15 8-11 2100M phase15/finalize.sh
+if [[ ! -e phase15/cache/stress1015.npz ]] && ! systemctl --user is-active --quiet stress15;then
+  systemd-run --user --collect --unit=stress15 --working-directory="$PWD" -p Nice=16 -p MemoryMax=700M -p RuntimeMaxSec=7200 taskset -c 8-11 "$SIM" phase15/stress.py
+fi
+run optimizer15 8-11 1750M phase15/controls.sh
