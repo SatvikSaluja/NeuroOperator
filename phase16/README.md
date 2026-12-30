@@ -46,6 +46,19 @@ At 1,024 ms the [clock ablation](horizon.py) lowered the three-seed RMSE from 33
 
 Using [continuous native-grid training](continuous.py) instead of concatenation, the [mixed-horizon arm](continuous.csv) reduced 256 ms RMSE from 30.91 to 16.03 mV relative to its matched 64 ms control. Centered relative error went from 1.490 to 0.867, yet mixed-horizon spike F1 was zero at both tolerances. At 1,024 ms all three arms had zero F1 and relative error above one. Each arm uses three seeds and 128 training profiles. These controls reuse the same four evaluation profiles, so the results are exploratory. They cannot be pooled with the larger original training set.
 
+### Why a periodic input can hide state
+
+For a repeating drive, a repeating clock and circular Fourier layers force identical output blocks. The [periodic prediction lower bound](theory.md) was 15.29 mV at 256 ms. This is a target-only diagnostic for the repeated-input architecture. We [locked two controls](BAND_PLAN.md) after observing failure. [Frequency rescaling](band_layers.py) keeps the highest represented physical frequency constant. The [clock change](continuous.py) tags later blocks with a bounded offset. Results use the same three seeds and four reused profiles.
+
+| [At 256 ms](band.csv) | RMSE mV | Centered relative error | F1 ±1 / ±0.5 ms | Relative Jacobian error |
+|---|---:|---:|---:|---:|
+| Wrapped clock | 16.03 | 0.867 | 0 / 0 | 0.999 |
+| Rescaled frequencies only | 17.67 | 0.939 | 0.054 / 0.006 | 1.000 |
+| Elapsed block cue only | 10.68 | 0.588 | 0.330 / 0.296 | 0.996 |
+| Both changes | 10.59 | 0.591 | 0.605 / 0.577 | 0.993 |
+
+At 1,024 ms, both changes reduced RMSE from 17.72 to 14.60 mV, with centered relative error 0.864 and F1 0.248 / 0.239. The Jacobian error was 1.000. The waveform improved but the response to parameter perturbations remained unreliable. [All paired differences](band_diff.csv) average seeds within profile and bootstrap the four profiles. [Analysis script](band.py). These narrow intervals cannot quantify generalization across cell types.
+
 ## Outside data and negative controls
 
 In [the Allen mouse replay](mouse.py), 63 of [64 distinct reserved donors](sources.json) had sufficient long-square sweeps. Training used the prior mouse panel. The [independent check](evidence.py) verified donor separation and disjoint acquisition and scoring sweeps. The [response-weighted policy](mouse_diff.csv) increased neural predictor RMSE by 0.383 mV versus fixed selection (paired donor 95% interval 0.125 to 0.654). Covariance-only selection differed by +0.086 mV (−0.214 to 0.394). All five training fits reached the [iteration cap](mouse_warnings.txt). These are exploratory comparisons of short windows.

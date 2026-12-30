@@ -35,3 +35,13 @@ For nonnegative s and h, the increase log(1+(s+h)²) − log(1+s²) is maximized
     |Δutility| ≤ 2 k asinh(e / (2 √k)) ≤ √k e.
 
 This is deterministic when the error bound is deterministic. When e is a split-conformal quantile of the maximum over protocols, the guarantee is marginal over an exchangeable test profile, conditional on frozen predictor training. It is not a simultaneous guarantee over test profiles. A global radius changes certificate size but cannot change which protocol ranks first. The numerical checks below test usefulness of the bound, not originality of the inequality.
+
+## An architectural lower bound on repeated stimuli
+
+Let a trace consist of B blocks of length L, the drive and clock being identical across blocks. Parameters are broadcast. A cyclic shift by L samples leaves the input unchanged. A pointwise linear layer, pointwise nonlinearity and a Fourier multiplier all commute with this shift. Their composition must therefore have identical output blocks. This uses the absence of positional inputs beyond the repeated clock, block-dependent padding, and hidden states that carry across blocks.
+
+For target blocks y_b and any repeated output v, the squared error equals
+
+    Σ_b ||y_b − mean(y)||² + B ||v − mean(y)||².
+
+The cross term vanishes by centering across blocks. The first term divided by the number of samples and square-rooted is the smallest possible RMSE under exact repetition. This is a diagnostic using reference traces. It is unavailable at inference. A time cue that distinguishes blocks removes the symmetry. It does not reconstruct hidden membrane state. A separate effect comes from using the same spectral indices at different durations. With indices 0 through 11 and total duration H ms, the highest retained frequency is 11/H cycles per ms. At H = 1024 the nonzero fundamental of the repeated drive is index 16. The spectral branch omits it, while the pointwise bypass can still transmit the drive. Changing the bandwidth alone preserves shift equivariance.
