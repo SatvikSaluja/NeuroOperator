@@ -1,0 +1,3 @@
+# Cross-machine numerical consistency check
+
+Use only the first assigned development profile of each host (0, 4 and 12), independent of outputs. On the Lenovo replay four input indices (0, 1, 32, 129) at the center, truth and all 20 finite-difference perturbations. Require max absolute differences at most 1e-5 mV on center and truth traces and 1e-2 mV per normalized coordinate on the central Jacobian. Record discrepancies individually. Failures require investigation before pooling the HNN panel. This bounded 264-trace engineering check does not establish portability for other models, hardware or cohorts. Single thread, 15 minutes maximum, atomic per-profile checkpoints, no changes to workers or the source panel.
