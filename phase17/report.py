@@ -25,7 +25,9 @@ def describe(d):
 
 
 def report(n):
-    g = pd.concat([pd.read_csv(C / f"pilot-{i}.csv") for i in range(n)])
+    g = pd.concat(
+        [pd.read_csv(C / f"pilot-{i}.csv") for i in range(n)], ignore_index=True
+    )
     assert (
         len(g) == 98 * n
         and not g.duplicated(["i", "noise", "method", "lam", "stage"]).any()
@@ -57,6 +59,12 @@ def report(n):
     first["method"] = arm[arm != g.method]
     z = pd.concat([g[g.selected == 1], first])
     ids = ["noise", "method", "lam"]
+    # The selected iterate still costs every proposal, including rejected steps.
+    for col in ["fit_calls", "cpu", "wall"]:
+        total = g.groupby(["i", "noise", "method", "lam"])[col].transform("max")
+        z.loc[z.method.isin(["legacy", "bounded"]), col] = total.loc[
+            z.index[z.method.isin(["legacy", "bounded"])]
+        ].to_numpy()
     table = z.groupby(ids)[cols].mean().reset_index()
     table["eligible"] = False
     table["frontier"] = False
