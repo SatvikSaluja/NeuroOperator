@@ -20,3 +20,7 @@ Use `bash phase16/status.sh remote` for live worker and checkpoint counts, `bash
 ## Checking committed results without the cluster
 
 Run `bash phase16/verify_archive.sh` from Git with Python 3, NumPy and pandas installed. Set PYTHON to an absolute interpreter path for a virtual environment. This extracts only the tracked Phase 16 directory into a temporary directory. It independently recomputes paired intervals and checks recorded decisions. It does not repeat simulation, recover unsaved raw traces, or verify Allen network provenance. Optional studies are checked only when their complete comparison tables are present. Use `python3 phase16/decision_figure.py` with matplotlib to render the figure.
+
+## Verification snapshot
+
+The clean archive check passed at commit `403cd3b` for the HH feedback, reserve, mouse, three certificate tables, continuous and frequency controls, and the completed 416-checkpoint masked factorial. A [cross-host replay](portability.py) matched all [36 comparisons](portability.csv) on the three predefined development profiles. This checks a small sample of voltages and central derivatives. It does not establish portability for every profile. The larger HNN panel was still collecting when these checks ran. The [closed-loop task](hnn_feedback.py) starts only after the complete 384-profile library and local dependencies. Its [test fixture](test_hnn_feedback.py) uses synthetic linear arrays, not held-out neuron responses.
