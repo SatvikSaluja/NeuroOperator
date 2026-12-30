@@ -1,0 +1,5 @@
+system,study,metric,adapted_minus_frozen,lo,hi
+hnn,id,mae,0.0,0.0,0.0
+hnn,id,regret,0.0,0.0,0.0
+hnn,shift,mae,0.0,0.0,0.0
+hnn,shift,regret,0.0,0.0,0.0

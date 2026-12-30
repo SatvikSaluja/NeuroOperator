@@ -1,0 +1,4 @@
+i3
+{"completed": 323, "before": {"seconds": 900, "files": 156, "traces": 31980, "steps_per_second": 140530}, "after": {"seconds": 530, "files": 94, "traces": 18370, "steps_per_second": 177297}}
+i5
+{"completed": 269, "before": {"seconds": 900, "files": 140, "traces": 28300, "steps_per_second": 109468}, "after": {"seconds": 531, "files": 68, "traces": 15440, "steps_per_second": 148631}}
