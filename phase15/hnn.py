@@ -21,6 +21,9 @@ for loc in ['truth','default','hybrid','cma','abc']:
     if loc not in z or (loc=='default' and i>=2):continue
     target=out/f'{d}-{i}-{loc}-{dt}-{h}.npz'
     queue.append((target,d,i,z,loc,dt,h))
+if os.getenv("TAIL"):
+    queue=[r for r in queue if r[4]=="cma" and ((r[1] in (10,20) and r[5:]==(.0125,.001)) or (r[1]==30 and r[5:]==(.025,.0001)))]
+    queue=sorted(queue,key=lambda r:{20:0,10:1,30:2}[r[1]])[int(os.getenv("TAIL"))-1::2]
 if os.getenv('CHECK_HOST'):
     queue=[r for r in queue if r[1]==20 and r[2]==slot and r[3:] and r[4:] == ('truth',.025,.001)]
     assert len(queue)==1

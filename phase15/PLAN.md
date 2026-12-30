@@ -31,3 +31,6 @@ Both Dells on external power, 8 logical CPUs each and over 3 GiB available per h
 
 ### 15:21 UTC resource reuse
 All forecast training, predictions and reference generation completed. Reuse CPUs 8–15 on the Lenovo for the middle of each remaining slot, last 24 hybrid and first 24 CMA recovered Jacobians. Only after replaying one true profile per Dell locally with waveform and Jacobian tolerances 1e-5 mV and 1e-6 absolute respectively. Send back only immutable completed files for the correct slot on the private network, never overwrite completed remote files. Existing Dell workers can skip these, including after interrupted transfers. Separate mixed-host throughput from the 4/8-worker comparison. No changes to scientific settings or Phase 14.
+
+### 15:57 UTC tail allocation
+After the i3 finished its 876 files, lend eight slots to the i5. Compute still-missing odd-profile CMA Jacobians from the center of its remaining queue under identical settings. Bound the helper to 48 files and sync only completed archives. Baseline counts remain 1,752 unique files. Any duplicate computation is excluded from the scientific sample.
