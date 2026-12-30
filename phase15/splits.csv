@@ -1,0 +1,13 @@
+system,split,n,centers,truth,overlap
+lv,cal,16,16,16,0
+lv,id,24,24,24,0
+lv,shift,16,10,16,0
+heat,cal,16,16,16,0
+heat,id,24,24,24,0
+heat,shift,16,8,16,0
+hh,cal,16,16,16,0
+hh,id,24,24,24,0
+hh,shift,16,8,16,0
+hnn,cal,16,16,16,0
+hnn,id,24,24,24,0
+hnn,shift,16,16,16,0

@@ -18,6 +18,7 @@ for sys in lv heat hh hnn;do
 done
 "$ML" phase15/controls.py stress
 "$ML" phase15/report.py
+"$ML" phase15/provenance.py
 "$ML" phase15/test.py
 if [[ "${1:-}" == legacy ]];then
  "$SIM" phase15/inputs.py
