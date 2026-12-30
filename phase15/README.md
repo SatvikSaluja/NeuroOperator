@@ -28,3 +28,11 @@ The [DAD paper](https://proceedings.mlr.press/v139/foster21a.html) motivates the
 * [Weak subspace tables](weak/) from [the analyzer](weak.py) use ratios of pooled squared norms and profile resampling. Do not read a spectral split across a tie as unique. Physical coefficient scaling mixes units. The Gaussian null matches coordinate second moments, including bias. A fresh regional ridge fit is a separate estimator from the archived optimizers.
 * [Allen sweep provenance](sources.json), [individual outcomes](allen.csv), [paired comparisons](allen_diff.csv) and [selector](allen.py). Only the initial and selected signals enter acquisition. Offline processing checks sweep validity and uses the prestimulus baseline of each target. Both-silent spike comparisons are undefined. Random-arm paired spike deltas require defined scores at every seed. Archived exclusions are metadata based and cannot rule out unrecorded aliases.
 * [Model training](models.py), [predicted Jacobians](predict.py), [decision replay](evaluate.py), [statistics](report.py), [policy training](policy.py), [online refinement](adapt.py), [inverse controls](controls.py). Confidence intervals are descriptive with many comparisons. Simulated profiles are not independent cell templates.
+
+## Exploratory results on December 30
+
+[Six models across four systems](seed_means.csv) • [architecture rankings](ranking.csv) • [ensemble uncertainty](ensemble.csv) • [acquisitions](decisions.csv) • [paired differences](paired.csv) • [raw profile-level scores](raw/) • [failure detection](risk.csv) • [OOD classification](ood.csv) • [stress tests](stress_diff.csv).
+
+![Forecast versus decision error](decisions.png)
+
+See [the manuscript](STUDY.md) for interpretation. All comparisons are exploratory. The 600-update budget is deliberately common. It does not establish the best attainable performance of any architecture.
