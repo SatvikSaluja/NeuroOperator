@@ -15,7 +15,12 @@ feedback_vs_fixed.csv,256
 feedback_vs_frozen.csv,256
 hh-diff.csv,196
 hh-selection.csv,168
+masked_diff.csv,156
 reserve_diff.csv,27
+band_diff.csv,144
+cert_diff-heat.csv,96
+cert_diff-hh.csv,96
+cert_diff-lv.csv,96
 mouse_diff.csv,288
 reference_pairs.csv,3
 gate.csv,1

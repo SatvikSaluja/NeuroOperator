@@ -1,0 +1,7 @@
+metric,contrasts,negative,positive,upper_below_zero,lower_above_zero,interval_includes_zero
+f1_0.5,26,0,26,0,20,6
+f1_1,26,0,25,0,17,9
+fraction,26,0,26,0,19,7
+mae,26,26,0,12,0,14
+rel,26,26,0,26,0,0
+rmse,26,26,0,24,0,2

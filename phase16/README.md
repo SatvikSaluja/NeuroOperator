@@ -40,7 +40,19 @@ The [joint budget prototype](budget.py) uses simulated relative costs and expect
 
 After an [action-log audit](action_audit.py) found spending after the final update, we [locked a reserve rule](RESERVE_PLAN.md) on a separate set of 128 HH profiles. [The replay](reserve.py) first reproduced all 384 original in-range policy paths and their error metrics. [Reserving budget](reserve_means.csv) lowered mean simulated cost from 3.984 to 3.502 units. The [MAE change](reserve_diff.csv) was −0.00058 [−0.00181, +0.00015], with 106 ties, 14 improvements and 8 losses. The fixed schedule still had lower MAE by 0.01170 [0.00334, 0.02131]. These are local linear updates on a separate cohort. Costs exclude the real cost of initial and acquired numerical derivatives. No wall-clock advantage follows.
 
-The [matched sensitivity analysis](factor.py) reused archived fitting errors and observations at the same profiles. In [20 dimensions](factor.csv) the hybrid placed 99.28% of squared error in the weak half, versus 40.58% for clipped local ridge on those same observations. This removes the profile change from that particular contrast. Nonlinear historical optimizers are only compared under their original noiseless settings. Shuffled subsets use tangent simulations at 30-D reference profiles and cannot identify the causal effect of adding a biological compartment.
+The [matched sensitivity analysis](factor.py) reused archived fitting errors and observations at the same profiles. In [20 dimensions](factor.csv) the hybrid placed 99.28% of squared error in the weak half, versus 40.58% for clipped local ridge on those same observations. This removes the profile change from that particular contrast. Nonlinear historical optimizers are only compared under their original noiseless settings. The original shuffled subsets used tangent simulations at 30-D reference profiles. The following [locked follow-up](FACTORIAL_PLAN.md) used actual HNN trajectories.
+
+### Nonlinear fits can improve while the remaining error concentrates
+
+The [subset experiment](masked.py) compared the initial clipped ridge estimate with the best of four proposals using Broyden updates. Only the two fitting currents determined the choice. Three held-out currents scored the fit. The same 32 profiles contributed to each condition. Noise and parameter masks were paired. The weak eigenspace here is computed at the default, whereas the original 99.28% used sensitivities at truth and a different optimizer. These are different estimands.
+
+| [Original parameter order, noiseless](masked_diff.csv) | Held-out RMSE mV, initial → refined | Centered relative error | Weak-half share | Gain MAE |
+|---|---:|---:|---:|---:|
+| 10 gains | 5.54 → 3.87 | 0.163 → 0.112 | 58.6% → 69.3% | 0.115 → 0.105 |
+| 20 gains | 6.60 → 4.72 | 0.198 → 0.138 | 40.0% → 48.2% | 0.129 → 0.125 |
+| 30 gains | 9.40 → 6.11 | 0.292 → 0.176 | 29.4% → 47.8% | 0.138 → 0.129 |
+
+Across [26 related comparisons per endpoint](masked_counts.csv), every mean voltage RMSE and gain MAE decreased while every weak-half share increased. A larger fraction can coexist with lower total error. Paired intervals excluded zero for 24 RMSE changes and 12 MAE changes. At 30 gains in the noiseless arm the RMSE change was −3.29 mV [−4.81, −1.93], with spike F1 rising from 0.885 to 0.947 at ±1 ms and 0.772 to 0.931 at ±0.5 ms. [All trials](masked.csv) · [Contrast counts](factor_summary.py). The extra solver calls and repeated profiles preclude claims of equal-cost superiority or 26 independent replications.
 
 At 1,024 ms the [clock ablation](horizon.py) lowered the three-seed RMSE from 333.20 to 17.64 mV by wrapping time, yet centered relative error remained 1.010 and both spike F1 scores were zero. The same four profiles were reused from Phase 15. See [wrapped seed 11](horizon-wrap-11.csv), [29](horizon-wrap-29.csv), [67](horizon-wrap-67.csv) and [native 11](horizon-native-11.csv), [29](horizon-native-29.csv), [67](horizon-native-67.csv). Concatenated training labels encode a reset and grid interpolation adds no new solver information.
 
