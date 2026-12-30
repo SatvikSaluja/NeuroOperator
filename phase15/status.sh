@@ -2,7 +2,7 @@
 set -e
 cd "$(dirname "$0")"/..
 date -u
-for unit in adapt data train policydata policies optimizer predict finalize collect stress allen;do
+for unit in middle adapt data train policydata policies optimizer predict finalize collect stress allen;do
  echo "$unit $(systemctl --user is-active "${unit}15" || true)"
 done
 for pat in '*.pt' '*.policy' 'pred-*.npz' 'hnn-train[0-9]*.npz' 'hnn-*-*-*.npz' 'policy-hnn-*.npz' 'jac/*.npz' 'opt-*.csv' 'stress*.npz';do

@@ -1,0 +1,11 @@
+check,n,max_diff
+default_RMS_fit_0.001,20,0.0
+default_RMS_all_0.001,20,0.0
+default_RMS_fit_0.0001,20,0.0
+default_RMS_all_0.0001,20,0.0
+truth_voltage_10,32,6.796341267545358e-12
+hybrid_voltage_10,12,0.0
+truth_voltage_20,32,1.8265389201133075e-11
+hybrid_voltage_20,14,1.0722089882619912e-11
+truth_voltage_30,32,1.8395951428828994e-11
+hybrid_voltage_30,12,7.702283255639486e-12
