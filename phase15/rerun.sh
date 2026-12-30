@@ -14,6 +14,7 @@ for sys in lv heat hh hnn;do
   "$ML" phase15/predict.py "$sys"
   "$ML" phase15/evaluate.py "$sys"
   "$ML" phase15/controls.py "$sys"
+  "$ML" phase15/adapt.py "$sys"
 done
 "$ML" phase15/controls.py stress
 "$ML" phase15/report.py

@@ -26,3 +26,4 @@ if [[ ! -e phase15/cache/stress1015.npz ]] && ! systemctl --user is-active --qui
   systemd-run --user --collect --unit=stress15 --working-directory="$PWD" -p Nice=16 -p MemoryMax=700M -p RuntimeMaxSec=7200 taskset -c 8-11 "$SIM" phase15/stress.py
 fi
 run optimizer15 8-11 1750M phase15/controls.sh
+run adapt15 8-11 1500M phase15/adapt.sh
