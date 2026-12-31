@@ -44,5 +44,6 @@ bash phase18/mechanism.sh
 bash phase18/long.sh
 bash phase18/range.sh
 "$ML" phase18/aggregate.py
+"$ML" phase18/cohorts.py
 "$ML" phase18/verify.py --cache
 "$ML" phase18/figure.py
