@@ -9,10 +9,11 @@ def raw(folder,r):
  i=r['cell'];out=C/f"full{i}.json"
  if out.exists():return json.load(open(out))
  path=(C/'fresh' if folder=='fresh' else Path(folder)/'cache')/f'{i}.nwb'
+ if not path.exists():path=C/'archive'/path.name
  with path.open('rb') as g:assert hashlib.file_digest(g,'sha256').hexdigest()==r['sha256']
  f=h5py.File(path,'r')
  assert int(field(f,'general/aibs_specimen_id'))==i
- old=None if folder=='fresh' else np.load(path.with_name(f'allen{i}.npz'))
+ old=None if folder=='fresh' or not path.with_name(f'allen{i}.npz').exists() else np.load(path.with_name(f'allen{i}.npz'))
  rows=[];traces={};steps={}
  for k,u in f['stimulus/presentation'].items():
     if field(u,'aibs_stimulus_name')!='Long Square':continue
@@ -83,4 +84,4 @@ if __name__=='__main__':
             qc.append(a)
     assert len(set(r['donor'] for r in manifest))==len(manifest)==76
     for name,frame in [('donor_manifest',manifest),('biological_qc',qc),('sweep_quality',allrows),('excluded_recordings',[r for r in allrows if r['excluded']])]:write(P/(name+'.csv'),frame)
-    (P/'QC_PASS').write_text('76 archived files validated\n')
+    (C/'QC_PASS').write_text('76 archived files validated\n')

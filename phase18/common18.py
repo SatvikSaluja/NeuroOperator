@@ -20,7 +20,7 @@ def panel():
     for r in json.load(open(folder+'/sources.json')):
         yield folder,r
 def cells(group='phase16'):
- assert (P/'QC_PASS').exists()
+ assert (C/'QC_PASS').exists()
  source=((group,v) for v in json.load(open(P/f'{group}_sources.json'))) if group in ['fresh','historical','shift'] else panel()
  for folder,r in source:
     if folder!=group or not r['eligible']:continue

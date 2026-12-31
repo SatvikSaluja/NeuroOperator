@@ -7,8 +7,10 @@ if group=='historical':
     for row in json.load(open(P/'human_audit.json'))['historical']:
         meta=dict(row,cell=int(row['cell']),stratum=row['group'])
         dest=C/'fresh'/f"{meta['cell']}.nwb"
-        if not dest.exists():dest.symlink_to((Path('phase9/cache')/dest.name).resolve())
-        assert dest.samefile(Path('phase9/cache')/dest.name)
+        old=Path('phase9/cache')/dest.name
+        if not old.exists():old=C/'archive'/dest.name
+        if not dest.exists():dest.symlink_to(old.resolve())
+        assert dest.samefile(old)
         dest.with_suffix('.json').write_text(json.dumps(meta))
         target.append(meta)
 else:target=json.load(open(P/('panel.json' if group=='fresh' else 'shift_panel.json')))
