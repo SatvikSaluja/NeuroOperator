@@ -29,7 +29,7 @@ def raw(folder,r):
         factors=tuple(float(a['data'].attrs['conversion']) for a in [u,v])
         assert list(f['general/generated_by'][()])==[b'pipeline',b'IVSCC',b'version',b'1.0']
         row.update(pipeline='IVSCC 1.0',current_factor=factors[0],voltage_factor=factors[1])
-        assert (row['current_unit'],row['voltage_unit'])==('Amps','Volts') and factors in [(1.,1.),(1e-12,.001)] and all(float(a['data'].attrs.get('offset',0))==0 for a in [u,v])
+        assert (row['current_unit'],row['voltage_unit'])+factors in [('Amps','Volts',1.,1.),('Amps','Volts',1e-12,.001),('A','V',1.,1.)] and all(float(a['data'].attrs.get('offset',0))==0 for a in [u,v])
         _,prev,amp,_,rate,t=window(u,v,'Long Square',False)
         y=v['data'][:].astype(float)*1000
         x=u['data'][:].astype(float)*1e12
