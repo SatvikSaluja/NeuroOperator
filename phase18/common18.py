@@ -21,7 +21,8 @@ def panel():
         yield folder,r
 def cells(group='phase16'):
  assert (P/'QC_PASS').exists()
- for folder,r in panel():
+ source=(('fresh',v) for v in json.load(open(P/'fresh_sources.json'))) if group=='fresh' else panel()
+ for folder,r in source:
     if folder!=group or not r['eligible']:continue
     guard()
     with np.load(C/f"cell{r['cell']}.npz") as z:yield r,dict(z)

@@ -8,11 +8,11 @@ def raw(folder,r):
  guard()
  i=r['cell'];out=C/f"full{i}.json"
  if out.exists():return json.load(open(out))
- path=Path(folder)/'cache'/f'{i}.nwb'
+ path=(C/'fresh' if folder=='fresh' else Path(folder)/'cache')/f'{i}.nwb'
  with path.open('rb') as g:assert hashlib.file_digest(g,'sha256').hexdigest()==r['sha256']
  f=h5py.File(path,'r')
  assert int(field(f,'general/aibs_specimen_id'))==i
- old=np.load(path.with_name(f'allen{i}.npz'))
+ old=None if folder=='fresh' else np.load(path.with_name(f'allen{i}.npz'))
  rows=[];traces={};steps={}
  for k,u in f['stimulus/presentation'].items():
     if field(u,'aibs_stimulus_name')!='Long Square':continue
@@ -51,9 +51,9 @@ def raw(folder,r):
         if row['count']!=row['native_count']:flags.append('count_mismatch')
         if selected:
             j=r['order'].index(k)
-            np.testing.assert_allclose(old['y'][j],trace[:128],rtol=0,atol=1e-5)
+            if old is not None:np.testing.assert_allclose(old['y'][j],trace[:128],rtol=0,atol=1e-5)
             np.testing.assert_allclose(prev,trace[:128],rtol=0,atol=1e-5)
-            assert abs(amp/1000-old['a'][j])<1e-8
+            if old is not None:assert abs(amp/1000-old['a'][j])<1e-8
             traces[k]=trace;steps[k]=amp/1000
     except (ValueError,IndexError) as e:
         if selected:raise
