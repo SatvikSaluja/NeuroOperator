@@ -1,0 +1,8 @@
+replicate 17 eligible
+scores 442 rows match
+paired 16 rows match
+native 170 rows match
+summary 13 rows match
+risk 5 rows match
+uq 10 rows match
+secondary 57 rows match
