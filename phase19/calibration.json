@@ -1,0 +1,40 @@
+{
+  "rc": {
+    "constant_full": 84.97873987581198,
+    "constant_sub": 19.692377023627735,
+    "count": 2.0,
+    "occurrence": 1.0
+  },
+  "multi": {
+    "constant_full": 87.11377819379172,
+    "constant_sub": 11.476449251174927,
+    "scaled_full": 63.90392553804587,
+    "scaled_sub": 7.175028441732046,
+    "count": 1.3779609203338623,
+    "occurrence": 0.8928326368331909
+  },
+  "mse": {
+    "constant_full": 81.36498817801476,
+    "constant_sub": 11.41947582364083,
+    "scaled_full": 66.74979989358519,
+    "scaled_sub": 6.71481620315074,
+    "count": 2.0,
+    "occurrence": 1.0
+  },
+  "gauss": {
+    "constant_full": 86.87816596031189,
+    "constant_sub": 12.751175781091053,
+    "scaled_full": 11.799277437975269,
+    "scaled_sub": 1.1869325985292312,
+    "count": 1.3823907375335693,
+    "occurrence": 0.8920226693153381
+  },
+  "mixture": {
+    "constant_full": 86.1570495069027,
+    "constant_sub": 12.169485290845238,
+    "scaled_full": 10.981949591473438,
+    "scaled_sub": 1.1556796643042901,
+    "count": 1.422709882259369,
+    "occurrence": 0.8808725476264954
+  }
+}
