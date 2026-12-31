@@ -1,4 +1,17 @@
 from preprocessing_validation import *
+group=sys.argv[1] if len(sys.argv)>1 else 'fresh'
+assert group in ['fresh','shift','historical']
+if group=='historical':
+    target=[]
+    (C/'fresh').mkdir(exist_ok=True)
+    for row in json.load(open(P/'human_audit.json'))['historical']:
+        meta=dict(row,cell=int(row['cell']),stratum=row['group'])
+        dest=C/'fresh'/f"{meta['cell']}.nwb"
+        if not dest.exists():dest.symlink_to((Path('phase9/cache')/dest.name).resolve())
+        assert dest.samefile(Path('phase9/cache')/dest.name)
+        dest.with_suffix('.json').write_text(json.dumps(meta))
+        target.append(meta)
+else:target=json.load(open(P/('panel.json' if group=='fresh' else 'shift_panel.json')))
 def inspect(r):
  i=r['cell'];path=C/'fresh'/f'{i}.nwb';key=path.with_suffix('.json')
  if not key.exists():return dict(**r,eligible=False,error='download missing',order=[])
@@ -15,7 +28,7 @@ def inspect(r):
  info.update(order=sorted(seq,key=lambda k:hashlib.sha256(f'{i}:{k}'.encode()).digest()),eligible=len(seq)>=7)
  return info
 rows=[];manifest=[];qc=[]
-for r in json.load(open(P/'panel.json')):
+for r in target:
  guard()
  dest=C/f"info{r['cell']}.json"
  if dest.exists():s=json.loads(dest.read_text())
@@ -32,9 +45,10 @@ for r in json.load(open(P/'panel.json')):
     v=[x[k] for x in records if k in x];q[k]=np.mean(v) if v else np.nan
  qc.append(q)
 for k in ['cell','donor']:
- ids={r[k] for r in manifest};assert len(ids)==100 and not ids&{r[k] for _,r in panel()}
-for name,g in [('sweep_quality',rows),('excluded_recordings',[x for x in rows if x['excluded']]),('qc',qc)]:write(P/f'fresh_{name}.csv',g)
-f=P/'fresh_sources.json'
+ ids={r[k] for r in manifest};assert len(ids)==len(target) and not ids&{r[k] for _,r in panel()}
+ if group!='fresh':assert not ids&{r[k] for r in json.load(open(P/'panel.json'))}
+for name,g in [('sweep_quality',rows),('excluded_recordings',[x for x in rows if x['excluded']]),('qc',qc)]:write(P/f'{group}_{name}.csv',g)
+f=P/f'{group}_sources.json'
 if f.exists():assert json.loads(f.read_text())==manifest
 else:f.write_text(json.dumps(manifest,indent=2))
 print('eligible',sum(s['eligible'] for s in manifest),'missing',sum('error' in s for s in manifest))

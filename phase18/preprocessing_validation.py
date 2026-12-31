@@ -20,7 +20,7 @@ def raw(folder,r):
     loc=field(f,el+'/location')
     flags=[]
     layer=re.search(r'layer\s*([0-9/]+)',loc.lower())
-    if layer and layer[1]!='5':flags.append('layer_conflict')
+    if layer and layer[1]!=str(r.get('layer',r.get('stratum','5').split('_')[0])):flags.append('layer_conflict')
     selected=k in r['order']
     use=selected and r['eligible']
     why='' if use else 'ineligible_cell' if selected else 'outside_positive_panel'

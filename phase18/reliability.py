@@ -27,8 +27,10 @@ if sys.argv[1]=='lock':
     if lock.exists():np.testing.assert_allclose(list(q.values()),list(json.load(open(lock)).values()),atol=1e-5)
     else:lock.write_text(json.dumps(q,indent=2))
 else:
-    q=json.load(open(lock));a=table('fresh')
-    a.to_csv(P/'risk.csv',index=False)
+    group=sys.argv[2] if len(sys.argv)>2 else 'fresh'
+    prefix='' if group=='fresh' else group+'_'
+    q=json.load(open(lock));a=table(group)
+    a.to_csv(P/f'{prefix}risk.csv',index=False)
     coverage=[];detection=[]
     for label,b in [('all',a),('silent',a[a.spiking==0]),('spiking',a[a.spiking==1])]:
         for k in modes:
@@ -39,4 +41,4 @@ else:
             for i in range(1,11):
                 keep=b.nsmallest(int(np.ceil(len(b)*i/10)),k,keep='all')
                 detection.append(dict(group=label,score=k,failures=bad.sum(),n=len(b),auc=roc_auc_score(bad,b[k]) if bad.nunique()>1 else np.nan,ap=average_precision_score(bad,b[k]) if bad.any() else np.nan,worst_decile=b.rmse.nlargest(int(np.ceil(len(b)/10))).mean(),target=i/10,retained=len(keep),risk=keep.rmse.mean()))
-    write(P/'coverage.csv',coverage);write(P/'detection.csv',detection)
+    write(P/f'{prefix}coverage.csv',coverage);write(P/f'{prefix}detection.csv',detection)
