@@ -105,3 +105,20 @@ assert load("interior").f1.eq(1).all()
 print(
     "Decoder replay, acquisition times, past-only triples, memory and online scores verified"
 )
+
+cross = load("cross_trials")
+assert not cross.duplicated(["mode", "donor", "sweep", "seed", "policy"]).any()
+assert cross.groupby(["mode", "donor", "sweep", "seed"]).size().eq(8).all()
+g = load("cross")
+for r in g[(g.seed == "mean") & (g.part == "all")].itertuples():
+    m = cross[
+        (cross.scope == r.scope)
+        & (cross["mode"] == r.mode)
+        & (cross.seed == r.seed)
+        & (cross.policy == r.policy)
+    ]
+    close(r.pooled2, 2 * m.tp2.sum() / (m.n.sum() + m.k.sum()))
+    if r.policy in ["NNG", "FFW"]:
+        method = "split" if r.policy == "NNG" else "full"
+        close(r.pooled2, summary.loc[(r.scope, r.mode, method), "event_pooled2"])
+print("All eight combinations present, ensemble scores and online endpoints verified")

@@ -1,5 +1,7 @@
 # Phase 20 · How accurately must a spike be placed?
 
+**[Follow-up audit and improvements](FOLLOWUP.md)** separate count from timing and evaluate a decoder on 882 chronological forecasts. The earlier results below use unordered fitting sweeps. The shape comparison also changes the insertion rule. Use the follow-up for the matched control.
+
 At 50 kHz, shifting recorded human spike residuals by **1 ms** gave perfect timing F1 at ±1 ms but increased mean squared error by **49.94 mV² [31.50, 69.56]** versus omitting them. This is a diagnostic on historical data. All comparisons are exploratory. [Locks](PLAN.md) · [Native measurements](native_summary.csv) · [Code](native.py)
 
 ![Timing cost on two historical panels](timing.png)
