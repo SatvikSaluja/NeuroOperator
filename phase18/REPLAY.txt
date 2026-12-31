@@ -1,0 +1,5 @@
+fresh 97 donors 194 held-out sweeps, disjoint IDs
+historical 9 donors 18 held-out sweeps, disjoint IDs
+Acquisition split, primary interval and model completeness passed
+Reconstructed all 194 control trajectories and gated scores
+6984 rows from saved weights match within absolute tolerance 1e-6
