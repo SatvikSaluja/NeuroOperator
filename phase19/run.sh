@@ -31,5 +31,6 @@ bash phase19/download.sh
 for scope in replicate external;do "$ML" phase19/human.py "$scope";done
 "$ML" phase19/secondary.py evaluation replicate external
 "$ML" phase19/seeds.py evaluation replicate external
+"$ML" phase19/ledger.py
 "$ML" phase19/verify.py
 "$ML" phase19/figure.py

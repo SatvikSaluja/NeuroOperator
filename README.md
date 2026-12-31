@@ -2,6 +2,8 @@
 
 A GRU [accelerated short synthetic traces](phase13/breakeven.csv) in a [CPU benchmark](phase13/speed.py), but [NEURON refinement](phase13/inverse.py) was crucial for [accurate parameter fitting](phase13/inference.csv).
 
+[Phase 19 · Why averaging loses spikes](phase19/README.md) · [Native-rate controls](phase19/rate.py) showed that [aligning repeated spikes restored crossings but increased voltage error](phase19/rate_summary.csv). The [frozen human test](phase19/human.py) also found [higher error when predicted spikes were inserted](phase19/replicate_paired.csv).
+
 [Phase 18 · Biological validation](phase18/README.md) · On 97 independent mouse donors, the [gated surrogate](phase18/neural.py) reduced [64 ms voltage RMSE from 5.256 to 4.794 mV](phase18/neural_fresh_summary.csv) but [missed all 81 spiking sweeps at 2 kHz](phase18/neural_fresh_scores.csv). A [native-rate check](phase18/native.py) found [82 spiking sweeps, all missed](phase18/native_summary.csv). [Scoring](phase18/scoring.py) · [Verification](phase18/verify.py)
 
 [Phase 16 · Does feedback help?](phase16/README.md) · [Paired estimates](phase16/feedback_vs_frozen.csv) · [Experiment](phase16/feedback.py)
