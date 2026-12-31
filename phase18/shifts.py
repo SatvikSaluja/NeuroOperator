@@ -1,6 +1,6 @@
 from pathlib import Path
 # Load phase 18 alias expansion without running its enrollment loop.
-exec(Path('phase18/selection.py').read_text().split('out = []')[0])
+from selection import seen, norm, ids, load, r, json
 def expand(block):
     while True:
         n=len(block)

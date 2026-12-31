@@ -41,21 +41,25 @@ while len(seen) != n:
     for a in r:
         if ids(a) & seen:
             seen.update(ids(a))
-out = []
-for a in r:
-    if len(out) == 100:
-        break
-    if (
-        a["donor__species"] == "Mus musculus"
-        and a["structure__layer"] == "5"
-        and a["donor__id"]
-        and a["erwkf__id"]
-        and a["tag__dendrite_type"] == "spiny"
-        and not ids(a) & seen
-    ):
-        out.append(
-            dict(cell=a["specimen__id"], donor=a["donor__id"], file=a["erwkf__id"])
-        )
-        seen.update(ids(a))
-print(len(out))
-json.dump(out, open("phase18/panel.json", "w"), indent=2)
+if __name__ == "__main__":
+    out = []
+    for a in r:
+        if len(out) == 100:
+            break
+        if (
+            a["donor__species"] == "Mus musculus"
+            and a["structure__layer"] == "5"
+            and a["donor__id"]
+            and a["erwkf__id"]
+            and a["tag__dendrite_type"] == "spiny"
+            and not ids(a) & seen
+        ):
+            out.append(
+                dict(cell=a["specimen__id"], donor=a["donor__id"], file=a["erwkf__id"])
+            )
+            seen.update(ids(a))
+    print(len(out))
+    if Path("phase18/panel.json").exists():
+        assert load("phase18/panel.json")==out
+    else:
+        json.dump(out, open("phase18/panel.json","w"),indent=2)
