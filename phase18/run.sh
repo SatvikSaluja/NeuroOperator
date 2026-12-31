@@ -38,6 +38,8 @@ for name in hh optimize;do "$ML" "phase18/$name.py";done
 for group in fresh shift historical;do "$SIM" phase18/fresh.py "$group";done
 bash phase18/confirm.sh
 for group in historical shift;do bash phase18/transfer.sh "$group";done
+"$SIM" phase18/native.py collect
+"$ML" phase18/native.py summarize
 for name in events conductance acquire diagnostics precision;do "$ML" "phase18/$name.py";done
 "$ML" phase18/diagnostics.py shift
 bash phase18/mechanism.sh
