@@ -28,6 +28,9 @@ def inspect(r):
  info.update(order=sorted(seq,key=lambda k:hashlib.sha256(f'{i}:{k}'.encode()).digest()),eligible=len(seq)>=7)
  return info
 rows=[];manifest=[];qc=[]
+if group=='shift':
+    # Allow validation of cached donors while the remaining downloads are pending.
+    target.sort(key=lambda s:not (C/'fresh'/f"{s['cell']}.json").exists())
 for r in target:
  guard()
  dest=C/f"info{r['cell']}.json"
@@ -44,6 +47,7 @@ for r in target:
  for k in ['rest','variance','amplitude_pA','response','native_count','missing']:
     v=[x[k] for x in records if k in x];q[k]=np.mean(v) if v else np.nan
  qc.append(q)
+if group=='shift' and '--partial' in sys.argv:raise SystemExit(0)
 for k in ['cell','donor']:
  ids={r[k] for r in manifest};assert len(ids)==len(target) and not ids&{r[k] for _,r in panel()}
  if group!='fresh':assert not ids&{r[k] for r in json.load(open(P/'panel.json'))}
