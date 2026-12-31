@@ -13,7 +13,7 @@ def extract(y):
  return out
 def run(family):
  rows=[]
- for r,z in cells():
+ for r,z in cells('fresh' if family=='check' else 'phase16'):
     d=r['donor'];dest=C/f'{family}-feature{d}.csv'
     if not dest.exists():
         a,y=z['a'],z['y']
