@@ -38,7 +38,9 @@ def score(family):
                 if name in ['double','fitted'] and family=='passive':
                     for end in {128:[512,2048],256:[1024],512:[2048],1024:[2016]}.get(h,[]):
                         record(h,end,'future')
-                    if h==2016:record(2016,y.shape[1],'recovery')
+                    if h==2016:
+                        record(2016,y.shape[1],'recovery')
+                        record(0,y.shape[1],'full')
     write(out,rows)
  g=pd.concat([pd.read_csv(C/f"{family}-score{r['donor']}.csv") for r,z in cells()],ignore_index=True)
  if family=='passive':

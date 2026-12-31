@@ -6,7 +6,7 @@ def txt(v):return v.decode() if isinstance(v,bytes) else str(v)
 def field(obj,key):return txt(obj[key][()]) if key in obj else ''
 def raw(folder,r):
  guard()
- i=r['cell'];out=C/f"audit{i}.json"
+ i=r['cell'];out=C/f"full{i}.json"
  if out.exists():return json.load(open(out))
  path=Path(folder)/'cache'/f'{i}.nwb'
  with path.open('rb') as g:assert hashlib.file_digest(g,'sha256').hexdigest()==r['sha256']
@@ -45,7 +45,7 @@ def raw(folder,r):
             ids=np.flatnonzero(tail==val)
             if len(ids)>=rate//1000 and np.any(ids[rate//1000-1:]-ids[:len(ids)-rate//1000+1]==rate//1000-1):flags.append('flat_extreme');break
         if abs(float(v['aibs_stimulus_amplitude_pa'][()])-amp)>.01:flags.append('amplitude_metadata')
-        bins=t+np.rint(np.arange(-15,2017)*rate/2000).astype(int)-1
+        bins=t+np.rint(np.arange(-15,int((len(y)-t)*2000/rate)+1)*rate/2000).astype(int)-1
         trace=y[bins[bins<len(y)]]
         row.update(native_count=len(spikes(y[t-1:end])),count=len(spikes(trace[15:2016])),sample_shift_ms=-1000/rate)
         if row['count']!=row['native_count']:flags.append('count_mismatch')
@@ -61,7 +61,7 @@ def raw(folder,r):
     row.update(flags='|'.join(flags),excluded=why)
     rows.append(row)
  if r['eligible']:
-    n=min(map(len,traces.values()));assert n>=2016
+    n=min(map(len,traces.values()));assert n>=2048
     save(C/f'cell{i}.npz',a=[steps[k] for k in r['order']],y=np.stack([traces[k][:n] for k in r['order']]))
  f.close()
  tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(rows,default=lambda a:a.item()));tmp.replace(out)
