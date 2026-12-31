@@ -1,0 +1,19 @@
+source,comparator,contrasts,all_sweeps
+active_summary.csv,fitted RC,24,8
+conduct_summary.csv,fitted RC,12,4
+events_summary.csv,fitted RC,6,2
+hh_summary.csv,fitted RC,9,3
+neural_fresh_summary.csv,fitted RC,105,35
+neural_historical_summary.csv,fitted RC,105,35
+neural_phase16_summary.csv,fitted RC,105,35
+neural_shift_summary.csv,fitted RC,105,35
+opt_summary.csv,fitted RC,12,4
+overlay_fresh_summary.csv,fitted RC,6,2
+overlay_historical_summary.csv,fitted RC,6,2
+overlay_phase16_summary.csv,fitted RC,6,2
+overlay_shift_summary.csv,fitted RC,6,2
+passive_summary.csv,fitted RC,170,57
+acquisition_summary.csv,random,56,56
+acquisition_summary.csv,fixed,56,56
+paired_historical.csv,fitted RC by stratum,12,12
+paired_shift.csv,fitted RC by stratum,12,12
