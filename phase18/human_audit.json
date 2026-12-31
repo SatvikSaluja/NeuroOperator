@@ -1,0 +1,96 @@
+{
+  "available": 42,
+  "unexposed": 0,
+  "historical": [
+    {
+      "group": "human5",
+      "donor": 487505044,
+      "cell": "488701127",
+      "layer": "5",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/616978650",
+      "sha256": "26afaad442368ebe6778a2beb8957e758cd6c39698142bd2d904cd0b9a560242",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 541755848,
+      "cell": "542086000",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987482",
+      "sha256": "3615517be9f17535cc3f51d8a7d42e194242e5057bb40cfeb48ef137f8ce6c68",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human5",
+      "donor": 545106104,
+      "cell": "545152345",
+      "layer": "5",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987534",
+      "sha256": "d653a549f02d39c12f573a38c0446880f5102c18c6d5133a63ecb98d3a41044a",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 545510854,
+      "cell": "545608578",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/743068257",
+      "sha256": "e5874eba64e1ca215de29cc95101fce094afea89c5f865289a3649788bb39b0c",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 557958365,
+      "cell": "558159992",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987874",
+      "sha256": "2c9f595db9d9e0363d9ede2ca7be95c14faaa087221e5577b80eeb30b8105005",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human5",
+      "donor": 561414332,
+      "cell": "561437013",
+      "layer": "5",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807038",
+      "sha256": "1d366822bbd3d9368b875a2e686e51c22123f344ff7abe1ff57f377affe61cf9",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 569008241,
+      "cell": "569095789",
+      "layer": "2",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/616987883",
+      "sha256": "8cc8ffefbc7017ffd87ebe297c6d1bc2d6cf83cb2099605f52e7973757e0ab8b",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 587641390,
+      "cell": "587762000",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/668460088",
+      "sha256": "0435a8a7affb15e967caa5cee5aff1a03c5a5ff6855517dc86e7693b8573a9ad",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 614077275,
+      "cell": "614230805",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/668339463",
+      "sha256": "0564e8b9d53016e7023d2bdf4518824ab7f9778f45ac9a22de60fdaf78a37b2c",
+      "date": "2026-12-23"
+    },
+    {
+      "group": "human23",
+      "donor": 616736004,
+      "cell": "616837506",
+      "layer": "3",
+      "url": "https://api.brain-map.org/api/v2/well_known_file_download/742807057",
+      "sha256": "f48c5d8a52eabfa9c8ef9ee64e528c96535abddec17533e6a4df00b1f603216e",
+      "date": "2026-12-23"
+    }
+  ]
+}

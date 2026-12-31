@@ -1,0 +1,482 @@
+[
+  {
+    "cell": 322500634,
+    "donor": 320827627,
+    "file": 491199387,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 322520586,
+    "donor": 320827654,
+    "file": 491200190,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 323523338,
+    "donor": 320827591,
+    "file": 491202803,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 324256803,
+    "donor": 322489513,
+    "file": 496894962,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 324466628,
+    "donor": 322489543,
+    "file": 491199737,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 326737743,
+    "donor": 324234521,
+    "file": 664826677,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 327648537,
+    "donor": 325632885,
+    "file": 491198782,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 327997484,
+    "donor": 325632898,
+    "file": 664732337,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 328015342,
+    "donor": 325632911,
+    "file": 491199825,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 328535908,
+    "donor": 325632924,
+    "file": 491199315,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 328876201,
+    "donor": 325632950,
+    "file": 491199404,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 329224678,
+    "donor": 325632963,
+    "file": 491199912,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 330080937,
+    "donor": 329549804,
+    "file": 487096962,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 333785935,
+    "donor": 329549843,
+    "file": 487096970,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 336676216,
+    "donor": 329549830,
+    "file": 491200098,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 396274594,
+    "donor": 385579778,
+    "file": 491200105,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 396608557,
+    "donor": 385580004,
+    "file": 491200199,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 396652279,
+    "donor": 385580131,
+    "file": 491200262,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 396939115,
+    "donor": 385562205,
+    "file": 491202552,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 397129612,
+    "donor": 385562219,
+    "file": 487096840,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 441000782,
+    "donor": 397332016,
+    "file": 664827690,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 442627661,
+    "donor": 397332081,
+    "file": 491197968,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 464198958,
+    "donor": 312883165,
+    "file": 491202203,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 464290292,
+    "donor": 312883093,
+    "file": 664887319,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 464326210,
+    "donor": 313401520,
+    "file": 487096825,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 464368713,
+    "donor": 314059218,
+    "file": 496895235,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 466114829,
+    "donor": 319194354,
+    "file": 496895288,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 466271455,
+    "donor": 418778049,
+    "file": 491202794,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 467782778,
+    "donor": 339692153,
+    "file": 496894935,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 469801569,
+    "donor": 320827543,
+    "file": 491200161,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 470062597,
+    "donor": 418778339,
+    "file": 491200314,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 470581375,
+    "donor": 469953410,
+    "file": 496573391,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 471077857,
+    "donor": 469953330,
+    "file": 491200330,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 471088062,
+    "donor": 469953343,
+    "file": 491200275,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 472517038,
+    "donor": 469953452,
+    "file": 488716775,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 473011949,
+    "donor": 469953478,
+    "file": 496281345,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 473543792,
+    "donor": 469953426,
+    "file": 501270533,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 475047891,
+    "donor": 473879705,
+    "file": 491202388,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 475202388,
+    "donor": 473879701,
+    "file": 491202348,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 475517090,
+    "donor": 475196494,
+    "file": 491202260,
+    "stratum": "5_aspiny"
+  },
+  {
+    "cell": 476086391,
+    "donor": 475849736,
+    "file": 491199677,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 476178907,
+    "donor": 475849752,
+    "file": 566094866,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 477127614,
+    "donor": 476803126,
+    "file": 496605204,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 480643417,
+    "donor": 480151894,
+    "file": 488746684,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 480798873,
+    "donor": 480151906,
+    "file": 487097129,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 482905575,
+    "donor": 481097270,
+    "file": 491316289,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 483027960,
+    "donor": 481097262,
+    "file": 496158338,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 484509440,
+    "donor": 480773229,
+    "file": 496605841,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 485468180,
+    "donor": 485248926,
+    "file": 496160583,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 485570372,
+    "donor": 485250243,
+    "file": 496603766,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 485887209,
+    "donor": 485250096,
+    "file": 496604047,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 486175203,
+    "donor": 485955748,
+    "file": 496606045,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 486262299,
+    "donor": 485955780,
+    "file": 545781538,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 486510127,
+    "donor": 486243664,
+    "file": 496604312,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 486753754,
+    "donor": 486471250,
+    "file": 495567162,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 486776965,
+    "donor": 486471255,
+    "file": 496604687,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 489751692,
+    "donor": 488675924,
+    "file": 496351136,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 489753277,
+    "donor": 488675904,
+    "file": 496453566,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 489888847,
+    "donor": 488675912,
+    "file": 496602750,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 489923501,
+    "donor": 488675936,
+    "file": 497262693,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 490376252,
+    "donor": 489768921,
+    "file": 496602984,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 500955426,
+    "donor": 500829890,
+    "file": 515377176,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 501022658,
+    "donor": 500829918,
+    "file": 515384084,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 502100978,
+    "donor": 501715360,
+    "file": 659447364,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 502269786,
+    "donor": 501894834,
+    "file": 515386573,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 502359001,
+    "donor": 502077354,
+    "file": 515359222,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 505500191,
+    "donor": 503875446,
+    "file": 659441573,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 510946335,
+    "donor": 508419036,
+    "file": 664730505,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 513510227,
+    "donor": 510023681,
+    "file": 563216440,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 513579447,
+    "donor": 510023677,
+    "file": 657593173,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 514530024,
+    "donor": 514080967,
+    "file": 567445654,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 516916566,
+    "donor": 515761790,
+    "file": 567445704,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 517319635,
+    "donor": 515761822,
+    "file": 562384541,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 517752298,
+    "donor": 517104661,
+    "file": 567469833,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 517753911,
+    "donor": 517101914,
+    "file": 562316982,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 517974394,
+    "donor": 517104665,
+    "file": 659446244,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 521399472,
+    "donor": 520635748,
+    "file": 566093938,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 521409057,
+    "donor": 520635764,
+    "file": 544781930,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 521958756,
+    "donor": 520635760,
+    "file": 566093929,
+    "stratum": "2/3_spiny"
+  },
+  {
+    "cell": 567431416,
+    "donor": 566665375,
+    "file": 659441679,
+    "stratum": "2/3_spiny"
+  }
+]

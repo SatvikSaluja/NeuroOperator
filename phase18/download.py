@@ -1,6 +1,6 @@
 from common18 import *
 import subprocess,hashlib,datetime,shutil
-for row in json.load(open(P/'panel.json'))[int(sys.argv[1])::2]:
+for row in json.load(open(P/os.getenv('PANEL18','panel.json')))[int(sys.argv[1])::2]:
  guard()
  assert shutil.disk_usage(C).free>80000000000
  folder=C/'fresh';folder.mkdir(exist_ok=True)
