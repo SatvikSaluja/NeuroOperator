@@ -124,3 +124,36 @@ for z in read("acquisition").itertuples():
 print("Acquisition split, primary interval and model completeness passed")
 if "--cache" in sys.argv:
     print("Reconstructed all 194 control trajectories and gated scores")
+
+# Independent checks for new and historical recordings and native event timing.
+register = read("cohorts")
+assert set(register.donor) == seen and set(register.cell) == specimens
+assert len(register) == 266 and register.eligible.sum() == 259
+assert register.sha256.str.fullmatch("[0-9a-f]{64}").all()
+assert register.sha256.is_unique
+q = read("enrollment")
+assert q.sweeps.sum() == 6269 and q.included.sum() == 4554
+native = read("native_events")
+assert not native.duplicated(["donor", "sweep"]).any()
+for cohort in groups:
+    a = native[native.cohort == cohort]
+    required = {
+        (d, s)
+        for d in register.query("cohort==@cohort and eligible").donor
+        for s in order[d][-2:]
+    }
+    assert set(zip(a.donor, a.sweep)) == required
+    for rec in a.itertuples():
+        for label, k in [("native", "times"), ("sampled", "binned")]:
+            times = np.array(json.loads(getattr(rec, k)))
+            assert len(times) == getattr(rec, label)
+            assert ((0 < times) & (times <= 63.5)).all() and (np.diff(times) > 0).all()
+    scores = read("neural_" + cohort + "_scores").query("model=='gated'")
+    both = a.merge(scores, on=["donor", "sweep"], validate="1:1")
+    assert (both["count"] == both.sampled).all()
+    if cohort == "fresh":
+        assert (both.native > 0).sum() == 82
+        assert ((both.native > 0) & (both.pred == 0)).sum() == 82
+print(
+    "Verified specimen, donor and file uniqueness, all scoring windows and native crossing counts"
+)

@@ -3,3 +3,10 @@ historical 9 donors 18 held-out sweeps, disjoint IDs
 Acquisition split, primary interval and model completeness passed
 Reconstructed all 194 control trajectories and gated scores
 6984 rows from saved weights match within absolute tolerance 1e-6
+
+Full cached driver verification
+Isolated git archive of 567d95b with historical recording files, fit caches, per-cell predictions, simulator perturbations and weights.
+bash phase18/run.sh replay exited 0 in 183.327 seconds on CPU affinity 8–11.
+The five additional cohort and native-rate CSVs from the later follow-up were separately generated in that archive. Extended verification passed.
+110 byte-identical CSVs, 107 rewritten and 3 unchanged HNN fit-grid logs.
+This checks resumption and scoring. It does not demonstrate cold-start retraining or fresh downloads.
