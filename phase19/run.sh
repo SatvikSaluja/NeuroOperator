@@ -25,6 +25,7 @@ for k in repeat budget align; do "$ML" "phase19/$k.py";done
 "$ML" phase19/rate.py summarize
 bash phase19/train.sh
 "$ML" phase19/test19.py
+"$ML" phase19/repeat_model.py
 bash phase19/windows.sh
 "$ML" phase19/uncertain.py
 bash phase19/download.sh

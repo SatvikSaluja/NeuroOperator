@@ -53,6 +53,7 @@ for f, k in [("averaging_summary", 5), ("alignment_summary", 8), ("rate_summary"
     )
 for f in [
     "repeat_summary",
+    "repeat_model_summary",
     "regions_summary",
     "components_summary",
     "windows_summary",

@@ -16,6 +16,7 @@ averaging_summary.csv,8,20,metric versus reference,paired rows
 alignment_summary.csv,18,96,metric versus reference,paired rows
 rate_summary.csv,32,192,metric versus reference,paired rows
 repeat_summary.csv,175,175,"descriptive cells across strata, arms, grids or windows",descriptive
+repeat_model_summary.csv,210,210,"descriptive cells across strata, arms, grids or windows",descriptive
 regions_summary.csv,40,40,"descriptive cells across strata, arms, grids or windows",descriptive
 components_summary.csv,5,5,"descriptive cells across strata, arms, grids or windows",descriptive
 windows_summary.csv,144,144,"descriptive cells across strata, arms, grids or windows",descriptive

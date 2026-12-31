@@ -25,6 +25,29 @@ Perhaps silent trials simply diluted the mean. We therefore also restricted the 
 
 Alignment raised RMSE by 1.33 mV [1.03, 1.64] and timing F1 by .404 [.323, .488]. Alignment restores a threshold crossing by construction. Its timing relative to the withheld trial is still uncertain. Timing variation alone was sufficient for substantial spike suppression. This does not prove a learned model computes the exact conditional mean or rule out poor conditioning. The [2 kHz analysis](alignment_summary.csv) and [native-rate analysis](rate_summary.csv) differ because downsampling lost spikes. See [alignment](align.py), [native controls](rate.py) and [group flow](rate_groups.csv).
 
+### Do the trained models behave like a trial average?
+
+This [exploratory follow-up](PLAN.md) used frozen weights. We excluded every training and calibration donor, including the diversity arm. Of 103 remaining mouse donors, 93 had repeats after setting aside the first three sweeps for fitting. These included 42/46 L5 spiny, 17/19 L5 aspiny and 34/38 L2/3 spiny donors. We tested **201 current groups with 613 sweeps**. Each group contributes equally within donor, then donors contribute equally. This repeat subset differs from the last-two-sweep benchmark below. [Eligibility](repeat_flow.csv) · [Group measurements](repeat_model.csv) · [Bootstrap estimates](repeat_model_summary.csv) · [Frozen evaluation](repeat_model.py)
+
+**Averaging explains some spike loss but cannot reproduce all the observed misses.** In 48 groups every trial spiked. Eleven of those groups, from nine donors, still had a crossing after averaging. The MSE ensemble and all three individual seeds produced zero crossings, even with each trial's measured prestep voltage. A finite sample mean includes the scored trials and is noisy. Its crossings cannot establish what the population conditional mean would do.
+
+| Predictor with identical input across repeats | RMSE mV | Centered relative | Timing F1 ±0.5 / 1 / 2 / 5 ms |
+|---|---:|---:|---|
+| Fitted passive | 4.338 | .344 | 0 / 0 / 0 / 0 |
+| MSE voltage | 3.659 | .286 | 0 / 0 / 0 / 0 |
+| Nearest fitting trace | 5.371 | .443 | .035 / .078 / .114 / .199 |
+| AdEx | 6.585 | .477 | .030 / .046 / .090 / .178 |
+| Multitask voltage | 4.161 | .333 | 0 / 0 / 0 / 0 |
+| Rendered hybrid | 5.608 | .463 | .040 / .061 / .110 / .186 |
+
+The event head had a Brier score of .1637 against .1644 for the nearest fitting trace's binary prediction. Rendering the events raised RMSE. Using each trial's measured baseline and exact current yielded 3.559 mV (.286 centered) for MSE. Only the shared-input task below permits a common-prediction decomposition.
+
+With shared rounded current and mean fitting baseline, write D for mean trial squared error, W for mean squared deviation from the group mean and B for the prediction's squared distance to that mean. Exactly **D = W + B**. For MSE these were 26.44 = 12.08 + 14.36 mV². These quantities average squared errors before taking any roots, so they differ from squaring the table's mean RMSE. The [independent check](verify.py) computed sample variance again from half the mean squared pair difference on all cached groups.
+
+If trials are independent and exchangeable, S = nW/(n−1) estimates within-group variance and D−S estimates excess prediction error. S averaged 19.17 mV² and D−S was 7.26 [4.75, 10.28] mV². The ratio of means S/D was **72.5% [64.6%, 79.9%]**, 69.9% with at least three repeats and 67.7% with no fitting-current match. Signed estimates were retained. Outcome-selected strata are descriptive only. The empirical reference has no excess-error estimate because it uses the same trials.
+
+**Order matters.** Last minus first repeat in sweep-ID order averaged +0.018 mV [−0.154, +0.197] at rest and −0.100 spikes [−0.183, −0.022]. A systematic count change challenges exchangeability. Hidden state, current rounding and drift can all contribute to S. The ratio describes dispersion in this protocol and cannot establish an irreducible noise floor or a human estimate.
+
 ## 2. Where the voltage error went
 
 The earlier 97-donor Phase 18 confirmation cohort is now historical. In a disjoint [regional accounting](regions_summary.csv), 81.49% of squared error in the gated predictions fell near missed spikes. The model generated no threshold crossings, so error from matched-spike timing, width and amplitude cannot be independently estimated for this model. [Component totals](components_summary.csv) are signed changes from sequential cancellation, in order of timing, height and width. Corrections may worsen a match. [Oracle](budget.py) overwrites measured regions for diagnosis only. No query spikes are used to predict voltage.
@@ -89,4 +112,4 @@ Only one primary hybrid gate was applied. All comparisons on prior cohorts, indi
 
 Of 95 remaining source subjects, [84 met the sweep requirements](external_manifest.json), giving 168 held-out sweeps and 37 positive sweeps. Under this assumption the fitted RC was better than the mouse-trained voltage head, **3.458 versus 3.713 mV** (.390 vs .415 centered). Rendered hybrid RMSE was 5.705 mV (.602 centered), occurrence F1 .747, timing F1 .011/.021/.028/.048 at ±0.5/1/2/5 ms. This is a negative transfer result subject to unresolved unit provenance. [All assumed-unit results](external_summary.csv) · [paired comparisons](external_paired.csv) · [native spike audit](external_native_summary.csv).
 
-The [ledger](ledger.csv) enumerates 867 reported comparison rows and 446 descriptive entries. The comparison count includes correlated endpoints, repeated references and seeds. It does not represent 867 independent experiments. [Counting code](ledger.py). The [protocol](PLAN.md) distinguishes precommitted comparisons from follow-up diagnostics after observing a result. The independent cohort uses the DANDI subject field as the unit of analysis. We did not merge the two external sources.
+The [ledger](ledger.csv) enumerates 867 reported comparison rows and 656 descriptive entries including 210 repeat follow-up rows. The comparison count includes correlated endpoints, repeated references and seeds. It does not represent 867 independent experiments. [Counting code](ledger.py). The [protocol](PLAN.md) distinguishes precommitted comparisons from follow-up diagnostics after observing a result. The independent cohort uses the DANDI subject field as the unit of analysis. We did not merge the two external sources.

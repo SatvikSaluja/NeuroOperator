@@ -114,4 +114,68 @@ for scope in ["evaluation", "replicate", "external"]:
         np.quantile(distribution, [0.025, 0.975]), [row.lo, row.hi]
     )
     print(scope, len(expected) // 2, "donors", len(s), "model/output rows verified")
+# Verify trial dispersion independently using half the pairwise squared difference.
+flow = load("repeat_flow")
+raw = load("repeat_model")
+report = load("repeat_model_summary")
+assert flow.donor.is_unique and len(flow) == 103
+assert set(flow.donor).isdisjoint(split[split.role != "evaluation"].donor)
+assert set(flow.loc[flow.repeats > 0, "donor"]) == set(raw.donor)
+assert not raw.duplicated(["donor", "pA", "model", "mode"]).any()
+assert (raw.groupby(["donor", "pA"]).size() == 21).all()
+shared = raw[raw["mode"] == "shared"]
+assert raw.loc[raw["mode"] == "measured", ["S", "E", "W", "B"]].isna().all().all()
+np.testing.assert_allclose(shared.D, shared.W + shared.B, atol=1e-9)
+np.testing.assert_allclose(shared.S, shared.W * shared.n / (shared.n - 1))
+learned = shared[shared.model != "empirical"]
+np.testing.assert_allclose(learned.D, learned.E + learned.S, atol=1e-9)
+assert shared.loc[shared.model == "empirical", "E"].isna().all()
+ref = shared[shared.model == "mse"]
+assert len(ref) == 201 and ref.n.sum() == 613 and ref.donor.nunique() == 93
+assert ref.mean_cross.sum() == 11
+assert not raw.loc[raw.model.str.startswith("mse"), "emitted"].any()
+for r in ref.itertuples():
+    assert len(set(r.fit.split() + r.test.split())) == 3 + r.n
+for r in report[report.subset == "all"].itertuples():
+    sel = raw[(raw["mode"] == r.mode) & (raw.model == r.model)]
+    h = sel.groupby("donor")[["rmse", "D", "S", "rel", "emitted", "brier", "f2"]].mean()
+    for col, v in h.mean().items():
+        np.testing.assert_allclose(v, getattr(r, col))
+    if r.mode == "shared" and r.model != "empirical":
+        np.testing.assert_allclose(h.S.sum() / h.D.sum(), r.variance_ratio)
+        idx = np.random.default_rng(19001).choice(len(h), size=(10000, len(h)))
+        ratio = h.S.values[idx].sum(1) / h.D.values[idx].sum(1)
+        np.testing.assert_allclose(
+            np.percentile(ratio, [2.5, 97.5]),
+            [r.variance_ratio_lo, r.variance_ratio_hi],
+        )
+folder = Path("phase18/cache")
+if all((folder / f"cell{c}.npz").exists() for c in ref.cell.unique()):
+    from itertools import combinations
+
+    orders = {
+        z["cell"]: z["order"]
+        for name in ["fresh", "shift"]
+        for z in json.loads(Path(f"phase18/{name}_sources.json").read_text())
+        if z["eligible"]
+    }
+    for cell, g in ref.groupby("cell"):
+        with np.load(folder / f"cell{cell}.npz") as z:
+            voltage = z["y"][:, :128].astype(float)
+            current = z["a"]
+            for r in g.itertuples():
+                ix = [orders[cell].index(s) for s in r.test.split()]
+                assert min(ix) >= 3 and orders[cell][:3] == r.fit.split()
+                assert all(round(1000 * current[j], 1) == r.pA for j in ix)
+                u = voltage[ix]
+                avg = u.mean(0)
+                assert r.mean_cross == int(np.any((avg[1:] >= 0) & (avg[:-1] < 0)))
+                s = np.mean([np.mean((v - w) ** 2) / 2 for v, w in combinations(u, 2)])
+                np.testing.assert_allclose(s, r.S, atol=1e-9)
+    print(
+        "19H dispersion and crossings independently reconstructed from all 613 cached sweeps"
+    )
+else:
+    print("19H cache absent, checking committed data only")
+print("19H donor exclusions, signed decomposition and bootstrap ratios verified")
 print("All checks passed")
