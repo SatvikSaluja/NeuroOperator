@@ -1,0 +1,20 @@
+[
+  {
+    "did": "000769",
+    "raw": 20,
+    "eligible": 14,
+    "citation": "Soliman, Sherif; Lee, Brian; Allen Institute for Brian Science; National Institute of Mental Health; Kalmbach, Brian; Dalley, Rachel; Lein, Ed (2023) 20231222_AIBS_Patchseq_human (Version 0.231221.2138) [Data set]. DANDI archive. https://doi.org/10.48324/dandi.000769/0.231221.2138"
+  },
+  {
+    "did": "001359",
+    "raw": 33,
+    "eligible": 7,
+    "citation": "Gonzalez, Limary; Allen Institute for Brain Science; National Institute of Mental Health;  Kalmbach, Brian; Dalley, Rachel; Lein, Ed; Lee, Brian (2025) 20250331_AIBS_Patchseq_human (Version 0.250401.1603) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.001359/0.250401.1603"
+  },
+  {
+    "did": "001855",
+    "raw": 5,
+    "eligible": 2,
+    "citation": "Gonzalez, Limary; Lee, Brian; Allen Institute for Brian Science; National Institute of Mental Health; Cohen, Jeremiah; Chandrashekar, Jayaram ; Isogai, Yoh  (2026) 20260623_AIBS_Patchseq_BICAN_human (Version 0.260713.1811) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.001855/0.260713.1811"
+  }
+]

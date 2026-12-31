@@ -1,0 +1,194 @@
+role,rank,donor,cell,fit,score
+train,1,313401496,464326158,random triples,random query
+train,2,418778062,466827702,random triples,random query
+train,3,339692390,468120757,random triples,random query
+train,4,397331990,469720505,random triples,random query
+train,5,397332029,469761118,random triples,random query
+train,6,418778114,469803127,random triples,random query
+train,7,469953288,471129934,random triples,random query
+train,8,469953301,471758398,random triples,random query
+train,9,475196462,475400072,random triples,random query
+train,10,475544313,476048909,random triples,random query
+train,11,475849760,476263004,random triples,random query
+train,12,475849788,476550499,random triples,random query
+train,13,476803122,477564985,random triples,random query
+train,14,477490370,477862382,random triples,random query
+train,15,477840232,477930684,random triples,random query
+train,16,478055668,478497530,random triples,random query
+train,17,478055680,478586295,random triples,random query
+train,18,478593981,478888052,random triples,random query
+train,19,478594587,479010903,random triples,random query
+train,20,478594000,479015224,random triples,random query
+train,21,478728065,479150681,random triples,random query
+train,22,478728073,479303890,random triples,random query
+train,23,478594008,479415457,random triples,random query
+train,24,478728077,479492633,random triples,random query
+train,25,478595246,479721491,random triples,random query
+train,26,479695163,479770916,random triples,random query
+train,27,479695171,480003970,random triples,random query
+train,28,479695175,480008325,random triples,random query
+train,29,479695187,480090260,random triples,random query
+train,30,479695191,480114344,random triples,random query
+train,31,479695199,480122859,random triples,random query
+train,32,479695203,480169178,random triples,random query
+train,33,480151885,480351780,random triples,random query
+train,34,480151914,480364000,random triples,random query
+train,35,480151902,480705931,random triples,random query
+train,36,480773225,483099796,random triples,random query
+train,37,481097326,484559000,random triples,random query
+train,38,481097331,484659182,random triples,random query
+train,39,481097306,484737013,random triples,random query
+train,40,485250251,485574721,random triples,random query
+train,41,485673559,485834744,random triples,random query
+train,42,485673583,485837504,random triples,random query
+train,43,485673563,485880739,random triples,random query
+train,44,485673551,485911892,random triples,random query
+train,45,485673555,485934207,random triples,random query
+train,46,485673575,485955227,random triples,random query
+train,47,485673567,485955982,random triples,random query
+train,48,485955764,486025194,random triples,random query
+train,49,485955768,486110216,random triples,random query
+train,50,485955772,486176465,random triples,random query
+train,51,485955756,486235288,random triples,random query
+train,52,485955788,486246801,random triples,random query
+train,53,487152261,487358945,random triples,random query
+train,54,487152266,487445455,random triples,random query
+train,55,487152275,487659462,random triples,random query
+train,56,487152257,487663469,random triples,random query
+train,57,487152241,487664663,random triples,random query
+train,58,487607528,488380827,random triples,random query
+train,59,487607532,488419491,random triples,random query
+train,60,487607536,488467273,random triples,random query
+train,61,488425795,488501165,random triples,random query
+train,62,488425799,488679042,random triples,random query
+train,63,485250259,488683425,random triples,random query
+train,64,488425803,488695444,random triples,random query
+train,65,489768917,490283114,random triples,random query
+train,66,490198915,490558274,random triples,random query
+train,67,490198932,490712265,random triples,random query
+train,68,490198920,490772223,random triples,random query
+train,69,490198924,490966322,random triples,random query
+train,70,497082774,497590510,random triples,random query
+train,71,501715372,501842713,random triples,random query
+train,72,501715340,501847408,random triples,random query
+train,73,501704231,501886192,random triples,random query
+train,74,501715384,501891177,random triples,random query
+train,75,501715352,502143555,random triples,random query
+train,76,502077342,502366405,random triples,random query
+train,77,502081962,502574847,random triples,random query
+train,78,502186453,502808270,random triples,random query
+train,79,502186492,502887600,random triples,random query
+train,80,502186667,503595332,random triples,random query
+train,81,503871551,504614622,random triples,random query
+train,82,503871535,505200218,random triples,random query
+train,83,503871547,505476170,random triples,random query
+train,84,506540049,507996688,random triples,random query
+train,85,506540151,508887004,random triples,random query
+train,86,508419040,510455612,random triples,random query
+train,87,508419032,510702304,random triples,random query
+train,88,512321708,513803975,random triples,random query
+train,89,514342082,515059388,random triples,random query
+train,90,514342086,515199779,random triples,random query
+train,91,515199997,515249852,random triples,random query
+train,92,515200001,515524026,random triples,random query
+train,93,515045650,516086402,random triples,random query
+train,94,515045777,517077548,random triples,random query
+train,95,517101926,517645929,random triples,random query
+train,96,517101918,518271679,random triples,random query
+diverse,1,320827627,322500634,random triples,random query
+diverse,2,320827654,322520586,random triples,random query
+diverse,3,320827591,323523338,random triples,random query
+diverse,4,322489513,324256803,random triples,random query
+diverse,5,322489543,324466628,random triples,random query
+diverse,6,324234521,326737743,random triples,random query
+diverse,7,325632885,327648537,random triples,random query
+diverse,8,325632898,327997484,random triples,random query
+diverse,9,325632911,328015342,random triples,random query
+diverse,10,325632924,328535908,random triples,random query
+diverse,11,325632950,328876201,random triples,random query
+diverse,12,325632963,329224678,random triples,random query
+diverse,13,329549804,330080937,random triples,random query
+diverse,14,329549843,333785935,random triples,random query
+diverse,15,329549830,336676216,random triples,random query
+diverse,16,385579778,396274594,random triples,random query
+diverse,17,385580004,396608557,random triples,random query
+diverse,18,385580131,396652279,random triples,random query
+diverse,19,385562205,396939115,random triples,random query
+diverse,20,385562219,397129612,random triples,random query
+diverse,21,397332016,441000782,random triples,random query
+cal,1,522645851,523729022,Sweep_49 Sweep_40 Sweep_43,Sweep_50 Sweep_46
+cal,2,522645847,524090036,Sweep_36 Sweep_30 Sweep_32,Sweep_34 Sweep_41
+cal,3,523701941,524850271,Sweep_34 Sweep_37 Sweep_29,Sweep_33 Sweep_39
+cal,4,527135975,527864026,Sweep_53 Sweep_39 Sweep_37,Sweep_50 Sweep_36
+cal,5,554221057,555060623,Sweep_47 Sweep_41 Sweep_45,Sweep_43 Sweep_31
+cal,6,552940522,555354254,Sweep_65 Sweep_51 Sweep_50,Sweep_63 Sweep_57
+cal,7,554221061,555832536,Sweep_44 Sweep_41 Sweep_46,Sweep_33 Sweep_40
+cal,8,554221069,556356342,Sweep_36 Sweep_31 Sweep_34,Sweep_37 Sweep_33
+cal,9,555340968,556669671,Sweep_37 Sweep_32 Sweep_29,Sweep_40 Sweep_39
+cal,10,555257194,556926517,Sweep_33 Sweep_39 Sweep_30,Sweep_47 Sweep_46
+cal,11,555340956,557242105,Sweep_36 Sweep_32 Sweep_34,Sweep_29 Sweep_30
+cal,12,555340945,557673526,Sweep_61 Sweep_59 Sweep_53,Sweep_60 Sweep_47
+cal,13,557265295,557864274,Sweep_40 Sweep_47 Sweep_43,Sweep_42 Sweep_37
+cal,14,557265287,557992762,Sweep_43 Sweep_39 Sweep_37,Sweep_40 Sweep_44
+cal,15,557265279,558472698,Sweep_51 Sweep_61 Sweep_59,Sweep_60 Sweep_52
+cal,16,557265283,558612809,Sweep_53 Sweep_41 Sweep_39,Sweep_33 Sweep_45
+cal,17,557265291,558660968,Sweep_38 Sweep_46 Sweep_44,Sweep_41 Sweep_39
+cal,18,558454773,559387643,Sweep_38 Sweep_53 Sweep_46,Sweep_36 Sweep_48
+cal,19,560034437,560599530,Sweep_27 Sweep_26 Sweep_33,Sweep_25 Sweep_31
+cal,20,560045488,560678143,Sweep_29 Sweep_41 Sweep_37,Sweep_36 Sweep_32
+cal,21,560045425,560924300,Sweep_51 Sweep_50 Sweep_41,Sweep_48 Sweep_38
+cal,22,560045450,560968319,Sweep_48 Sweep_54 Sweep_51,Sweep_47 Sweep_36
+cal,23,562296788,562382445,Sweep_43 Sweep_42 Sweep_54,Sweep_39 Sweep_53
+cal,24,562377077,562534419,Sweep_33 Sweep_54 Sweep_35,Sweep_55 Sweep_36
+cal,25,562296712,562999984,Sweep_69 Sweep_38 Sweep_43,Sweep_74 Sweep_70
+cal,26,562296696,563175057,Sweep_41 Sweep_42 Sweep_35,Sweep_39 Sweep_45
+cal,27,562296688,563220277,Sweep_55 Sweep_42 Sweep_53,Sweep_37 Sweep_54
+cal,28,562377271,563220620,Sweep_46 Sweep_48 Sweep_45,Sweep_43 Sweep_57
+cal,29,562296704,563338541,Sweep_48 Sweep_49 Sweep_51,Sweep_56 Sweep_54
+cal,30,563340193,564359799,Sweep_62 Sweep_53 Sweep_59,Sweep_56 Sweep_48
+evaluation,1,563340185,565124865,Sweep_50 Sweep_58 Sweep_53,Sweep_54 Sweep_55
+evaluation,2,563340209,565778331,Sweep_35 Sweep_63 Sweep_49,Sweep_60 Sweep_39
+evaluation,3,563340157,565858209,Sweep_64 Sweep_66 Sweep_48,Sweep_58 Sweep_46
+evaluation,4,565087407,566506157,Sweep_54 Sweep_63 Sweep_50,Sweep_59 Sweep_51
+evaluation,5,565087362,566720165,Sweep_55 Sweep_54 Sweep_52,Sweep_51 Sweep_44
+evaluation,6,565087412,566751810,Sweep_44 Sweep_47 Sweep_46,Sweep_41 Sweep_43
+evaluation,7,566650243,567399060,Sweep_46 Sweep_47 Sweep_45,Sweep_38 Sweep_42
+evaluation,8,566665365,568560561,Sweep_37 Sweep_61 Sweep_55,Sweep_57 Sweep_52
+evaluation,9,567967496,569252686,Sweep_64 Sweep_47 Sweep_48,Sweep_45 Sweep_56
+evaluation,10,567967579,569469018,Sweep_29 Sweep_46 Sweep_44,Sweep_50 Sweep_47
+evaluation,11,567967560,569651358,Sweep_43 Sweep_37 Sweep_40,Sweep_41 Sweep_42
+evaluation,12,569393468,569706189,Sweep_49 Sweep_56 Sweep_51,Sweep_61 Sweep_48
+evaluation,13,570930484,571292875,Sweep_33 Sweep_35 Sweep_56,Sweep_34 Sweep_36
+evaluation,14,571687247,572608696,Sweep_49 Sweep_47 Sweep_60,Sweep_57 Sweep_41
+evaluation,15,571687233,572827931,Sweep_43 Sweep_59 Sweep_54,Sweep_52 Sweep_40
+evaluation,16,571686525,572996777,Sweep_43 Sweep_31 Sweep_35,Sweep_42 Sweep_29
+evaluation,17,571686567,573410831,Sweep_37 Sweep_34 Sweep_39,Sweep_43 Sweep_42
+evaluation,18,571686496,573699831,Sweep_55 Sweep_60 Sweep_66,Sweep_51 Sweep_65
+evaluation,19,578231849,579263604,Sweep_56 Sweep_54 Sweep_50,Sweep_53 Sweep_57
+evaluation,20,578231840,579452260,Sweep_43 Sweep_57 Sweep_63,Sweep_48 Sweep_59
+evaluation,21,578230864,579662784,Sweep_53 Sweep_52 Sweep_42,Sweep_51 Sweep_39
+evaluation,22,579672302,580612566,Sweep_36 Sweep_49 Sweep_35,Sweep_45 Sweep_53
+evaluation,23,579672504,581741836,Sweep_39 Sweep_40 Sweep_70,Sweep_55 Sweep_68
+evaluation,24,583091069,584073525,Sweep_49 Sweep_39 Sweep_52,Sweep_53 Sweep_47
+evaluation,25,583091058,584635140,Sweep_53 Sweep_56 Sweep_58,Sweep_49 Sweep_61
+evaluation,26,583091046,585018101,Sweep_41 Sweep_46 Sweep_29,Sweep_50 Sweep_39
+evaluation,27,584630486,586073895,Sweep_49 Sweep_59 Sweep_52,Sweep_54 Sweep_67
+evaluation,28,586426475,588402092,Sweep_53 Sweep_33 Sweep_41,Sweep_47 Sweep_48
+evaluation,29,586426438,588695976,Sweep_31 Sweep_34 Sweep_44,Sweep_33 Sweep_51
+evaluation,30,587251475,588729065,Sweep_56 Sweep_33 Sweep_36,Sweep_53 Sweep_38
+evaluation,31,588188126,589118831,Sweep_63 Sweep_55 Sweep_59,Sweep_68 Sweep_66
+evaluation,32,588188113,589427435,Sweep_55 Sweep_41 Sweep_51,Sweep_53 Sweep_62
+evaluation,33,588188097,589755198,Sweep_63 Sweep_59 Sweep_50,Sweep_48 Sweep_53
+evaluation,34,593697242,596282602,Sweep_50 Sweep_36 Sweep_53,Sweep_44 Sweep_33
+evaluation,35,597397703,599170940,Sweep_67 Sweep_66 Sweep_65,Sweep_46 Sweep_59
+evaluation,36,597300646,599334696,Sweep_51 Sweep_38 Sweep_58,Sweep_43 Sweep_56
+evaluation,37,599434399,601294900,Sweep_49 Sweep_40 Sweep_33,Sweep_47 Sweep_56
+evaluation,38,603513411,604626428,Sweep_47 Sweep_30 Sweep_34,Sweep_44 Sweep_46
+evaluation,39,603513401,605141937,Sweep_46 Sweep_40 Sweep_49,Sweep_37 Sweep_43
+evaluation,40,606162417,607124114,Sweep_30 Sweep_31 Sweep_24,Sweep_35 Sweep_29
+evaluation,41,606162437,608108585,Sweep_56 Sweep_55 Sweep_44,Sweep_54 Sweep_39
+evaluation,42,617298088,623308514,Sweep_41 Sweep_63 Sweep_62,Sweep_39 Sweep_40
+evaluation,43,617298098,623474400,Sweep_36 Sweep_37 Sweep_33,Sweep_40 Sweep_39
+evaluation,44,617298108,623893177,Sweep_43 Sweep_39 Sweep_49,Sweep_34 Sweep_37
+evaluation,45,617298128,626158872,Sweep_48 Sweep_47 Sweep_52,Sweep_42 Sweep_50
+evaluation,46,617931129,628123780,Sweep_63 Sweep_58 Sweep_56,Sweep_52 Sweep_54
