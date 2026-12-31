@@ -33,7 +33,7 @@ def ids(a):
 for f in ["panel", "cells"]:
     for z in load("phase14/fitting/" + f + ".json"):
         seen.update(norm(z[k]) for k in ["cell", "donor"])
-for z in load("phase15/panel.json")+load("phase16/panel.json"):
+for z in load("phase15/panel.json") + load("phase16/panel.json"):
     seen.update(norm(z[k]) for k in ["cell", "donor"])
 n = -1
 while len(seen) != n:
@@ -60,6 +60,6 @@ if __name__ == "__main__":
             seen.update(ids(a))
     print(len(out))
     if Path("phase18/panel.json").exists():
-        assert load("phase18/panel.json")==out
+        assert load("phase18/panel.json") == out
     else:
-        json.dump(out, open("phase18/panel.json","w"),indent=2)
+        json.dump(out, open("phase18/panel.json", "w"), indent=2)
