@@ -1,0 +1,1152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside the experiments · NeuroOperator</title><link rel="stylesheet" href="style.css"></head><body><header><nav><strong>∿ NeuroOperator</strong><a href="index.html">Overview</a><a href="guide.html">Research guide</a><a href="cortical.html">Cortical benchmark</a></nav></header><div class="hero"><div><small>Satvik Saluja · Computational neuroscience</small><h1>Inside the experiments</h1><p>Protocols, biological cohorts, model architecture, mathematical assumptions and the frozen validation results.</p><a class="button" href="#contents">Browse chapters →</a></div></div><main class="reader"><h2 id="contents">Research guide</h2><p>Start with the forecasting study for the biological question. The later chapters follow the same signal through interpolation, uncertainty scoring and parameter inference.</p><ol><li><a href="#ch1">Biological forecasting</a></li><li><a href="#ch2">Event counts and temporal resolution</a></li><li><a href="#ch3">Forecasting protocol</a></li><li><a href="#ch4">Directional reconstruction</a></li><li><a href="#ch5">Matched model comparisons</a></li><li><a href="#ch6">Recovery and discretization</a></li><li><a href="#ch7">Frozen validation</a></li><li><a href="#ch8">Why posterior confidence changes</a></li><li><a href="#ch9">Mathematical qualifications</a></li><li><a href="#ch10">Biological eligibility</a></li></ol><section id="ch1"><h2>Biological forecasting</h2><p>For the historical shifted mouse L5 aspiny cohort, retaining previous
+crossing counts at 10 kHz preserved most of the predictive benefit of
+higher-rate history. A low-rate estimator recovered part of it. The FNO
+did not beat the 10 kHz summary tree on consensus-count MAE.</p>
+<p>Offline dashboard · Final decisions · Locked comparison · Derivations
+· Reproduction · Failure ledger</p>
+<p><strong>Scope.</strong> All 267 donors are historical development
+data. Each next response uses three preceding measured responses,
+requested current and prestep summaries. The shifted L5 analysis
+comprises 19 donors and 291 queries in acquisition-index order. Tied
+timestamps prevent independent verification of that order. The study
+distinguishes voltage sampling, reconstruction and prospective use of a
+measured history. No new biological confirmation was obtained.</p>
+<h3 id="running-it">Running it</h3>
+<p>From the repository root, run <code>bash phase26/run.sh demo</code>
+without recordings, or <code>bash phase26/run.sh</code> with the
+documented private dependencies. Use
+<code>bash phase26/run.sh raw</code> for the NWB audit as well. These
+write under phase26/cache. The original rebuild matched 36 neural
+networks and 18 tables. The resume test also verified every saved
+aggregate CSV. The isolated predictor shows the exact low-rate inference
+interface.</p>
+<h3 id="what-it-cost">What it cost</h3>
+<p>CPU measurements cover three fits per configuration and batch
+prediction across 2,092 calibration and evaluation queries. With 10 kHz
+history the tree used 1.11 CPU s to fit and .064 s to predict, CNN 47.15
+and 2.21 s, FNO 82.10 and 4.01 s. These include fit setup and exclude
+common feature extraction, the separate distribution calculation, and
+data acquisition. The tree uses summaries while networks also process
+the support traces. No matched-FLOP claim. The law timings separate
+full-library expectations from order correction. The preparation
+includes assembly and cross-fitting across all rates. Raw integrity
+checking took 98 s. Neural training took 138 wall s with three
+single-threaded workers, each below 1 GiB peak RSS. No accuracy-adjusted
+neural speed advantage was observed.</p>
+<h3 id="ownership-checks">Ownership checks</h3>
+<ol type="1">
+<li>Enumerate all offsets of 00101 with stride two. Which event is hit
+without producing a new crossing?</li>
+<li>Implement three-point weighted pooling and demonstrate a worse
+fine-grid error alongside a better aggregate loss.</li>
+<li>Reproduce the four main contrasts directly from the local query
+file, keeping all trials for each donor together. Explain why the F−E
+conclusion changes under multiplicity adjustment.</li>
+<li>Write a 2 kHz-only inference call and identify precisely which
+high-rate information was used at training. Explain why a deterministic
+correction cannot add information given the entire input.</li>
+<li>Use the ensemble table to recover hybrid MSE and explain why this
+alone cannot choose the MAE winner. Describe a biological acquisition
+where even correctly reconciled counts could fail.</li>
+</ol>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch2"><h2>Event counts and temporal resolution</h2><h3 id="from-raw-traces-to-counts">From raw traces to counts</h3>
+<p>On the physical interval [0,T] let B_i = 1[V(t_i) ≥ 0 mV]. An initial
+high does not count. For stride m and phase r in 0,…,m−1 the recorded
+count is</p>
+<pre><code>C(m,r) = Σ_{i≡r mod m, 0≤i≤N−m} (1−B_i)B_{i+m}.</code></pre>
+<p>Each eligible pair belongs to exactly one offset. For uniform r the
+exact expectation is the sum over <strong>all</strong> eligible i
+divided by m. No stationarity or independent-spike assumption enters.
+The first and last observed times vary with offset. For irregular grids
+use the probability each i,j are adjacent, multiplied by their
+conditional low/high probability. Independent noise conditional on
+voltage gives (1−p_i)p_j for a fixed threshold. For a shared random
+threshold average the product over that threshold. Correlated noise
+requires joint probabilities.</p>
+<p>A run of k consecutive high samples occupies min(k,m) residue
+classes. Its hit probability is min(1,k/m). Hit indicators share phase,
+so the covariance for two runs is intersection size of the residue sets
+divided by m minus the product of their hit probabilities. For an
+isolated complete excursion of duration w and uniform continuous phase
+with an unfiltered clock, the favorable portion of a period Δ is
+min(w,Δ). For random widths W the average is E[min(1,fW)] for frequency
+f in reciprocal units. The smallest rate for desired
+<strong>hit</strong> fraction α is the infimum over f with this
+expectation ≥α. This says nothing about the error of a fitted
+forecaster.</p>
+<p>A hit requires a preceding sampled low for a new crossing. A path
+beginning high may be hit with no crossing. For signs 00101, stride two
+sees 011, merging two events. A terminal run may be unobserved. For the
+shifted L5 observations, both the truncated duration sum and exact phase
+average gave 258.52 crossings, versus 251 at phase zero. This numerical
+agreement on these traces does not prove equality generally. Data · two
+implementations and independent enumeration.</p>
+<h3 id="ordered-and-jointly-realizable-predictions">Ordered and jointly
+realizable predictions</h3>
+<p>A transition contributes (b−a)₊. Inserting m adds a nonnegative
+amount by the triangle inequality for the positive part. On raw nested
+samples over the same span, C₂ ≤ C₁₀ ≤ C₅₀ pathwise. Conditioning each
+on the same information preserves ordering. This argument excludes
+filtered voltages, compressed detector rules, different clocks without
+inclusion, altered thresholds and unequal conditioning.</p>
+<p>For positive weights let v minimize weighted squared distance from x
+to this closed order cone. Differentiating along the segment from v to
+any feasible y gives ⟨x−v,y−v⟩_w ≤ 0. Expanding yields</p>
+<pre><code>‖v−y‖²_w ≤ ‖x−y‖²_w − ‖v−x‖²_w.</code></pre>
+<p>Weighted L1 also contracts. Projection preserves weighted sums by
+unconstrained constant translations. For x≤z, exchanging inverted
+coordinates of their projections with pointwise min and max leaves both
+feasible and reduces or preserves total loss by the rearrangement
+inequality. Uniqueness implies order preservation. Therefore
+min(Px,Py)≥P(min(x,y)). Sum with weights and use |a−b|=a+b−2 min(a,b).
+Set Py=y. Neither bound is per grid. Against y=(0,2,2), x=(1,0,2)
+projects to (.5,.5,2), improving both individual errors here, but
+against y=(1,1,2) its first error increases from zero. See projection
+check.</p>
+<p>If y lies outside an estimated constraint set, replacing y with its
+projection in the variational inequality adds up to 2‖x−v‖_w dist_w(y,C)
+on the right. Fixing wrong threshold probabilities may therefore hurt.
+On each grid with marginal high probabilities p, adjacent upcrossing
+masses lie between max(0,pᵢ₊₁−pᵢ) and min(1−pᵢ,pᵢ₊₁). These are sharp by
+splitting the four binary pair masses and gluing conditionals along a
+chain. A path mixture with weights w_j≥0 summing to one realizes
+p_i=Σw_j B_ji and every count Σw_j C_j simultaneously, including
+temporal dependence. It is restricted to the library convex hull. It
+supplies a witness, not an optimizer over every possible law. Code
+checks ordered expectations and marginal bounds. The older exact
+polytope has different grids.</p>
+<h3 id="forecast-risk-feature-replacement-and-ensembles">Forecast risk,
+feature replacement and ensembles</h3>
+<p>Let L denote measured low history, H finer history including L, and Y
+the future response count. For square loss the best risk is E Var(Y|L).
+Its reduction under H is E[(E[Y|H]−E[Y|L])²] by orthogonality. A
+deterministic estimate of missing counts from L adds no information
+given L and fixed training data. It can improve a restricted feature map
+or finite-sample fit. For absolute loss the Bayes action is a
+conditional median. The conditional risk change from predicting b
+instead of a is the oriented integral from a to b of 2F(t|L)−1, by
+integrating the pointwise derivative. A mean-head MAE is therefore
+descriptive of that decision.</p>
+<p>For a fixed predictor g(z,c), replacing historical counts c by c′
+changes the squared error by 2(g−Y)δ+δ² for δ=g(z,c′)−g(z,c). The
+absolute change in absolute error is at most |δ|. In a forest δ is the
+mean difference in reached leaf means, zero where paths agree and
+possibly discontinuous across split thresholds. Refitting adds a second
+term g′(z,c′)−g(z,c′). Compare fixedC with C in the table. No global
+Lipschitz assumption or causal mediation claim follows.</p>
+<p>For equal mixture prediction (a+b)/2 the squared loss equals half the
+sum of component losses minus (a−b)²/4. In expectation it beats both in
+MSE iff E[(a−b)²] &gt; 2|R_a−R_b|. Convex averaging preserves the cone.
+Neither the MAE ranking nor a waveform law follows from this identity.
+Component tests.</p>
+<p>Finally, under a differentiable forward map with Jacobian J and fixed
+Gaussian noise covariance Σ&gt;0, a fixed linear sampling map S of full
+row rank gives information JᵀSᵀ(SΣSᵀ)⁻¹SJ. Whitening makes the middle
+factor a row-space projector between whitened Jacobians. This cannot add
+information and can erase directions. It does not identify real-cell
+parameters here. Even uniformly small surrogate error ε sin(θ/ε²) can
+have derivative 1/ε at zero. There is no ground-truth human Jacobian in
+these recordings.</p>
+<p>These are applications of established results. Prior work and scope ·
+finite tests. No priority claim.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch3"><h2>Forecasting protocol</h2><h3 id="entry-points-from-the-repository-root">Entry points from the
+repository root</h3>
+<ul>
+<li><code>bash phase26/run.sh demo</code> runs synthetic tests only.
+Alternatively copy low.py and demo.py together and run Python on demo.py
+with NumPy, SciPy and scikit-learn. No credentials or recordings
+needed.</li>
+<li><code>bash phase26/run.sh</code> rebuilds from the authorized
+historical inputs in a private phase26/cache/rerun sandbox. Repeat to
+resume. <code>bash phase26/run.sh raw</code> additionally checks the NWB
+sources. Neither command downloads recordings. These results cannot be
+rebuilt from a public checkout alone.</li>
+<li>Set OUT to another unused directory under phase26/cache for a clean
+run. Compare two with
+<code>source phase26/env &amp;&amp; "$ML" phase26/src/compare.py phase26/cache/main phase26/cache/replay</code>.
+The original two trees are local. Program hashes protect wrapper
+resumes. Per-donor arrays and completed fit files are cached.
+Interrupted seeds restart. Prepare, measurement, scoring and audits are
+recomputed. A run producing new code or inputs should use a new OUT. Do
+not load untrusted pickles.</li>
+<li>Open index.html locally. Regenerate with
+<code>python3 phase26/dashboard.py</code> using the saved aggregate
+tables. Plot code writes to OUT/figures. Neither the HTML nor the
+exported figures contain raw voltage traces.</li>
+<li>Verify the protocol via
+<code>sha256sum --quiet -c phase26/freeze.sha256</code>. The source
+inventory includes local untracked historical materials, so its full
+check requires the research workspace. The original branch was already
+dirty. Only phase26 was changed in this phase.</li>
+</ul>
+<p>Linux, Python 3.12, GNU time, timeout, flock and the recorded
+environment were used. The repository env.sh defines SIM and ML. SIM
+also uses the phase25/cache/lib overlay with eFEL 5.7.34, neo 0.14.6 and
+quantities 0.17.0. ML has joblib 1.5.3. Use compatible pinned CPU
+packages in requirements. OMP, OpenBLAS and MKL worker counts are one.
+PyTorch is explicitly CPU. Run on AC or above the existing discharge
+threshold. The guard runs before jobs and never changes system
+settings.</p>
+<h3 id="inputs-and-historical-record">Inputs and historical record</h3>
+<ul>
+<li>Required locally are the 267 short synthetic-keyed historical NPZ
+files directly under phase25/cache, 267 files in phase25/cache/long
+keyed by source SHA-256, and the twelve adapted Phase 25 checkpoints for
+2 and 10 kHz, CNN and FNO, seeds 25–27. The full archive is restricted.
+The phase26/split.csv pseudonym is derived from the 50 kHz window block.
+The numerical legacy index is only a lookup with exact voltage equality
+required. The earlier audit used a seeded permutation for plot IDs in
+sample.py and sorted cache files for model IDs. Never join those
+numerical IDs directly.</li>
+<li>Raw verification reads the existing phase15, phase16, phase18 fresh
+and shift source manifests and NWBs, the eligible entries in
+phase19/replicate_manifest.json and phase19/cache/external,
+phase19/split.csv, Phase 18 sweep-quality tables and
+phase21/manifests/grids.csv. Mouse data use the archived IVSCC pipeline
+convention in Phase 18. The signal is already SI even for archived
+conversion metadata of .001 and 1e−12. Generic conversion initially
+failed a factor-of-1000 voltage check. Human files use affine
+conversion. The verify pass checks source hashes against the manifests,
+currents at the indexed step, source clock rates, specimen or donor
+linkage through the historical manifests, exact voltage agreement at 50
+kHz, and acquisition and stimulus clock alignment. No independent
+laboratory time standard or re-identification audit exists.</li>
+<li>Raw check output gives group, donors, sweeps/ties/reversals, maximum
+absolute current error in nA and clock skew in seconds, min and max
+onset in ms, then the count on the native 200 kHz subset only. A zero in
+the last column can mean no 200 kHz windows. The voltage span starts one
+native sample before bin 15 minus 7.5 ms, so onset occurs at 7.505 or
+7.52 ms. Query summaries use times 0 through 7 ms every .5 ms. Samples
+for 50 kHz reference peak indices start strictly after 375. The count
+definition includes the whole 63.5 ms window and ignores an initial
+high. Observed sweeps are ordered by numerical acquisition ID. No
+reversals, 1,957 tied adjacent clocks. Strictly increasing quartets
+leave no shifted L5 queries, all human and main mouse queries, and 262
+L2/3 queries. A strictly timestamp-verified L5 claim is
+unavailable.</li>
+<li>Phase 25 replay matched all original 24 weights and 16 tables, with
+historical inputs reused. The isolated history replay in phase26/cache
+regenerated history.csv byte-for-byte from the review code. Its aligned
+2/10 kHz query errors were checked against the archived multi-output
+trees. Earlier scripts under previous are provenance copies with
+original relative paths. They must only be run in disposable trees with
+separate outputs. The Phase 26 pipeline never writes to the earlier
+projects.</li>
+</ul>
+<h3 id="measurements">Measurements</h3>
+<p>The original Phase 25 detector used proximity. Reference extraction
+now pairs earliest feasible times, discarding an earlier unmatched item
+only when it cannot match any later one. Any crossing pairing of sorted
+one-dimensional sequences under constant tolerance can be uncrossed, and
+an optimal pairing can start with the first feasible pair by exchange.
+This yields maximum cardinality. A separate assignment solver checks the
+missed-run count independently. See lock and native checks. Consensus
+uses two detectors on the same underlying signals. No manual spike
+ground truth. Timing tolerance for detector agreement differs from the
+±1 ms recovery test and prediction tolerances.</p>
+<p>Measurement sweeps 25 phase offsets, a single repeatable interior
+jitter pattern per query, ±10 mV thresholds and a line-extended SciPy
+polyphase low-pass control. Edge indicators count high endpoints.
+Plateau and ring flags concern ≥.1 ms high plateaus and repeated
+upcrossings within 1 ms. Filtering changes amplitude. No result
+estimates the response of different acquisition hardware. The 60 random
+501-sample snippets and shuffled key are private in OUT/blinded.npy and
+OUT/answers.csv. These are separate files under the same access
+controls, not independently blinded adjudication. Selection prioritizes
+disagreement, balances missed versus unaffected and uses 60 distinct
+donors. No silent segments were deleted from scoring.</p>
+<p>Sampling table gives raw counts at time j/r milliseconds starting at
+zero through floor(63.5r)/r for r kHz. Interior columns compare 0–63 ms
+for every rate. Detector recall uses the full reference and available
+observed times, so 1 kHz misses the final half ms by construction.
+Donor-block resampling retains within-donor totals for capture ratios. A
+degenerate 100% interval on this pool cannot imply perfect population
+performance.</p>
+<h3 id="estimation">Estimation</h3>
+<p>Preparation builds 4,293 unique possible supports, then 3,759 rolling
+queries from three previous responses. For each donor the last sweep
+never serves as history. Training includes 1,667 queries. The remaining
+2,092 include 377 calibration queries. The estimator in low.py uses only
+low-rate peak, slope, threshold, width-proxy, current and summary
+features. F adds the expected nonnegative deficit to measured low
+counts. A separate classifier targets the signed difference between
+consensus peaks and low peaks. Scores in support.csv use one observation
+per unique prior sweep. Training predictions are out of fold by donor,
+including all transformations. Median0 and median1 use the lower median
+of the predicted deficit. CRPS integrates squared CDF distance on
+integer support. Brier0 and Brier1 refer to zero deficit. The separate
+occurrence Brier in summary.csv refers to the next response.</p>
+<p>Tree fits use a single scalar consensus target per tree, unlike the
+previous multi-output study. A–G clip no labels. Histories are sorted by
+amplitude for trees. Training-only mean count is the constant sham. Tree
+leaf fractions averaged across trees and seeds define a discrete law on
+training paths, preserving temporal dependence and all grid counts
+within each realization. The law's mean exactly reproduces tree
+predictions. The low-only estimator passed the 10% training gate with
+donor MAE .1319 to .0705. All 150 nontraining donors had a reference
+inference call. Ten calls were also repeated from an isolated directory
+with only the estimator, code, coarse measurements and prestep summaries
+here. Feature parity under corruption covers every history branch here.
+Since the numerical fits consume only these tensors, identical inputs
+give identical deterministic forecasts. The substitution check holds the
+precomputed, support-only F correction fixed.</p>
+<p>Networks use one shared width-16 convolution or eight-mode complex
+spectral layer, pointwise input lift, time mean/max pooling and mean
+pooling over support trials. The summary model sees the nine scalars
+only. A zero suffix masks explicit counts but still exposes voltage. The
+ablations do not equalize parameters or FLOPs. Heads regress means with
+no truncation. Separate Phase 25 multigrid heads are used for ordering,
+not to constrain consensus predictions. Phase 25 timing decoder,
+empirical paths and passive controls have distinct time grids. The 255.5
+ms check fits only the two direct history trees against newly extracted
+consensus peaks on verified compatible 50 kHz data. The 200 kHz subset
+audits native events but is not a common training rate.</p>
+<h3 id="statistical-reading">Statistical reading</h3>
+<p>Each query gets a point prediction by averaging fitted seeds before
+scoring. Average losses inside donors then equally across donors. The
+primary family is six contrasts on one prespecified historical panel.
+Paired analysis reports 10,000 matched bootstrap draws and
+Bonferroni-adjusted percentile endpoints .025/6 and 1−.025/6. The five
+lower rate contrasts use divisor five separately within each population.
+Primary margins were frozen after earlier exploration. Resampling
+uncertainty is conditional on the fits. Small samples, discrete
+outcomes, extreme bootstrap tails and repeated prior use constrain
+interpretation. Seed variability is separate in seed.csv. Zero-spanning
+superiority intervals cannot establish equivalence.</p>
+<p>There are 30 paired rows including four nonprimary panels, 25 rate
+contrasts and 155 descriptive neural comparisons. In secondary.csv
+family bounds repeat pointwise bounds, with no extra testing claims.
+There are also 200 cohort-level score rows and 510 seed rows. The
+adjusted association regresses C−A query absolute loss on missing past
+crossings, requested current, past 2 kHz activity and native rate, with
+equal total donor weight. Where native rate is constant the design is
+rank deficient. The slope uses a least-squares pseudoinverse and cannot
+disentangle constant effects. No coefficient for the evaluation group
+because its historical deficit did not vary. This is not a causal
+analysis.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch4"><h2>Directional reconstruction</h2><p>The model consumes an ordered 73-vector built from six bracketing
+observations, trapezoidal masses, physical offsets, current, reported
+noise, global moments and derived geometry. Encoding reuses the
+historical bridge, slope scale and 62-vector. Additional features are
+four signed curvature estimates, local range, a slope-limited cubic
+correction, neighboring gap asymmetry, two continuous endpoint
+indicators and two distances. Curvature uses twice the slope difference
+divided by the two-gap length. Physical time is ms. The scale applies a
+voltage correction in mV. Fixed numerical factors take the corresponding
+physical units.</p>
+<p>Each side uses a 6→16→9 map with one log weight and eight learned
+values. The side summary is the mass-weighted average using softmax of
+log trapezoid mass plus learned score, masking padded observations. A6
+adds the log of the average of two power-law decays in physical
+distance. A11 processes nine ordered inputs separately per side without
+integration. A12 replaces quadrature by content and time penalties with
+pooled normalization. The pooled control retains two learned channels so
+a change of normalization is identifiable for A6. Point and A11 use the
+same explicit geometry. The FNO control uses two complex spectral layers
+with 16 low modes on 128 sorted query blocks. It is tied to block
+layouts. No directionality-specific prior is assumed for the FNO.</p>
+<p>The correction is multiplied by the inherited residual scale and by
+4f(1−f) for noiseless fractional location f. This creates an exact
+bridge at the observations up to numerical roundoff. For σ mV of
+reported measurement noise add (1−4f(1−f))σ²/(σ²+1 mV²). This is an
+inverse-variance-inspired soft gate with a reference variance, not a
+posterior calculation. With changed stencils the estimated spread and
+noisy mean may jump. A9 imposes a soft magnitude bound tied to distance
+and 800 mV/ms. It is a regularizer and does not certify feasible slopes.
+The derivative inputs, log-scale floor, six-token support and Fourier
+frequencies have explicit physical scales. See mesh analysis.</p>
+<p>Test features never receive reference consensus, hidden extrema or
+true spike identities. Simulation labels enter the hard-example selector
+only on training data. Optimization logs last-step loss and gradient
+norms at milestones, uses fixed schedules and checkpointed RNG. Decision
+selects only one eligible configuration. The ablations are diagnostic
+and use one seed. The incumbent models trained with different budgets
+and feature sets are external controls. Hardware-time equality is not
+assumed.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch5"><h2>Matched model comparisons</h2><p>The directional ensemble underperformed the point network again.
+Separating left and right weights made almost no difference without
+global modulation. Turning both features on together increased error
+under this training recipe. The effect is small in physical units. Spike
+counts and timing were essentially saturated.</p>
+<h3 id="what-the-comparison-isolates">What the comparison isolates</h3>
+<p>The primary A10 versus pooled contrast changes <strong>three</strong>
+things. The failed equality test exposed a third difference, the
+rapid-response head. The pretraining amendment held that head fixed in
+all four combinations of normalization and modulation. This prevents
+attributing the primary difference to normalization alone. The primary
+decision is unchanged. Architecture · controlled substitutions and
+checks · lock before scoring.</p>
+<p>For a side s let Zₛ be its total unnormalized weight, vₛ its
+normalized vector of local values, and g the vector 1 + tanh of features
+31–38, or the vector of ones with modulation off. The model concatenates
+two side outputs. With separate normalization each output is g ⊙ vₛ.
+With joint normalization it is αₛ(g ⊙ vₛ), where αₛ = Zₛ/(Zₗ + Zᵣ). This
+follows by factoring the common, query-specific modulation out of each
+sum. An additive offset to every left logit cancels under separate
+normalization. Under joint normalization it changes αₗ at rate αₗ(1 −
+αₗ) and αᵣ at the opposite rate. Joint normalization therefore retains a
+<em>relative mass</em> channel while attenuating one or both sides. Both
+networks retain ordered raw inputs. Neither formulation proves that one
+has more predictive information. Differences here include optimization
+and learned uncertainty, and the fitted networks need not share
+weights.</p>
+<h3 id="fresh-synthetic-comparison">Fresh synthetic comparison</h3>
+<p>256 independent HH profiles, 5 kHz candidate measurements with 30%
+random deletion. Models and calibration are fixed. For each model the
+ensemble combines five training seeds. Metrics are equal-weight means of
+per-profile scores. Centered error is SD(error)/SD(truth) on hidden
+ticks. F1 uses raw upward zero crossings on full paths. All four
+factorial ensembles scored 1.000 at both ±0.5 and ±1 ms, with count MAE
+zero. This easy spike test cannot resolve sub-tick accuracy.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Normalization</th>
+<th>Modulation</th>
+<th>Model</th>
+<th style="text-align: right;">CRPS mV</th>
+<th style="text-align: right;">RMSE mV</th>
+<th style="text-align: right;">Centered</th>
+<th style="text-align: right;">90% coverage</th>
+<th style="text-align: right;">Width mV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Separate</td>
+<td>On</td>
+<td>A10</td>
+<td style="text-align: right;">.06148</td>
+<td style="text-align: right;">.40579</td>
+<td style="text-align: right;">.01834</td>
+<td style="text-align: right;">.9717</td>
+<td style="text-align: right;">.3854</td>
+</tr>
+<tr class="even">
+<td>Joint</td>
+<td>On</td>
+<td>joint10</td>
+<td style="text-align: right;">.05983</td>
+<td style="text-align: right;">.39532</td>
+<td style="text-align: right;">.01793</td>
+<td style="text-align: right;">.9345</td>
+<td style="text-align: right;">.2897</td>
+</tr>
+<tr class="odd">
+<td>Separate</td>
+<td>Off</td>
+<td>A7</td>
+<td style="text-align: right;">.05977</td>
+<td style="text-align: right;">.39154</td>
+<td style="text-align: right;">.01771</td>
+<td style="text-align: right;">.9355</td>
+<td style="text-align: right;">.2856</td>
+</tr>
+<tr class="even">
+<td>Joint</td>
+<td>Off</td>
+<td>joint7</td>
+<td style="text-align: right;">.05979</td>
+<td style="text-align: right;">.39701</td>
+<td style="text-align: right;">.01798</td>
+<td style="text-align: right;">.9321</td>
+<td style="text-align: right;">.2879</td>
+</tr>
+</tbody>
+</table>
+<p>All 12 models · 3,072 profile rows · scoring · ten contrasts ·
+independent recomputation · replay.</p>
+<p>Separate minus joint CRPS was +.001646 mV with modulation (99.5%
+interval +.000965 to +.002369) and −.000017 without (−.000732 to
++.000700). Only 2/5 and 3/5 paired seeds favored separation. The
+interaction was +.001663 (+.001106 to +.002256). <strong>The registered
+directional benefit criterion failed.</strong> The intervals quantify
+profile uncertainty given these fits. They do not average over
+hypothetical new training runs.</p>
+<p>A10 lost to point (+.003315) and ordered branches (+.003341), and
+beat the branch/trunk (−.02681), temporal convolution (−.06877) and
+block Fourier (−.12842). The five intervals exclude zero. Four
+additional descriptive comparisons show almost no separation effect with
+both extra heads off (+.000002), small effects of the rapid-response
+head and a large gap against archived boosting. The latter used 45
+features and 120,000 points, versus 73 and 188,160 here. See older tree
+setup, original fits and 30 additional fits. The four factorial cells
+have 19,014 parameters each. Branch/trunk has 15,232 and TCN 8,834. The
+TCN and Fourier models see sorted subsampled blocks during training and
+dense query blocks at evaluation. Equal updates do not equalize
+capacity, context or runtime. These are specific controls, without a
+general ranking of operator families.</p>
+<h3 id="does-the-scale-multiplier-explain-the-interaction">Does the
+scale multiplier explain the interaction?</h3>
+<p>Final diagnostic rule · frozen inference · profiles · summary · eight
+tests · independent arithmetic.</p>
+<p>A10 received multiplier 1.0 on calibration and the other three
+received .75. On a further 256 independent HH draws the interaction was
++.001841 mV with those multipliers and +.001552 with a common multiplier
+of one (99.375% interval +.001021 to +.002218). The change of +.000289
+had an interval crossing zero (−.000051 to +.000612). All five
+individual unscaled interactions were positive. The interaction in RMSE
+was also positive at +.01555 mV (+.00974 to +.02299).</p>
+<p>Within the modulated pair, calibration increased the separation
+penalty by .000408 mV (+.000096 to +.000708). The unscaled CRPS penalty
+remained +.001589 (+.000889 to +.002451), and RMSE increased .01449 mV
+(+.00597 to +.02495). Only three individual seeds had positive unscaled
+separation penalties. The learned variances still differ even when
+multipliers are identical. These are exploratory diagnostics conditional
+on frozen models. No biological confirmation or new model selection
+follows.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch6"><h2>Recovery and discretization</h2><p>The target is a real-valued voltage in mV on a compact interval in
+ms. An upcrossing count is the count on a specified finite ordered set
+of ticks, with equality classed high. A continuous-path statement below
+never identifies physiological spikes by itself. The Phase 28 argument
+covered a common symmetric per-tick slope.</p>
+<h3 id="a-asymmetric-time-varying-derivative-constraints">A. Asymmetric
+time-varying derivative constraints</h3>
+<p>Let a,b be integrable nonnegative functions. Require absolute
+continuity and −b(t) ≤ v′(t) ≤ a(t) almost everywhere. For s≤t define
+D(s,t)=∫ₛᵗa and D(t,s)=∫ₛᵗb. For distinct measured times sⱼ require
+v(sⱼ) in [lⱼ,uⱼ]. There is at least one such measurement, with finite
+bounds. Put</p>
+<pre><code>L(t) = max_j (l_j − D(t,s_j))
+U(t) = min_j (u_j + D(s_j,t)).</code></pre>
+<p>The class is nonempty exactly when L≤U. Each envelope is then a
+member and pointwise sharp. For any fixed probability measure on the
+hidden times, the exact worst-case L² reconstruction radius is ‖U−L‖₂/2.
+This includes nonuniform physical-time weights.</p>
+<p><strong>Proof.</strong> Integrating the derivative inequalities gives
+v(t)−v(s)≤D(s,t). Conversely the pairwise inequalities imply absolute
+continuity by bounding sums over disjoint intervals by the integral of
+a+b, then the derivative bounds by differentiation almost everywhere. A
+walk along the line from s through r to t includes every necessary
+directed segment and only adds nonnegative costs. Thus D satisfies the
+directed triangle inequality. Each term in either envelope satisfies all
+pairwise inequalities, as do pointwise maxima and minima. Every
+admissible path lies between L and U. When ordered, both obey the
+original measured intervals since L(sⱼ)≥lⱼ and U(sⱼ)≤uⱼ. The midpoint is
+feasible, with absolute error bounded pointwise by the half-width. The
+two envelopes attain this under the same observations. The triangle
+inequality supplies the matching lower bound. Two prefix integrals and
+directional sweeps give O(n+m) on merged, ordered queries and
+observations when interval integrals are available. Unsorted inputs also
+require sorting.</p>
+<p>A known amplitude interval intersects the envelopes by taking max and
+min with constant bounds. With clock error ≤δ and a,b≤S, widening each
+interval by Sδ yields an outer set. This is not exact for clocks with
+common drift. For timestamp perturbations preserving order, D changes by
+at most S times the sum of the two endpoint errors. Finite max and min
+are nonexpansive in sup norm, so observation perturbation ε and
+displacement δ of both query and knots change each envelope by at most
+ε+2Sδ while feasible. Gaussian noise does not supply a deterministic
+ε.</p>
+<p>A separate pointwise curvature certificate holds for |v″|≤M between
+two exact endpoints. The deviation from their chord is bounded by
+M(t−s)(u−t)/2. Subtract the quadratic with second derivative −M from the
+deviation to get a convex function with zero endpoints, then apply the
+opposite sign. Both quadratic witnesses are admissible on the isolated
+gap. Integrating the square gives worst uniform-time RMS M(u−s)²/√120
+for chord recovery, attained by both signs. This argument cannot paste
+independent extremizers through a shared derivative. For bounded
+variation V, an isolated gap with endpoints p,q admits interior values z
+precisely when |z−p|+|q−z|≤V by piecewise linear construction. Different
+interior extrema may spend the same variation budget, so envelope
+membership alone is insufficient for arbitrary joint trajectories.</p>
+<h3 id="b-when-can-direction-matter">B. When can direction matter?</h3>
+<p>Consider a length-two interval and endpoints −1 and +1 in either
+order. Take the asymmetric bounds a=2,b=1 throughout. Query the
+midpoint. Increasing endpoints allow [−1,1] at the midpoint, and
+decreasing endpoints force zero. With only the decreasing order
+permitted, direction gives uniqueness. For a strict uniform minimax
+separation use instead the restricted affine class with unknown endpoint
+order, query at one quarter of the span and both endpoints observed. A
+pooling operation invariant to permuting voltages independently of
+timestamps produces the same representation for the two assignments.
+True values are −.5 and .5, hence worst absolute error ≥.5. A
+directional interpolant recovers both exactly. More generally on [0,1]
+query θ, reflected affine paths with endpoints ±A give minimax absolute
+error A|1−2θ| for that pooled representation by the same two-point
+argument and the constant-zero upper bound.</p>
+<p>The previous kernel saw signed lag, so it need not be invariant to
+that swap. For a different restriction let scalar left and right
+summaries be p,q, pooled output αp+(1−α)q alone for fixed 0&lt;α&lt;1.
+The perturbation (p,q)→(p+(1−α)d,q−αd) leaves the output fixed and
+changes the desired difference p−q by d. This proves a loss only for the
+stated bottleneck. Retaining ordered features can defeat the
+counterexample. A softmax integral can encode side masks in separate
+channels. The empirical comparison tests a bias in learning, not a
+universal expressivity separation.</p>
+<h3 id="c-mesh-limits-and-what-the-implementation-actually-computes">C.
+Mesh limits and what the implementation actually computes</h3>
+<p>On a fixed physical side interval of length T, normalized h=N/Z uses
+N=∫Kφ and Z=∫K≥z&gt;0. Suppose the integrands have Lipschitz constants
+L₁,L₀ and ‖φ‖≤B, K≥0. A positive cell quadrature assigning each portion
+to a sample at most hmax away has errors e₁≤TL₁hmax and e₀≤TL₀hmax by
+integrating the pointwise differences. For approximate data add T times
+each integrand's uniform perturbation, and for truncation or cut cells
+add the omitted length times the corresponding sup bound. If e₀&lt;z,
+subtract the two ratios to bound the output norm error by (e₁+B
+e₀)/(z−e₀). A Lipschitz decoder multiplies this by its constant. A
+separate uniform decoder approximation term adds by triangle inequality.
+Timestamp and measurement noise must enter the perturbation bounds. Very
+small spacings amplify divided differences like ε/h and curvature like
+ε/h² until denominator floors engage. No finite precision claim follows
+without a rounding bound.</p>
+<p>This fixed-domain result applies to the global Fourier moments with
+fixed bandwidth. Six moving neighbors instead occupy a shrinking
+physical domain. If the integrand values are continuous at the query,
+any normalized positive average differs from its value there by at most
+its modulus of continuity at the maximum selected lag, since the weights
+sum to one. A fixed stencil therefore tends to a local evaluation, not a
+nonlocal integral. Endpoints use the available side and the linear
+bridge. Hard stencil changes can jump in the latent representation. In
+noiseless data the fractional bridge gate goes to zero at either end of
+each gap and enforces continuity of the mean with bounded logits for a
+fixed mesh. The numerical scale floor .012 mV means dense-grid
+consistency is not guaranteed solely by gating at knots. For noisy data
+a nonzero gate also permits jumps. A constant nonzero residual with
+shrinking gaps witnesses the first limitation at successive gap
+midpoints. There is no resolution-independence theorem for the trained
+network.</p>
+<h3 id="d-practical-scale-of-the-assumption">D. Practical scale of the
+assumption</h3>
+<p>The registered exploratory test used all 64 HH development profiles.
+Code and trace-level output. With maximum rising and falling speeds
+computed from the <strong>entire sampled trace</strong>, mean pointwise
+radius fell from 29.904 to 10.159 mV when switching from a symmetric to
+a directional constraint. The mean absolute error of the midpoint rose
+from 0.954 to 3.988 mV. A smaller worst-case radius need not yield a
+better forecast under a particular distribution. These are sampled slope
+constraints for the piecewise-linear reference, not validated continuous
+physiological limits.</p>
+<p>Projection onto the asymmetric intervals lowered PCHIP MSE very
+little, from 3.10208 to 3.10152 mV². No tick worsened beyond tolerance.
+In contrast, the feasible-looking constraint learned from observed
+secants excluded 1.950% of hidden ticks. Clipping raised mean MSE to
+3.13697 mV² and made 33 of 64 profiles worse. The symmetric observed
+rule excluded 0.888% and raised MSE to 3.14551 mV², with 41 profiles
+worse. The pointwise projection guarantee needs the truth in the set.
+These are four descriptive configurations. Neither oracle cap is an
+available surrogate input.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch7"><h2>Frozen validation</h2><p><strong>A point network beat the directional operator on 8,326 of
+10,000 synthetic cells. Reconstructing more voltage samples and treating
+them as independent evidence made gain estimates overconfident.</strong>
+These results apply to frozen models and specified simulators. External
+biological confirmation remains blocked.</p>
+<p>Evidence table · Biological release and power · Theorem register ·
+Reproduce · Baseline freeze</p>
+<h3 id="what-replicated">What replicated</h3>
+<p>All 810 saved batches passed independent reductions. The 1,000 HNN
+records and convergence and planning summaries were checked separately.
+1,813 input digests pin the local source files. Frozen sentinel checks
+used two regenerated HH profiles, two saved HNN traces and selected
+paired posterior inputs, without fitting. They address the absence of
+full saved prediction arrays. Historical calculations recovered all 20
+original decisions including 12 passes. No change to promotion.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Mean hidden CRPS, mV ↓</th>
+<th style="text-align: right;">A10</th>
+<th style="text-align: right;">Point MLP</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Historical L5, 19 keys, 291 sweeps</td>
+<td style="text-align: right;">.17936</td>
+<td style="text-align: right;">.17807</td>
+<td>Difference inconclusive</td>
+</tr>
+<tr class="even">
+<td>Earlier HH, 256 profiles</td>
+<td style="text-align: right;">.05909</td>
+<td style="text-align: right;">.05562</td>
+<td>Point lower</td>
+</tr>
+<tr class="odd">
+<td>Large HH, 10,000 profiles</td>
+<td style="text-align: right;">.05983</td>
+<td style="text-align: right;">.05654</td>
+<td>Point lower by .003285, adjusted interval .003139–.003438</td>
+</tr>
+<tr class="even">
+<td>HNN L5 pyramidal, 1,000 profiles</td>
+<td style="text-align: right;">.16093</td>
+<td style="text-align: right;">.15202</td>
+<td>Point lower by .00892, retrospective adjusted interval
+.00681–.01109</td>
+</tr>
+</tbody>
+</table>
+<p>Historical contrasts use A10 minus control. Large study and shift
+sensitivity use control minus A10 for reconstruction. Large HH also
+favored A11 (.05659) and pooled (.05835) over A10. A10 beat enhanced
+trees (.08231), earlier kernel (.07976), block Fourier (.19019) and
+cubic (.24590). No claim that the small point versus A11 difference
+matters. Historical leave-two-out means for A10 minus point remained
+positive, yet the 100k bootstrap interval still included zero. The three
+model seed spreads in each historical panel matched. Each recorded
+historical key gets one vote. Linkage to independent animals is a
+separate question.</p>
+<p>Scenario scores show point ahead on 10 of 12 supplemental conditions
+including FHN, heat, shock and periodic Burgers. Those four use native
+scaled units and include spatial reconstructions. Avoid intersystem
+averages and physiological readings of PDE crossings. A10 led at 90%
+deletion by .04967 mV [.01092,.08991] but both exceeded 2.7 mV CRPS.
+Block omission was inconclusive. A10 marginal coverage fell to 56.29%
+under correlated noise. The extended record includes a longer
+post-stimulus interval, so lower mean error cannot establish
+long-horizon stability.</p>
+<h3 id="what-matters-for-inference">What matters for inference</h3>
+<p>The paired posterior comparison used 10,000 common draws from 49 gain
+pairs and three known drives, each scored at 1 and 3 mV. At 3 mV, sparse
+gain MAE .002962 rose to .005701 under the A10 plug-in. The increase was
+.002740 [.002180,.003331]. Sets targeting at least 90% carried 99.95%
+mean posterior mass but covered 91.78%. Sparse sets assigned 99.43% and
+covered 99.35%. The paired coverage difference was −7.57 percentage
+points [−8.39,−6.77]. Content gaps use descriptive normal intervals that
+can be unreliable for near-zero miss counts. This is a deliberate
+likelihood error. The mathematical explanation and covariance-aware
+controls are in the Bayesian audit. Neither exact interpolation nor
+tempering creates an independent measurement.</p>
+<p>The 32-profile gain result also remains negative. Only aggregate
+consistency was checked here because the original paired parameter
+estimates were unavailable. Original L5 block storage lost 3.294 vs
+1.518 mV RMSE. The synthetic reserve policy reached 1.202 vs 1.564 on a
+separate 256-profile test, with slightly lower spike F1. Storage and
+posterior checks · code. The most defensible biological observation is
+historical activity-dependent error. A10 hidden RMSE rose from .054 mV
+on silent sweeps to 2.45 with multiple spikes. No external biological
+inference follows.</p>
+<h3 id="decision">Decision</h3>
+<p>Retain the separate partial result. The strongest contribution is the
+quantified cost of using reconstructions as evidence, with an explicit
+statistical mechanism. The strongest mathematical evidence is restricted
+recovery and event feasibility with independent witnesses. The strongest
+negative finding is the persistence of the matched point advantage. A
+sign-preservation qualification is required for exact count decoding.
+The historical samples checked showed zero sign changes under
+quantization. Automatic mesh convergence and per-component projection
+guarantees are unsupported. See corrections.</p>
+<p>Compared with the earlier rubric, synthetic precision, numerical
+checking and reproducibility improved. High undergraduate technical
+scope and mathematical depth are evidenced by explicit falsification,
+internal controls and reproducible proofs. Rigorous within-law
+comparisons coexist with historical reuse, limited external validity,
+heterogeneous control budgets and unresolved algorithmic and
+mathematical priority. Alignment with scientific operator learning is
+strongest in testing discretization assumptions. Personal mastery and
+SURF selection are unassessed. The evidence supports a scoped empirical
+research question. External biological, universal operator and
+top-conference novelty claims remain unsupported. No publication
+assessment predicts acceptance. Independent humans should review the
+specialized counting and gluing arguments, biological provenance and
+prior-art boundary. More same-law simulation has little value. New
+measurements require separate release. No new architecture campaign is
+justified by this audit.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch8"><h2>Why posterior confidence changes</h2><p><strong>Verdict.</strong> The identity in POSTERIOR.md holds under
+the stated construction. It cannot establish a ranking by MAE of
+posterior means, universal overconfidence, or validity of the assumed
+measurement model. These are new mathematical fixtures, independent of
+the historical numerical analysis. Plan committed at 8cdda8a before
+execution. Run <code>bash run.sh</code> here and compare stdout with
+report.json. Rational arithmetic except logs, normal probabilities and
+output conversion. All planned checks passed.</p>
+<h3 id="which-information-counts">Which information counts?</h3>
+<p>Condition throughout on fixed external information, including weights
+and design. Include observed times and any informative mask in X. If Z
+is generated by a kernel K(dz|x) using fresh randomness, the joint law
+factors as</p>
+<pre><code>π(dθ) P(dx|θ) K(dz|x) = P(dx) K(dz|x) π(dθ|x).</code></pre>
+<p>Thus π(dθ|x,z) = π(dθ|x) almost surely, including deterministic
+copies where an ordinary joint density may fail to exist. Equivalently,
+X can generate (X,Z) and projection recovers X. This is an elementary
+instance of <a
+href="https://doi.org/10.1214/aoms/1177729032">Blackwell's comparison of
+experiments</a>. The converse holds up to null events by conditional
+independence. Using Z alone may discard information. An informative
+omitted mask, shared hidden noise or weights encoding additional subject
+data can break the premise. Even if cancellation holds, a misspecified
+sparse posterior can itself be miscalibrated.</p>
+<p>For any action a(X,Z), conditioning on both observations gives
+squared risk Var(θ|X) + (a−E[θ|X])². Absolute loss is minimized by a
+conditional median since moving the action right increases error to the
+left and decreases error to the right. Both arguments extend
+componentwise to summed losses. Expected excess negative log score is
+the average conditional KL divergence from the true posterior to the
+reported distribution. For any selected credible set C(X,Z),
+prior-predictive coverage equals E[π(C|X)]. This concerns average
+coverage under the model, with no guarantee for each fixed θ. One
+matching aggregate alone cannot certify calibration.</p>
+<h3 id="binary-falsification-test">Binary falsification test</h3>
+<p>θ is uniform on {0,1}. X flips θ with probability 1/5. A genuine
+second reading Y uses independent noise conditional on θ. Its predictive
+probability of agreeing with X is 17/25. Compare Z=X, a fresh draw Z
+from P(Y|X) independent of θ given X, and Z=Y. The latter two have
+identical observable (X,Z) laws. On agreement, the posterior probability
+that θ=X is 4/5 for the synthetic draw and 16/17 for Y. On disagreement
+these probabilities are 4/5 and 1/2. A genuine acquisition therefore
+falsifies unconditional extension of the claim.</p>
+<p>With missing Y, integrate the complete-data posterior using the
+correct predictive weights, as in <a
+href="https://mc-stan.org/docs/stan-users-guide/multiple-imputation.html">Bayesian
+multiple imputation</a>. In this example (17/25)(16/17)+(8/25)(1/2)=4/5
+exactly. This integrates over hypothetical genuine observations. A
+single synthetic completion scored as genuine has different uncertainty.
+The mixture column in the raw output always discards the second value,
+including in the acquisition control.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source and likelihood</th>
+<th style="text-align: right;">MSE of mean</th>
+<th style="text-align: right;">MAE of mean</th>
+<th style="text-align: right;">MAE of median</th>
+<th style="text-align: right;">Log loss (nats)</th>
+<th style="text-align: right;">90% set coverage / assigned mass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sparse or correctly integrated</td>
+<td style="text-align: right;">.1600</td>
+<td style="text-align: right;">.3200</td>
+<td style="text-align: right;">.200</td>
+<td style="text-align: right;">.5004</td>
+<td style="text-align: right;">1 / 1</td>
+</tr>
+<tr class="even">
+<td>Copy, independent product</td>
+<td style="text-align: right;">.1799</td>
+<td style="text-align: right;">.2353</td>
+<td style="text-align: right;">.200</td>
+<td style="text-align: right;">.6151</td>
+<td style="text-align: right;">.800 / .9412</td>
+</tr>
+<tr class="odd">
+<td>Predictive draw, independent product</td>
+<td style="text-align: right;">.2024</td>
+<td style="text-align: right;">.3200</td>
+<td style="text-align: right;">.296</td>
+<td style="text-align: right;">.6401</td>
+<td style="text-align: right;">.864 / .960</td>
+</tr>
+<tr class="even">
+<td>Predictive draw, half power</td>
+<td style="text-align: right;">.1888</td>
+<td style="text-align: right;">.3776</td>
+<td style="text-align: right;">.296</td>
+<td style="text-align: right;">.5621</td>
+<td style="text-align: right;">1 / 1</td>
+</tr>
+<tr class="odd">
+<td>Genuine Y, independent product</td>
+<td style="text-align: right;">.1176</td>
+<td style="text-align: right;">.2353</td>
+<td style="text-align: right;">.200</td>
+<td style="text-align: right;">.3739</td>
+<td style="text-align: right;">.960 / .960</td>
+</tr>
+</tbody>
+</table>
+<p>Half power exactly repairs the copy because the likelihood was
+squared. It leaves disagreements at 1/2 for a predictive draw. The
+median tie rule chooses zero. The apparent MAE improvement for a copied
+observation moves the mean toward the optimal median while worsening
+probability forecasts.</p>
+<h3 id="gaussian-dependence">Gaussian dependence</h3>
+<p>Let θ, e₁, e₂ be independent standard normals, Xᵢ=θ+eᵢ, Z=X₁+u for
+independent centered normal jitter of variance j. Given θ, the
+covariance of (X₁,X₂,Z) has diagonal (1,1,1+j) and only off-diagonal
+pair Σ₁₃=Σ₃₁=1. For j&gt;0 the joint quadratic form is</p>
+<pre><code>(X₁−θ)² + (X₂−θ)² + (Z−X₁)²/j.</code></pre>
+<p>The last term cancels. At j=0 restrict to Z=X₁ and use the
+pseudoinverse. Either route gives posterior mean (X₁+X₂)/3 and variance
+1/3. The script evaluates precision weights directly.</p>
+<p>Pretending all three readings have independent unit noise and raising
+their product to power t gives variance v=1/(1+3t), mean tv(2X₁+X₂+u).
+No scalar t can match the two required equal nonzero weights. For mean
+bX₁+cX₂+d u, prior-averaged MSE R=(1−b−c)²+b²+c²+j d². Normality gives
+exact central coverage 2Φ(Φ⁻¹(.95)√(v/R))−1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>j</th>
+<th style="text-align: right;">Correct coverage</th>
+<th style="text-align: right;">Product coverage</th>
+<th style="text-align: right;">Power 2/3 coverage</th>
+<th style="text-align: right;">Power 2/3 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td style="text-align: right;">.9000</td>
+<td style="text-align: right;">.8207</td>
+<td style="text-align: right;">.8875</td>
+<td style="text-align: right;">.3580</td>
+</tr>
+<tr class="even">
+<td>1/4</td>
+<td style="text-align: right;">.9000</td>
+<td style="text-align: right;">.8118</td>
+<td style="text-align: right;">.8813</td>
+<td style="text-align: right;">.3704</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">.9000</td>
+<td style="text-align: right;">.7863</td>
+<td style="text-align: right;">.8632</td>
+<td style="text-align: right;">.4074</td>
+</tr>
+</tbody>
+</table>
+<p>Power 2/3 restores variance 1/3 but leaves excess risk. At j=0 even
+marginal noise variances are correct, isolating dependence. At j&gt;0
+both dependence and variance are misspecified. For an additional
+analytic boundary check, as t approaches zero from above, v−R = 3t +
+O(t²), so sufficiently strong tempering produces
+<strong>overcoverage</strong> despite incorrect weights. Direction of
+error depends on the model.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch9"><h2>Mathematical qualifications</h2><p>Five AI-assisted reviews. Reviewers could see prior context and
+published code. The independent proofs and programs are internal checks.
+No human signature, formal proof or claim of precedence. Lean was
+unavailable. No admitted formal statements. Each row points to a
+detailed source for hypotheses, proof, edge cases and reproducible
+tests. Letters use the requested prior-art categories. G leaves priority
+open.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim family and original source</th>
+<th>Verdict and decisive test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1–N5 derivatives, Fisher perturbation, regret</td>
+<td>Numerical register and derivation. Uniform accuracy permits wrong
+derivatives. The spectral Gram error bound assumes the same weighting
+and coordinates. Score ties and small eigenvalues matter. Positive step
+needed for scalar uniqueness. A–D.</td>
+</tr>
+<tr class="even">
+<td>N6–N11 finite stencil and quadrature</td>
+<td>Grid study. Fixed physical support, controlled quadrature error and
+a positive denominator are essential. Shrinking fixed-neighbor support
+changes the target functional. A constant residual logit and q=1/5
+alternate between .01792 and .03456 mV on dyadic grids. This
+architectural counterexample G refutes automatic convergence, without
+diagnosing the trained weights.</td>
+</tr>
+<tr class="odd">
+<td>R1–R4 directed envelopes, sharpness, radius and observation
+boxes</td>
+<td>Proof. Subtract integrated half-difference of slope caps, use
+integrated half-sum as clock. Fixed positive measure, finite boxes,
+nonempty anchored feasible class, unrestricted or admissible midpoint.
+The two extremal paths attain half-diameter error in sup and weighted
+L². Without anchoring, every constant is possible. B/D.</td>
+</tr>
+<tr class="even">
+<td>R5–R7 timestamp, variation and curvature</td>
+<td>Counterexamples. Marginal timing inflation can lose dependence.
+Isolated chord bound requires sufficient regularity for integrating the
+second derivative. An a.e. bound alone is insufficient. A joint multigap
+witness must share slopes. B, H for the unqualified reading.</td>
+</tr>
+<tr class="odd">
+<td>D1–D3 sign permissions, parity and separation</td>
+<td>Counting review. The binary rise count equals (flips + final −
+initial)/2. Missing endpoints require a union. The deletion argument for
+dwell alone need not survive coupled voltage restrictions. The DP must
+keep the full future-relevant state, strict endpoints and unions with
+holes. C/G.</td>
+</tr>
+<tr class="even">
+<td>D4 recording information</td>
+<td>For 3176 free ticks, totals 0…1588 require 11 fixed bits with shared
+framing. No timestamp or waveform reconstruction follows. Packet tests.
+The gap deficit floor(flips/2) is exact on a common sign sequence. The
+software exception is H. For x&lt;0 cap voltage code at 2559, otherwise
+floor it at 2560, before decoding. Historical sign check.</td>
+</tr>
+<tr class="odd">
+<td>J1–J3 marginal feasibility, loss, multigrid order</td>
+<td>Joint review. Compatible chain flows glue. The five-stride reduction
+has specific retained marginals. Exhaustive finite checks and LP support
+verify those cases. Adding observations cannot reduce raw counts on
+nested paths. Conditional statements require common information. A
+projection with the true target feasible decreases combined squared loss
+with matching weights. A counterexample raises absolute loss and can
+worsen either component. B/D, G for the exact specialized
+reduction.</td>
+</tr>
+<tr class="even">
+<td>P1–P4 posterior and risk</td>
+<td>Proof and exact fixtures. A parameter-independent kernel given the
+measured X and fixed weights leaves the posterior unchanged, including
+deterministic reconstructions. Genuine new measurements can change it.
+Correct posterior means minimize squared loss. MAE need not rank means
+the same way. A/B/D.</td>
+</tr>
+<tr class="odd">
+<td>S1 functional sensitivity</td>
+<td>A B-Lipschitz functional maps a radius-R error into at most BR by
+definition. Two indistinguishable outputs Δ apart force at least Δ/2
+worst error by triangle inequality. Threshold counts lack this
+continuity without a margin. B.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="originality-boundary">Originality boundary</h3>
+<p>Search record, 1 January 2027. The linked audits above give precise
+arguments, checked source locations and applicable domains. Additional
+search terms included order-preserving contraction, Markov sufficient
+information, single imputation uncertainty and simulation-based
+calibration. <a href="https://doi.org/10.1214/aoms/1177729032">Blackwell
+1953</a> provides comparison of experiments. <a
+href="https://arxiv.org/abs/1804.06788">Talts et al. 2018</a> discuss
+simulation-based calibration. Our diagnostic measures achieved posterior
+set content versus truth inclusion under a finite prior. It does not
+establish full distributional calibration. <a
+href="https://ictp.acad.ro/jnaat/journal/article/download/2001-vol30-no1-art8/Mustata-pdf">Mustață
+2001, theorem 2</a> and <a
+href="https://www.ladispe.polito.it/corsi/Seminar/c3l04/material/MiNo04.pdf">Milanese
+and Novara 2004, theorem 7</a> materially limit originality of the
+extension and midpoint claims. The two-scan separation certificate and
+specialized overlapping-grid polytope are the strongest candidates for
+additional priority review. No strict improvement over all prior
+formulations was proved.</p>
+<a href="#contents">Back to chapters ↑</a></section><section id="ch10"><h2>Biological eligibility</h2><p>No external outcomes were accessed. The directed edge list
+lineage.csv records sources and plausible overlap hypotheses, with
+links. Its classes follow the assignment. A indicates a potential
+population match. No entry has established donor independence. A shared
+lab warrants linkage checks even between different exports.</p>
+<h3 id="binding-decisions">Binding decisions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Requirement and authority</th>
+<th>Finding</th>
+<th>Required action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phase 21 joint model minus forest, three measured histories. Both
+upper paired 95% limits below zero on energy and occurrence Brier in
+<strong>each</strong> panel</td>
+<td>Failed. Original pairs show energy +.11088 [.03735,.18455] mouse and
++.30771 [.15923,.46959] human. Brier −.01863 [−.03081,−.00699] and
++.02587 [−.00665,.07852].</td>
+<td>No release. New study would need prospectively approved evidence and
+separate permission.</td>
+</tr>
+<tr class="even">
+<td>Same safeguards on degradation</td>
+<td>Uncleared. At most .25 mV RMSE, .025 count CRPS, .02 fine pooled F1,
+.025 absolute 90% coverage deviation, 5 mV peak error and 3× scoring
+cost.</td>
+<td>All must hold. Reconstructing an observed sweep cannot pass a
+forecasting gate.</td>
+</tr>
+<tr class="odd">
+<td>Release and later restriction</td>
+<td>Failed and withheld. 121 reserved UHN assets have no verified
+independent donor count. Szeged 10⁻¹² conversion unresolved.</td>
+<td>Require signed authority, provenance, unit and timing verification.
+No outcome access for this audit.</td>
+</tr>
+<tr class="even">
+<td>26, 27, 28</td>
+<td>Historical roles only. Keep B−A,C−A,C−B,B−D,F−A,F−E, simultaneous
+six-test rule and min(.05, .1 training SD) noninferiority for its
+specific endpoints.</td>
+<td>No substitution of model, detector or reconstruction score.</td>
+</tr>
+<tr class="odd">
+<td>Donor identity, power and pre-access freeze</td>
+<td>Unresolved. No authorized, disjoint donor list or signed
+release.</td>
+<td>Resolve subject→specimen→session→trace→export links, compare
+institution/date IDs and hashes with every used, reserved and excluded
+set via steward. Issue a separate signed mapping and preprocessing hash
+before outcome access.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="catalogue-audit--2027-01-01-utc">Catalogue audit · 2027-01-01
+UTC</h3>
+<p>Public API snapshot and collector limited to DANDI catalogue
+versions. All four queried releases are open CC BY 4.0. Respectively
+000020, 001455, 000005 and 000023 report 4435/1040, 1528/424, 148/55 and
+318/56 files/subject fields. The subject field can represent specimens.
+For <a href="https://dandiarchive.org/dandiset/000020">000020</a>, see
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7781065/">Gouwens et
+al.</a>. The historical metadata scan found zero literal prefix matches
+against 480 numeric IDs. This cannot rule out aliases, shared animals or
+multiple exports. No new asset enumeration or restricted waveform
+inspection. Unknown for eligibility unless explicitly recorded are
+batch-specific sampling, physical conversion, offset, units, hardware
+filtering, chronology, duration, verified unique cells and donors, exact
+layers and type, license outside these releases, session dates and
+overlaps. No unverified count enters power.</p>
+<p>Search record, public web and official catalogue. Queries used DANDI
+IDs, mouse somatosensory cortical intracellular, PV mouse V1 current
+clamp, Allen human Patch-seq, CRCNS visual slice, EBRAINS patch clamp
+interneurons, GigaDB somatosensory, NeuroMorpho L5 pv, IBL brain wide
+map, Zenodo mouse patch clamp Scala, Figshare PV current steps and
+university-hosted cortical whole-cell data. The latter searches yielded
+no verified donor-matched alternative. This is a ranked screen with
+unresolved metadata, not an exhaustive census.</p>
+<h3 id="power-and-proposed-single-use-protocol-locked-closed">Power and
+proposed single-use protocol, locked closed</h3>
+<p>Historical design estimates paired SD, normal MDE and full width at
+100 donors, and sample sizes at 80/90/95% for 2.5/5/10/15/20% effects
+with one or five endpoints. Values below ten are asymptotic artifacts.
+F1 is conditional on defined trains, and fractions of baseline F1 may
+exceed attainable headroom. No powering on extrapolated spikes.
+Resampling uses centered paired donor contrasts from 19 L5 keys, a
+one-sided decision using the upper endpoint of a two-sided 95% t
+interval, 100,000 trials per size. The hypothetical effect reverses the
+observed mean. At 2.5% gain with twice the SD, power for 10/20/30 donors
+is .587/.890/.977. Worst Monte Carlo SE .00159. Population uncertainty
+is much larger.</p>
+<p>Hierarchy treats 1–3 cells, 4–24 sweeps, 1–5 masks, 100 effective
+queries as varying cluster sizes. Conditional Gaussian means share an
+empirical donor effect inflated 1.5×. Sweep SD is historical within-key
+SD. Cell, mask and query SD .002, .003 and .03 mV are assumptions. At 30
+donors power .984 for the same hypothetical shift. Neither the
+correlation structure nor the external variance is established. The
+earlier 360 simulation-only scenarios are separate.</p>
+<p>Prospective reconstruction only, conditional on all releases. Require
+50 eligible independent animals at a separate collecting lab, register
+at most 63 consecutively ordered donors by immutable acquisition ID
+before measurement for 20% expected exclusions. Take first 50 eligible,
+stop as inconclusive if fewer. This margin protects against unstable
+variance estimates. Include mouse V1 layer 5 aspiny neurons with
+documented morphology and positive step protocol, four or more
+chronological sweeps, acquisition QC passed, aligned current and
+voltage, .02 ms native step, 3176 consecutive samples aligned to the
+original Phase 26 window. Require documented comparable filters, finite
+samples, no clipping, trace gaps or disputed polarity. Apply documented
+gain and offset to SI units then convert to mV and nA. No filtering or
+interpolation. Reject undocumented conversions before scoring. Other
+rates require separate descriptive native-rate studies.</p>
+<p>Use every eligible sweep from fourth onward, group by cell then donor
+equally. Endpoints plus ticks 10:3175:10 retained independently with
+probability .7 using NumPy PCG64 seed sequence [9109001,donor index,cell
+index,sweep index], zero based in acquisition order. No simulated
+measurement noise. Use unchanged A10 and point ensembles, historical
+biological scales and feature code in the lock. Single primary endpoint
+hidden native Gaussian CRPS A10 minus point. Use 100000 paired donor
+draws seed 9109002, percentile 95% upper below zero and mean decrease
+≥2.5% of point for practical success. Secondary RMSE, centered error,
+raw count MAE, F1 ±0.5/1/2 ms, width and coverage descriptive only.
+Exclude double silence from F1 with denominators. No replacement,
+interim analyses or retuning. Any missing primary output stops
+confirmation. Analysis routine. Protocol and code digests alone cannot
+authorize access.</p>
+<a href="#contents">Back to chapters ↑</a></section><h2>Background reading</h2><ul><li><a href="https://neuronaldynamics.epfl.ch/online/">Neuronal Dynamics</a> introduces voltage, ion channels and spike generation.</li><li><a href="https://doi.org/10.7554/eLife.51214">Human Neocortical Neurosolver</a> describes the multicompartment modeling framework.</li><li><a href="https://www.jmlr.org/papers/v24/21-1524.html">Neural Operator</a> develops the function-space interpretation of operator learning.</li><li><a href="https://doi.org/10.1017/S0962492910000061">Inverse Problems, A Bayesian Perspective</a> develops likelihoods and posterior inference.</li><li><a href="https://doi.org/10.1198/016214506000001437">Strictly Proper Scoring Rules</a> explains probabilistic forecast evaluation.</li></ul></main><footer><div>NeuroOperator · <a href="https://github.com/SatvikSaluja/NeuroOperator">Research repository</a> · <a href="assets/claims.csv">Download evidence table</a></div></footer></body></html>
