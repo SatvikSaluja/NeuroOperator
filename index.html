@@ -1,6 +1,299 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What can a reconstructed neuron tell us? · NeuroOperator</title><link rel="stylesheet" href="style.css"></head><body><header><nav><strong>∿ NeuroOperator</strong><a href="index.html">Overview</a><a href="guide.html">Research guide</a><a href="cortical.html">Cortical benchmark</a></nav></header><div class="hero"><div><small>Satvik Saluja · Computational neuroscience</small><h1>What can a reconstructed neuron tell us?</h1><p>NeuroOperator studies how sparse electrical recordings shape what we can recover about spikes, ion channels and the uncertainty of a biological estimate.</p><a class="button" href="guide.html">Explore the research guide →</a></div></div><main class="overview"><h2>Three experimental findings</h2><div class="cards"><article><b>+92.5%</b><h3>Parameter error</h3><p>At 3 mV noise, treating reconstructed voltages as independent evidence nearly doubled mean absolute gain error in a controlled Hodgkin–Huxley experiment.</p></article><article><b>54.3%</b><h3>Crossings missed</h3><p>Reducing historical layer 5 aspiny recordings to 2 kHz hid over half of the reference zero crossings in both development and shifted cohorts.</p></article><article><b>8,326 / 10,000</b><h3>Point-network wins</h3><p>A point MLP gave a better probabilistic reconstruction score than the proposed directional operator on most synthetic Hodgkin–Huxley profiles.</p></article></div>
-<h2>From voltage to biological inference</h2><p>Time stamps and stimulation describe what the electrode sampled. The model estimates voltage between observed times. Comparing estimates with withheld measurements tests reconstruction. Comparing inferred conductances with known simulator inputs tests whether that reconstruction helps scientists recover the mechanism.</p>
-<figure><img src="assets/spike.svg" alt="Schematic of voltage rising and falling during an action potential"><figcaption>A narrow spike can peak between retained samples. The diagram shows the stages of a typical action potential. Illustration by Chris 73, Diberri and tiZom. <a href="https://commons.wikimedia.org/wiki/File:Action_potential_basic_shape.svg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure>
-<h2>How the experiments fit together</h2><ol><li><strong>Fit a simulated neuron.</strong> Generate traces from known conductances, fit them under time and simulator-call budgets, then compare waveform and parameter errors.</li><li><strong>Measure sampling loss.</strong> Downsample real recordings, match missing crossings to physiological peak detectors and use preceding sweeps to forecast the next response.</li><li><strong>Hide and reconstruct.</strong> Score held-out voltage distributions from frozen directional, point-network and tree models under familiar and shifted sampling conditions.</li><li><strong>Audit scientific inference.</strong> Compare the exact posterior from genuine sparse observations with a plug-in likelihood across 10,000 matched parameter draws at two noise levels.</li></ol>
-<h2>Where the methods struggled</h2><p>In the historical L5 comparison, the difference between A10 and the point MLP was inconclusive. Directional A10 led under 90% random deletion, where both models had high error. Adaptive stimulation failed to establish a recovery advantage. Independent external biological replication and human mathematical review remain open.</p>
+<aside aria-label="Page contents"><a href="#question">Question</a> · <a href="#design">Study design</a> · <a href="#inference">Inference</a> · <a href="#biology">Recordings</a> · <a href="#reconstruction">Reconstruction</a> · <a href="#fitting">Fitting</a> · <a href="#limits">Failures</a> · <a href="#audit">Validation</a></aside><h2 id="question">Which measurements carry information about a
+neuron?</h2>
+<p>An electrode records membrane voltage while a scientist injects
+current. The scientific target might be the time of a spike, the number
+of spikes in the next response, or a sodium conductance that generated
+the waveform. Each target asks a different question of the same
+recording. A method can score well on one and perform poorly on
+another.</p>
+<p>Imagine two successive samples at −60 mV. A quiet neuron and a neuron
+that spiked and returned to rest between the samples can produce the
+same pair. A learned model can use other recordings to estimate which
+history is more plausible. Its estimate inherits uncertainty about what
+occurred inside that gap. The project follows that uncertainty from the
+recording through the reconstruction and into a scientist’s estimate of
+a biological parameter.</p>
+<figure><img src="assets/spike.svg" alt="Schematic of voltage rising and falling during an action potential"><figcaption>A narrow spike can peak between retained samples. The diagram shows the stages of a typical action potential. Illustration by Chris 73, Diberri and tiZom. <a href="https://commons.wikimedia.org/wiki/File:Action_potential_basic_shape.svg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure><h2 id="design">How to read the experiments</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Experiment</th>
+<th>What the model receives</th>
+<th>What the researcher can check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mechanistic fitting</td>
+<td>Stimulus and synthetic target voltage</td>
+<td>The simulator’s original conductances, voltage trajectory and spike
+times</td>
+</tr>
+<tr class="even">
+<td>Biological forecasting</td>
+<td>Three previous responses, requested current and pre-stimulus
+summaries</td>
+<td>Spike count in the subsequent recorded response</td>
+</tr>
+<tr class="odd">
+<td>Within-sweep reconstruction</td>
+<td>Retained measurements on either side of a gap</td>
+<td>Actual voltage values withheld inside the gap</td>
+</tr>
+<tr class="even">
+<td>Posterior inference</td>
+<td>Sparse noisy measurements, optionally supplemented by reconstructed
+values</td>
+<td>Known gain pair and whether the reported uncertainty set contains
+it</td>
+</tr>
+</tbody>
+</table>
+<p>Simulations supply known parameters and allow repeated measurements
+under controlled noise. Historical recordings supply actual spike shapes
+and cell-to-cell variation. The recorded voltage supports an empirical
+check on missing events. The underlying ion-channel conductances in
+those recordings have no corresponding ground-truth label in this
+study.</p>
+<h2 id="inference">Why reconstructed samples can produce false
+confidence</h2>
+<p>The strongest controlled experiment used 49 possible pairs of sodium
+and potassium gains and three known stimulation drives. The
+investigators evaluated the same 10,000 synthetic draws at 1 and 3 mV
+measurement noise. With a finite list of possible gains, they could
+calculate the posterior from the sparse measurements directly and
+compare each estimate with the gains used to simulate that cell.</p>
+<p>The second analysis filled missing values using the frozen A10 model
+and entered those predictions into the likelihood as independent
+measurements. Suppose a reconstruction places a voltage peak between two
+retained observations. Every predicted point along that peak draws on
+the same observed neighbors. Multiplying their likelihood contributions
+independently gives the inferred peak repeated influence over the
+estimated conductance.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outcome at 3 mV noise</th>
+<th style="text-align: right;">Exact sparse analysis</th>
+<th style="text-align: right;">A10 reconstruction plug-in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean absolute gain error</td>
+<td style="text-align: right;">0.002962</td>
+<td style="text-align: right;">0.005701</td>
+</tr>
+<tr class="even">
+<td>Average probability assigned to the reported set</td>
+<td style="text-align: right;">99.43%</td>
+<td style="text-align: right;">99.95%</td>
+</tr>
+<tr class="odd">
+<td>Fraction of sets containing the true gain pair</td>
+<td style="text-align: right;">99.35%</td>
+<td style="text-align: right;">91.78%</td>
+</tr>
+</tbody>
+</table>
+<p>The sets targeted at least 90% probability. A discrete posterior can
+place almost all its mass on a single gain pair, so its reported mass
+can exceed that target substantially. The calibration question is
+whether sets assigned nearly 100% probability actually contain the
+correct answer nearly every time. Under the plug-in analysis they missed
+in roughly eight of every hundred cases. The paired coverage difference
+was −7.57 percentage points, with an adjusted interval from −8.39 to
+−6.77 points.</p>
+<p>If a reconstruction Z uses only the observed data X and independent
+random noise, then the conditional posterior satisfies <strong>p(θ | X,
+Z) = p(θ | X)</strong> for a fixed trained model. The experiment
+quantifies the cost of violating this dependence assumption under a
+specified simulator and likelihood. <a href="guide.html#ch8">Read the
+posterior audit</a>.</p>
+<h2 id="biology">What the biological recordings revealed</h2>
+<p>At 2 kHz an electrode trace retains one value every 0.5 ms. The time
+a narrow peak spends above zero can be shorter than that interval.
+Downsampling the same recording lets the investigator measure precisely
+which reference crossings disappear. The measured losses varied from 0%
+in the main mouse cohort and 0.5% in L2/3 spiny cells to approximately
+54.3% in both historical L5 aspiny groups. All 623 missed L5 crossings
+matched distinct detector-supported peaks. This comparison concerns the
+specified threshold, sampling procedure and populations.</p>
+<p>The forecasting study then asked what information from a previous
+sweep helps predict a subsequent one. The historical collection
+contained 267 donor identifiers, 4,560 recordings and 3,759 forecasting
+queries. The shifted L5 comparison contained 19 donor identifiers and
+291 queries. Acquisition indices supplied sweep order because tied
+timestamps limited independent confirmation of chronology.</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Information from the preceding responses</th>
+<th style="text-align: right;">Next-response count MAE ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Standard 2 kHz history</td>
+<td style="text-align: right;">0.882</td>
+</tr>
+<tr class="even">
+<td>Standard 10 kHz history</td>
+<td style="text-align: right;">0.655</td>
+</tr>
+<tr class="odd">
+<td>Upgrade only the historical counts to 10 kHz</td>
+<td style="text-align: right;">0.644</td>
+</tr>
+<tr class="even">
+<td>Use 10 kHz history with degraded counts</td>
+<td style="text-align: right;">0.897</td>
+</tr>
+<tr class="odd">
+<td>Apply a learned correction using only 2 kHz inputs at inference</td>
+<td style="text-align: right;">0.725</td>
+</tr>
+<tr class="even">
+<td>Use a simple 2 kHz peak detector</td>
+<td style="text-align: right;">0.765</td>
+</tr>
+</tbody>
+</table>
+<p>Upgrading just the counts retained the measured forecasting benefit.
+Degrading those counts largely removed it even with the finer history.
+The low-rate correction recovered about 69% of the observed improvement,
+calculated as (0.882 − 0.725) / (0.882 − 0.655). Its advantage over
+simple peak detection was inconclusive after adjustment for multiple
+comparisons. These results identify the historical count as a useful
+summary in this cohort. Independent external biological validation
+remains open.</p>
+<figure>
+<img loading="lazy" src="assets/rates.png" alt="Project figure comparing historical sampling rates in the biological forecasting experiment">
+<figcaption>
+Sampling-rate comparison from the historical forecasting study.
+<a href="guide.html#ch3">Read the acquisition and evaluation
+protocol</a>.
+</figcaption>
+</figure>
+<h2 id="reconstruction">How the neural reconstruction was tested</h2>
+<p>For each missing time point, the directional operator A10 starts with
+a straight line between the observed endpoints. It uses the surrounding
+voltage values, their physical time offsets, slopes, curvature and
+stimulation information to learn a correction. Separate weighted
+summaries describe observations to the left and right. For noiseless
+data the correction vanishes at each endpoint. A point multilayer
+perceptron (MLP) provides a control for how much the explicit
+directional integration contributes.</p>
+<p>Frozen models predicted distributions for hidden measurements. The
+continuous ranked probability score (CRPS) penalizes discrepancies
+between a predicted distribution and the observed outcome. A lower score
+indicates a better probabilistic prediction. Scoring only the hidden
+samples prevents exact agreement at the retained endpoints from
+inflating performance.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mean hidden CRPS, mV ↓</th>
+<th style="text-align: right;">Historical L5</th>
+<th style="text-align: right;">10,000 Hodgkin–Huxley profiles</th>
+<th style="text-align: right;">1,000 multicompartment HNN profiles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Directional A10</td>
+<td style="text-align: right;">0.17936</td>
+<td style="text-align: right;">0.05983</td>
+<td style="text-align: right;">0.16093</td>
+</tr>
+<tr class="even">
+<td>Point MLP</td>
+<td style="text-align: right;">0.17807</td>
+<td style="text-align: right;">0.05654</td>
+<td style="text-align: right;">0.15202</td>
+</tr>
+<tr class="odd">
+<td>Enhanced ExtraTrees</td>
+<td style="text-align: right;">0.19001</td>
+<td style="text-align: right;">0.08231</td>
+<td style="text-align: right;">0.36044</td>
+</tr>
+</tbody>
+</table>
+<p>The historical A10–MLP difference was inconclusive. The larger
+synthetic comparisons favored the point MLP. At 90% random deletion A10
+led by 0.04967 mV, although both scores exceeded 2.7 mV. Missingness
+changes the task, and a ranking averaged over ordinary sampling
+conditions can conceal a reversal under severe deletion. <a
+href="guide.html#ch5">Inspect the matched comparisons</a>.</p>
+<h2 id="fitting">Can a good voltage fit recover the mechanism?</h2>
+<p>In an earlier 20-parameter study on 32 synthetic neurons, the learned
+initialization and numerical refinement reached 0.1327 mV RMSE after
+five minutes, compared with 0.1965 mV for CMA-ES. By one hour CMA-ES
+reached 0.00209 mV and the hybrid reached approximately 0.00246 mV. At
+that budget the hybrid achieved perfect spike F1 at ±0.5 ms, yet zero of
+its 32 fits reached the normalized parameter MAE target of 0.01.</p>
+<p>One explanation is that several conductances can compensate for each
+other under the tested stimuli. A sensitivity matrix records how the
+voltage changes when a parameter changes slightly. Directions in
+parameter space with small waveform changes are difficult to distinguish
+from voltage alone. In a separate ensemble experiment, spike F1 reached
+0.998 while relative sensitivity-matrix error remained 72.5%. Testing
+the waveform, its derivatives and the fitted parameters exposes three
+distinct sources of error.</p>
+<h2 id="limits">Which hypotheses failed?</h2>
+<ul>
+<li><strong>Adaptive stimulation.</strong> In a separate 10-dimensional
+local HNN inference task, feedback changed experiment choices in only 6
+of 128 evaluation profiles. Adaptive MAE of 0.010950 and frozen-center
+MAE of 0.010953 gave little evidence for a feedback benefit.</li>
+<li><strong>Consistency as a guarantee of accuracy.</strong>
+Reconciliation increased Hodgkin–Huxley crossing-count MAE from 0.509 to
+0.749 and decreased heat-equation error from 0.325 to 0.229. A
+mathematical constraint specifies which outputs can coexist. Its benefit
+depends on which predictions supply reliable information.</li>
+<li><strong>Automatic resolution transfer.</strong> With a fixed number
+of neighbors, refining a grid shrinks the physical interval seen by the
+local model. Exact agreement at recorded points leaves room for errors
+between them. The audit gives a counterexample to automatic
+convergence.</li>
+<li><strong>General biological or architectural superiority.</strong>
+Historical sweeps support the sampling result. The point network won the
+major synthetic reconstruction comparisons, and a tree attained the best
+historical 10 kHz count MAE. External biological replication and
+independent human review of the specialized proofs remain
+outstanding.</li>
+</ul>
+<h2 id="audit">What the validation checked</h2>
+<p>The final audit checked 810 saved simulation batches, matched 34
+frozen model and calibration artifacts and reproduced ten statistical
+tables byte for byte. Saved-output replay checks the reductions from
+archived results. Selected regenerated inputs provide a narrower check
+on simulation execution. The counts of draws, sweeps, donors and
+reconstructed voltage ticks describe different experimental units.
+Repeated sweeps from one donor share biological characteristics and
+belong together when estimating uncertainty across donors.</p>
+<p><a href="guide.html#ch7">Read the frozen validation chapter</a> · <a
+href="assets/claims.csv">Download the comparison registry</a></p>
 <figure><a href="assets/audit.svg"><img src="assets/audit.svg" alt="Final study plots of model comparisons, posterior coverage and distribution shifts"></a><figcaption>Frozen validation results. Select the figure to inspect its panels at full size. <a href="assets/claims.csv">Download the comparison registry</a>.</figcaption></figure><p><a class="button" href="guide.html">Read methods, derivations and limitations →</a></p></main><footer><div>NeuroOperator · <a href="https://github.com/SatvikSaluja/NeuroOperator">Research repository</a> · <a href="assets/claims.csv">Download evidence table</a></div></footer></body></html>
