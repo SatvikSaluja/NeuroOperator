@@ -12,7 +12,13 @@ python3 -m pip install -r validation/requirements.txt
 bash validation/run.sh
 ```
 
-One CPU thread trains a fresh directional model on 32 synthetic neurons, scores eight held-out traces and checks predictions against [reference values](results/demo.json). Replacing the hidden values with NaNs must preserve the input features. A separate posterior smoke test passes that same model to both network slots to test normalization, equality and rejection of stale or damaged batches. This small training exercise has different weights and scope from the full ensemble comparison.
+One CPU thread trains a fresh directional model on 32 synthetic neurons, scores eight held-out traces and checks predictions against [reference values](results/demo.json). Replacing the hidden values with NaNs must preserve the input features. A second network trains the point architecture on the same training traces. The smoke test checks that their posteriors differ, tests normalization and spectral padding, and rejects stale, malformed and damaged cache entries. This small training exercise has different weights and scope from the full ensemble comparison.
+
+### Full public control replay
+
+Run `bash validation/controls.sh` in the same environment. It recreates the simulator bank and all 10,000 paired draws at **both** noise levels for measured sparse, measured dense, overweighted sparse and cubic Hermite interpolation. A separate implementation rebuilds the random observation indices and uses direct squared residuals. It checks all published summary columns for those controls overall and by drive, covering 80,000 method evaluations. No checkpoint or recording download is needed. Run `python validation/verify.py` for the cross-table and blind-kit checks.
+
+The [review record](review/README.md) documents the historical eligibility screen, synthetic scoring checks and power sensitivity. The proposed external evaluation remains closed.
 
 ## Evidence and version map
 
@@ -41,9 +47,9 @@ Replacing only historical counts with higher-rate counts met the 0.05 noninferio
 | Model | Parameters per network | Peak training process RSS, largest of five Linux runs | Warm single trace | Batch 16 per trace |
 |---|---:|---:|---:|---:|
 | A10 | 19,014 | 549.6 MiB | 32.78 ms | 27.88 ms |
-| Point | 18,714 | 549.5 MiB | 16.24 ms | 14.08 ms |
+| Point | 18,714 | 549.9 MiB | 16.24 ms | 14.08 ms |
 
-One-thread inference includes features, five networks and marginal calibration. Training RSS includes interpreter overhead. The timing fixture has only 16 examples. A10 lost on both speed and mean CRPS there. On historical L5 it improved CRPS versus trees by 5.61%, below the 10% target, with three favorable seeds out of five. This explains the failed C01 status despite an interval below zero. All 20 comparisons were required and 12 passed.
+[Raw repeat timings](results/latency.csv) and [five-seed training records](results/training.csv) give the source for this table. Warm times are medians of five calls on the first example or first 16 development examples. RSS is the maximum process reading in KiB divided by 1024. One-thread inference includes features, five networks and marginal calibration. Training RSS includes interpreter overhead. The timing fixture has only 16 examples. A10 lost on both speed and mean CRPS there. On historical L5 it improved CRPS versus trees by 5.61%, below the 10% target, with three favorable seeds out of five. This explains the failed C01 status despite an interval below zero. All 20 comparisons were required and 12 passed.
 
 * Feedback changed only 6/128 choices in the local adaptive design study. Recovery superiority remained inconclusive.
 * Perfect spike F1 in the 32-profile fitting study coincided with 0/32 fits meeting the stringent normalized gain criterion.
@@ -75,3 +81,9 @@ Median per-trial error was zero at reported precision in both main arms. The 99t
 [Group sizes and standard errors](results/grid.csv) · [Both noise levels, both estimators, tail risks and all seven controls](results/posterior.csv)
 
 Each row in the full table averages over profiles, with a separate all-drives row. The columns mae and mse use the posterior mean. The median-prefixed columns use coordinatewise posterior medians. Tail summaries use per-trial mean absolute gain error from the posterior mean. Columns above_025 and above_050 report exceedance fractions with an added 1e-8 numerical tolerance. These exploratory comparisons leave the original preregistered decisions intact.
+
+### How uncertain are the comparisons?
+
+[Paired differences](results/paired.csv) subtract sparse scores from A10 within each trial. At 3 mV the posterior-median MAE difference was +0.0033075 with a pointwise 95% interval of 0.0029274 to 0.0037125. Using posterior means, 240 cases worsened by over 0.05 and 14 improved by over 0.05. Those counts compare paired errors directly. The above_050 field in the main table counts single-arm errors. Each interval uses 10,000 percentile resamples of whole paired profiles, overall or inside a drive group. These retrospective intervals are unadjusted. The original [multiplicity-adjusted comparisons](results/claims.csv) remain separate.
+
+The [gain grid](results/grid.csv) now includes pointwise 95% Wilson intervals on coverage. For example, observing all 61 successes still gives a lower bound near 94.1%. A zero estimated standard error at a boundary does not establish certainty.

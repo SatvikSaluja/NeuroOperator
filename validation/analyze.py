@@ -5,14 +5,14 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from posterior import ARMS, GAINS, DRIVES, LEVELS, NOISE, valid
+from posterior import ARMS, GAINS, DRIVES, NOISE, valid, draws
+from metrics import metrics, summarize
+from scipy.stats import binomtest
 
 from settings import RESULTS as out
 
 folder = Path(sys.argv[1])
-rng = np.random.default_rng(9104703)
-target = rng.integers(49, size=10000)
-drive = rng.integers(3, size=10000)
+target, drive = draws()
 parts = []
 for j in range(0, 10000, 32):
     path = folder / f"{j}.npz"
@@ -26,55 +26,65 @@ for j in range(0, 10000, 32):
         parts.append(raw["logp"])
 logs = np.concatenate(parts, axis=1)
 rows = []
+paired = []
+bootstrap = np.random.default_rng(20270102)
 maps = []
 for n, sigma in enumerate(NOISE):
     for k, model in enumerate(ARMS):
         lp = logs[n, :, k]
-        w = np.exp(lp)
-        mean = w @ GAINS
-        grid = w.reshape(-1, 7, 7)
-        median = np.stack(
-            [LEVELS[(grid.sum(axis=a).cumsum(1) >= 0.5).argmax(1)] for a in (1, 2)],
-            axis=1,
-        )
-        diff = mean - GAINS[target]
-        alt = median - GAINS[target]
-        order = np.sort(w)[:, ::-1]
-        ix = np.arange(len(w))
-        selected = w >= order[ix, (order.cumsum(1) >= 0.9).argmax(1), None]
-        frame = pd.DataFrame(
-            dict(
-                mae=abs(diff).mean(1),
-                mse=(diff**2).mean(1),
-                median_mae=abs(alt).mean(1),
-                median_mse=(alt**2).mean(1),
-                coverage=selected[ix, target],
-                content=(w * selected).sum(1),
-                nll=-lp[ix, target],
-            )
-        )
+        frame = metrics(lp, target)
+        if model == "A10":
+            neural = frame
+        if model == "sparse":
+            for group in [-1, 0, 1, 2]:
+                mask = drive == group if group >= 0 else np.ones(len(drive), bool)
+                fields = ["mae", "median_mae", "mse", "median_mse", "coverage"]
+                delta = (
+                    neural[fields].to_numpy(float)[mask]
+                    - frame[fields].to_numpy(float)[mask]
+                )
+                # Resample whole matched profiles, sharing the resampled IDs across metrics.
+                draws_of_means = []
+                for _ in range(100):
+                    idx = bootstrap.integers(len(delta), size=(100, len(delta)))
+                    draws_of_means.append(
+                        np.column_stack([v[idx].mean(1) for v in delta.T])
+                    )
+                bounds = np.quantile(np.vstack(draws_of_means), [0.025, 0.975], axis=0)
+                for field, x, ci in zip(fields, delta.T, bounds.T):
+                    paired.append(
+                        dict(
+                            sigma=sigma,
+                            drive="all" if group < 0 else DRIVES[group],
+                            metric=field,
+                            n=len(x),
+                            mean_delta=x.mean(),
+                            low=ci[0],
+                            high=ci[1],
+                            paired_median=np.median(x),
+                            below_minus_05=int((x < -0.05).sum())
+                            if field == "mae"
+                            else None,
+                            above_plus_05=int((x > 0.05).sum())
+                            if field == "mae"
+                            else None,
+                        )
+                    )
         for d in [-1, 0, 1, 2]:
             f = frame if d == -1 else frame[drive == d]
-            vals = f.mae
             rows.append(
                 dict(
                     sigma=sigma,
                     model=model,
                     drive="all" if d == -1 else DRIVES[d],
-                    n=len(f),
-                    **f.mean().to_dict(),
-                    p50=vals.median(),
-                    p90=vals.quantile(0.90),
-                    p95=vals.quantile(0.95),
-                    p99=vals.quantile(0.99),
-                    worst1=vals.nlargest(int(np.ceil(0.01 * len(f)))).mean(),
-                    worst5=vals.nlargest(int(np.ceil(0.05 * len(f)))).mean(),
-                    above_025=(vals > 0.025 + 1e-8).mean(),
-                    above_050=(vals > 0.05 + 1e-8).mean(),
+                    **summarize(f),
                 )
             )
         if sigma == 3 and model in ["sparse", "A10"]:
             for (a, b), group in frame.groupby([drive, target]):
+                interval = binomtest(
+                    int(group.coverage.sum()), len(group)
+                ).proportion_ci(method="wilson")
                 maps.append(
                     dict(
                         model=model,
@@ -85,6 +95,8 @@ for n, sigma in enumerate(NOISE):
                         mae=group.mae.mean(),
                         coverage=group.coverage.mean(),
                         coverage_se=group.coverage.sem(),
+                        coverage_low=interval.low,
+                        coverage_high=interval.high,
                         mae_se=group.mae.sem(),
                     )
                 )
@@ -95,6 +107,7 @@ for col in ["mae", "nll", "coverage", "content"]:
     np.testing.assert_allclose(
         overall.loc[old.index, col], old[col], atol=1e-7, rtol=1e-6
     )
+pd.DataFrame(paired).to_csv(out / "paired.csv", index=False)
 table.to_csv(out / "posterior.csv", index=False)
 maps = pd.DataFrame(maps)
 maps.to_csv(out / "grid.csv", index=False)

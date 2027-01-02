@@ -126,4 +126,5 @@ if __name__ == "__main__":
         n=max(128, min(512, raw)),
     )
     print(res)
+    (P / "results").mkdir(exist_ok=True)
     (P / "results/pilot.json").write_text(json.dumps(res, indent=2))

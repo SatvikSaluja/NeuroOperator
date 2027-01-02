@@ -1,6 +1,7 @@
-"""Offline A10 training fixture on synthetic HH only. See DEMO.md."""
+"""Offline A10 training fixture on synthetic HH only. See README.md."""
 
-from pathlib import Path
+from settings import RESULTS, BUILD
+from posterior import calculate, experiment, save, valid
 import json
 import numpy as np
 import torch as t
@@ -24,13 +25,13 @@ def data(seed, count, start):
         yield (*map(t.from_numpy, engineering(x)), t.tensor(y, dtype=t.float32), hidden)
 
 
-def fit():
+def fit(name):
     batches = []
     for x, b, s, y, h in data(731141, 32, 731150):
         j = rng.choice(np.flatnonzero(h), 256, replace=False)
         batches.append([v[j] for v in (x, b, s, y)])
     x, b, s, y = [t.cat(v) for v in zip(*batches)]
-    net = Net("A10", 73)
+    net = Net(name, 73)
     opt = t.optim.AdamW(net.parameters(), lr=0.003)
     scheduler = t.optim.lr_scheduler.CosineAnnealingLR(opt, 300, eta_min=0.00015)
     for _ in range(300):
@@ -66,30 +67,38 @@ def evaluate(model):
     return {k: float(np.nanmean([row[k] for row in values])) for k in values[0]}
 
 
-model = fit()
+model = fit("A10")
 result = evaluate(model)
-from settings import RESULTS
 
 reference = RESULTS / "demo.json"
-if reference.exists():
+if not reference.exists():
+    raise FileNotFoundError(reference)
+else:
     saved = json.loads(reference.read_text())
     assert saved.keys() == result.keys()
     for key, v in saved.items():
         np.testing.assert_allclose(result[key], v, atol=1e-5, rtol=1e-5)
 print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
-from posterior import calculate, experiment, save, valid
-import os
-
 bank = experiment()
 ids = np.arange(8)
-# Two copies of the fixture exercise the two model input slots.
-logp = calculate(ids, [[model], [model]], bank)
-assert np.allclose(logp[:, :, 1], logp[:, :, 2])
-batch = Path(os.environ["OUT"]) / "test.npz"
+# A separate point network uses the same labeled training traces and optimizer budget.
+point = fit("point")
+logp = calculate(ids, [[model], [point]], bank)
+if np.allclose(logp[:, :, 1], logp[:, :, 2]):
+    raise ValueError("Network predictions unexpectedly identical")
+with t.no_grad():
+    assert Net("spectral", 73)(t.zeros(129, 73)).shape == (129, 2)
+batch = BUILD / "test.npz"
 save(batch, ids, "fixture", logp)
 assert not valid(batch, ids, "different configuration")
 assert not valid(batch, ids[::-1], "fixture")
+try:
+    save(batch, ids, "fixture", logp[:, :, :, :-1])
+except ValueError:
+    assert valid(batch, ids, "fixture")
+else:
+    raise AssertionError("Malformed likelihood replaced a valid file")
 batch.write_bytes(b"incomplete")
 assert not valid(batch, ids, "fixture")
-print("Posterior normalization and cache checks passed")
+print("Two distinct models, spectral forward pass and cache checks passed")

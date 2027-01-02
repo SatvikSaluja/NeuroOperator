@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import platform
 import tempfile
+import zipfile
 
 import numpy as np
 import scipy
@@ -29,10 +30,15 @@ GAINS = np.array([(x, y) for y in LEVELS for x in LEVELS])
 DRIVES = [7, 11, 15]
 
 
-def experiment():
+def draws():
     rng = np.random.default_rng(9104703)
     labels = rng.integers(49, size=10000)
     drive = rng.integers(3, size=10000)
+    return labels, drive
+
+
+def experiment():
+    labels, drive = draws()
     params = np.vstack([np.c_[GAINS, np.full(49, a)] for a in DRIVES])
     return labels, drive, hh.simulate(params).reshape(3, 49, -1)
 
@@ -120,19 +126,21 @@ def valid(path, ids, key):
                 and np.isfinite(p).all()
                 and np.allclose(logsumexp(p, axis=-1), 0, atol=1e-7)
             )
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile, TypeError):
         return False
 
 
 def save(path, ids, key, logp):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        np.savez_compressed(tmp, logp=logp, profile=ids, identity=key)
-    os.replace(tmp.name, path)
-    path.with_suffix(".sha256").write_text(
-        hashlib.sha256(path.read_bytes()).hexdigest()
-    )
-    if not valid(path, ids, key):
-        raise ValueError(f"Invalid batch {path}")
+    # Validate the staged pair first so a bad computation cannot replace a good batch.
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        staged = Path(folder) / path.name
+        np.savez_compressed(staged, logp=logp, profile=ids, identity=key)
+        digest = staged.with_suffix(".sha256")
+        digest.write_text(hashlib.sha256(staged.read_bytes()).hexdigest())
+        if not valid(staged, ids, key):
+            raise ValueError(f"Invalid batch {path}")
+        os.replace(staged, path)
+        os.replace(digest, path.with_suffix(".sha256"))
 
 
 def run(weights, output):

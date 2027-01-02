@@ -10,6 +10,19 @@ def block(a, b, c):
     return nn.Sequential(nn.Linear(a, b), nn.SiLU(), nn.Linear(b, c))
 
 
+class Fourier(nn.Module):
+    def __init__(self, w=16):
+        super().__init__()
+        self.weight = nn.Parameter(t.randn(w, w, 16, dtype=t.cfloat) / w**0.5)
+        self.local = nn.Linear(w, w)
+
+    def forward(self, x):
+        z = t.fft.rfft(x, dim=1)
+        u = t.zeros_like(z)
+        u[:, :16] = t.einsum("bki,iok->bko", z[:, :16], self.weight)
+        return F.gelu(self.local(x) + t.fft.irfft(u, n=x.size(1), dim=1))
+
+
 class Net(nn.Module):
     def __init__(self, name, D):
         super().__init__()
@@ -20,8 +33,6 @@ class Net(nn.Module):
         if name == "A11":
             self.branches = nn.ModuleList([block(9, 16, 8) for _ in range(2)])
         if name == "spectral":
-            from net import Fourier
-
             self.spec = nn.Sequential(
                 nn.Linear(D, 16), Fourier(), Fourier(), block(16, 32, 2)
             )

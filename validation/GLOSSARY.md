@@ -9,3 +9,6 @@
 * **P99** is the 99th percentile. Worst 1% is the mean of the largest ceiling(n/100) errors. A percentile locates the cutoff while the tail mean measures severity.
 * **Calibration** compares assigned probabilities with empirical frequencies under repeated trials. Agreement in aggregate can hide poor performance in individual groups.
 * **Paired comparison** evaluates both methods on the same unit. Family intervals account for the specified group of comparisons. **Noninferiority** checks whether the upper bound on extra loss stays below an agreed margin.
+* **Paired interval** resamples whole simulated cases while keeping the methods together. A positive A10 minus sparse MAE difference favors sparse inference. A negative coverage difference means fewer sets contained the truth.
+* **Wilson interval** bounds uncertainty in an observed success fraction even when a small group has no recorded failures. These cell-specific 95% intervals have no simultaneous grid-wide guarantee.
+* **Practical margin** is a minimum improvement required for adoption, in addition to the statistical interval criterion. A method can pass one condition and fail the other.

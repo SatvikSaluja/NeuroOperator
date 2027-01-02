@@ -12,3 +12,5 @@ Each line identifies a claim a reviewer can try to refute. The independent revie
 | Joint grid constraints, application with unresolved priority | Nested raw grids and valid common targets. [Convex projection](https://web.stanford.edu/~boyd/cvxbook/) | Project compatible expectations under stated loss and weighting. Aggregate improvement can coexist with larger error at a single resolution. Test simultaneous sign probabilities separately in task 5. |
 
 [Theorem audit](https://satviksaluja.github.io/NeuroOperator/guide.html#ch9) · [Independent assignments](review/QUESTIONS.md)
+
+[Executable finite checks](review/checks.py) cover all five topics in the blind assignment with exhaustive unconstrained sign paths through nine ticks and selected exact examples. The unrestricted count range has a short derivation in the [review record](review/README.md). Extensions with coupled constraints, general envelope proofs and originality still need independent review.
