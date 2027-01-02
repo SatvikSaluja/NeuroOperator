@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What can a reconstructed neuron tell us? · NeuroOperator</title><link rel="stylesheet" href="style.css"></head><body><header><nav><strong>∿ NeuroOperator</strong><a href="index.html">Overview</a><a href="guide.html">Research guide</a><a href="cortical.html">Cortical benchmark</a></nav></header><div class="hero"><div><small>Satvik Saluja · Computational neuroscience</small><h1>What can a reconstructed neuron tell us?</h1><p>NeuroOperator studies how sparse electrical recordings shape what we can recover about spikes, ion channels and the uncertainty of a biological estimate.</p><a class="button" href="guide.html">Explore the research guide →</a></div></div><main class="overview"><h2>Three experimental findings</h2><div class="cards"><article><b>+92.5%</b><h3>Parameter error</h3><p>At 3 mV noise, treating reconstructed voltages as independent evidence nearly doubled mean absolute gain error in a controlled Hodgkin–Huxley experiment.</p></article><article><b>54.3%</b><h3>Crossings missed</h3><p>Reducing historical layer 5 aspiny recordings to 2 kHz hid over half of the reference zero crossings in both development and shifted cohorts.</p></article><article><b>8,326 / 10,000</b><h3>Point-network wins</h3><p>A point MLP gave a better probabilistic reconstruction score than the proposed directional operator on most synthetic Hodgkin–Huxley profiles.</p></article></div>
-<aside aria-label="Page contents"><a href="#question">Question</a> · <a href="#design">Study design</a> · <a href="#inference">Inference</a> · <a href="#biology">Recordings</a> · <a href="#reconstruction">Reconstruction</a> · <a href="#fitting">Fitting</a> · <a href="#limits">Failures</a> · <a href="#audit">Validation</a></aside><h2 id="question">Which measurements carry information about a
+<aside aria-label="Page contents"><a href="#question">Question</a> · <a href="#design">Study design</a> · <a href="#inference">Inference</a> · <a href="#diagnostics">Error distribution</a> · <a href="#biology">Recordings</a> · <a href="#reconstruction">Reconstruction</a> · <a href="#fitting">Fitting</a> · <a href="#limits">Failures</a> · <a href="#audit">Validation</a></aside><h2 id="question">Which measurements carry information about a
 neuron?</h2>
 <p>An electrode records membrane voltage while a scientist injects
 current. The scientific target might be the time of a spike, the number
@@ -121,6 +121,13 @@ Z) = p(θ | X)</strong> for a fixed trained model. The experiment
 quantifies the cost of violating this dependence assumption under a
 specified simulator and likelihood. <a href="guide.html#ch8">Read the
 posterior audit</a>.</p>
+<h2 id="diagnostics">Which trials account for the extra error?</h2>
+<p>In the same 10,000 simulated trials at 3 mV, both A10 and the sparse analysis had zero median error to five decimals. A10 increased the per-trial gain error by more than 0.05 in 240 cases and reduced it by that much in 14. The largest errors pull up the mean.</p>
+<table><thead><tr><th>Likelihood input</th><th>Mean estimator MAE</th><th>Median estimator MAE</th><th>99th percentile error of mean</th><th>Coverage fraction</th></tr></thead><tbody><tr><th>dense</th><td>0.00000</td><td>0.00001</td><td>0.00000</td><td>1.00000</td></tr><tr><th>A10</th><td>0.00570</td><td>0.00569</td><td>0.12492</td><td>0.91780</td></tr><tr><th>point</th><td>0.00639</td><td>0.00640</td><td>0.12500</td><td>0.91160</td></tr><tr><th>pchip</th><td>0.00769</td><td>0.00768</td><td>0.12500</td><td>0.89180</td></tr><tr><th>sparse</th><td>0.00296</td><td>0.00238</td><td>0.04960</td><td>0.99350</td></tr><tr><th>tempered</th><td>0.00607</td><td>0.00569</td><td>0.10000</td><td>0.95470</td></tr><tr><th>overweighted</th><td>0.00240</td><td>0.00238</td><td>0.05000</td><td>0.96000</td></tr></tbody></table>
+<p>The median estimator takes the middle of each gain’s posterior distribution. The 99th percentile describes how large the errors get across trials. Dense uses genuinely acquired synthetic readings. PCHIP interpolates with piecewise cubics. Tempered reduces the weight of the A10 likelihood. Overweighted increases the weight of only the measured samples.</p>
+<p>Giving sparse measurements extra weight lowered mean-estimator MAE but raised squared error and reduced coverage. The choice of loss changes the ranking. These retrospective controls reuse the same cases and do not isolate every cause of the plug-in error.</p>
+<figure><img loading="lazy" src="assets/grid.png" alt="Six heatmaps showing missed gain pairs by current, sodium and potassium gains"><figcaption>Each cell gives the percentage of trials in which a set excluded the true pair. At drive 7 A10 coverage fell to 86.01%. Small groups can fluctuate. <a href="assets/grid.png">Enlarge</a> · <a href="assets/grid.csv">Group sizes and standard errors</a> · <a href="assets/posterior.csv">All metrics</a></figcaption></figure>
+<p><a href="https://github.com/SatvikSaluja/NeuroOperator/tree/main/validation">Run the synthetic example, inspect costs and read the glossary</a></p>
 <h2 id="biology">What the biological recordings revealed</h2>
 <p>At 2 kHz an electrode trace retains one value every 0.5 ms. The time
 a narrow peak spends above zero can be shorter than that interval.
@@ -134,8 +141,7 @@ specified threshold, sampling procedure and populations.</p>
 sweep helps predict a subsequent one. The historical collection
 contained 267 donor identifiers, 4,560 recordings and 3,759 forecasting
 queries. The shifted L5 comparison contained 19 donor identifiers and
-291 queries. Acquisition indices supplied sweep order because tied
-timestamps limited independent confirmation of chronology.</p>
+291 queries. <strong>Zero of these 291 queries passed the strict timestamp-order check.</strong> The comparison assumes acquisition-index order where timestamps tie. Count replacement changed the features during both training and evaluation.</p>
 <table>
 <colgroup>
 <col style="width: 42%" />
@@ -182,14 +188,8 @@ simple peak detection was inconclusive after adjustment for multiple
 comparisons. These results identify the historical count as a useful
 summary in this cohort. Independent external biological validation
 remains open.</p>
-<figure>
-<img loading="lazy" src="assets/rates.png" alt="Project figure comparing historical sampling rates in the biological forecasting experiment">
-<figcaption>
-Sampling-rate comparison from the historical forecasting study.
-<a href="guide.html#ch3">Read the acquisition and evaluation
-protocol</a>.
-</figcaption>
-</figure>
+<figure><img src="assets/biology.png" alt="L5 crossing retention, peak recall and forecast error by sampling rate"><figcaption>Historical L5 aspiny cohort, common 63 ms window. At 5 kHz all 547 reference peaks matched, yet the upper bound on extra forecast error was 0.105, above the 0.05 margin. The forecast panel shows family-adjusted intervals. <a href="assets/biology.png">Full figure</a></figcaption></figure>
+<p>On the archived 2 kHz grid, 251 of 549 zero crossings survived. Filtering before subsampling left 106. Within the common window the waveform detector matched 375 of 547 consensus peaks. The detector uses shape information that can survive the loss of a threshold crossing.</p>
 <h2 id="reconstruction">How the neural reconstruction was tested</h2>
 <p>For each missing time point, the directional operator A10 starts with
 a straight line between the observed endpoints. It uses the surrounding
