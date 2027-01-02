@@ -54,3 +54,24 @@ One-thread inference includes features, five networks and marginal calibration. 
 ## Full local workflow
 
 With authorized original weights run `bash validation/full.sh WEIGHTS_DIRECTORY CACHE_DIRECTORY` from the root. To reduce existing verified batches supply only CACHE_DIRECTORY. Set PYTHON to an absolute interpreter path if needed. [Settings](settings.py) centralizes paths. The full run stores normalized log probabilities for every draw, noise, method and candidate. Each 32-profile batch validates its IDs, dimensions, finite values, normalization, checksum and configuration fingerprint before reuse. A change in source, model, environment fingerprint or protocol triggers regeneration. Reduction checks the original six methods at both noise levels against the archived aggregates. The two likelihood controls multiply the sparse log likelihood by 3176/m or the filled A10 log likelihood by m/3176, where m counts true measurements. Neither scalar operation models full covariance.
+
+## Does the loss function change the answer?
+
+The follow-up replay regenerated 313 batches and checked all 120,000 original method × trial × noise rows for gain MAE, posterior mass, inclusion and negative log probability of truth. The overweighted sparse control adds another 20,000 evaluations. The archived checkpoints supplied both five-member networks. The portable inference implementation matched the first full 32-profile batch across all seven methods and both noise levels.
+
+| 3 mV condition | Mean estimator MAE | Median estimator MAE | Mean estimator MSE | Coverage | Assigned mass |
+|---|---:|---:|---:|---:|---:|
+| Sparse | 0.002962 | 0.002385 | 0.00011136 | 99.35% | 99.43% |
+| Overweighted sparse | 0.002404 | 0.002382 | 0.00014292 | 96.00% | 99.94% |
+| A10 filled | 0.005701 | 0.005692 | 0.00052766 | 91.78% | 99.95% |
+| Tempered A10 | 0.006069 | 0.005692 | 0.00046581 | 95.47% | 99.42% |
+
+The original 92.5% relative increase concerns MAE of the posterior mean. For absolute error the coordinatewise posterior median is the Bayes action. Under that comparison A10 error was about 139% higher than sparse in this same sample. Overweighting genuine measurements preserved likelihood ranking but worsened squared error and coverage. This control isolates the effect of concentration on sparse inference. The A10 comparison also changes the estimated waveform and error dependence.
+
+Median per-trial error was zero at reported precision in both main arms. The 99th percentile was 0.12492 for A10 and 0.04960 for sparse. At drive 7, A10 covered 86.01% of true pairs and assigned 99.90% mean posterior mass. At 11 and 15 coverage reached 93.72% and 95.61%. The plots show percentages rounded to whole numbers. Group uncertainty is descriptive and estimates can be unstable near the boundaries.
+
+![Coverage failures by gain and drive](results/grid.png)
+
+[Group sizes and standard errors](results/grid.csv) · [Both noise levels, both estimators, tail risks and all seven controls](results/posterior.csv)
+
+Each row in the full table averages over profiles, with a separate all-drives row. The columns mae and mse use the posterior mean. The median-prefixed columns use coordinatewise posterior medians. Tail summaries use per-trial mean absolute gain error from the posterior mean. Columns above_025 and above_050 report exceedance fractions with an added 1e-8 numerical tolerance. These exploratory comparisons leave the original preregistered decisions intact.
