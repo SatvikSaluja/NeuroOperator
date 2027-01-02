@@ -1,0 +1,14 @@
+# Mathematical scope and prior work
+
+Each line identifies a claim a reviewer can try to refute. The independent review is pending. No priority is asserted for the candidate extensions.
+
+| Claim and status | Conditions and closest precedent | Project contribution and boundary test |
+|---|---|---|
+| Conditional invariance, established | Fixed training information and drive. Reconstruction Z uses all acquired data X plus independent randomness. [Bayesian inverse problems](https://doi.org/10.1017/S0962492910000061) | The joint law factors into prior × observation law × K(Z given X). The last factor cancels on conditioning. Extra independent measurements invalidate this factorization. The [posterior experiment](posterior.py) quantifies one deliberately misspecified alternative. |
+| Accuracy of derivatives, established counterexample | Differentiable scalar surrogates. [Operator learning](https://www.jmlr.org/papers/v24/21-1524.html) | Adding sin(kx)/k makes value error vanish while derivative error at zero stays one. The project tests derivative fidelity and the resulting experimental decisions. |
+| Local reconstruction, empirical adaptation | Time-weighted local aggregation over irregular samples. [Localized operators](https://arxiv.org/abs/2402.16845) | Separate left and right summaries plus a residual bridge. At fixed fractional midpoint a constant residual survives any mesh refinement. Endpoint agreement alone cannot prove uniform convergence. [Model](directional.py) |
+| Minimax midpoint, adapted | Feasible absolutely continuous paths, directed integrable slope bounds and closed interval observations. [Lipschitz uncertainty](https://arxiv.org/abs/1202.1928) | Intersect propagated lower and upper envelopes. When both extremes are attainable, convexity gives a feasible midpoint and the triangle inequality gives the half-distance lower bound. Reject conflicting repeated observations. Review asymmetric and flat cases in task 1. |
+| Separated crossings, candidate extension | Ordered integer ticks, observed endpoints, minimum spacing between every pair of consecutive flips. [Counting derivations](https://satviksaluja.github.io/NeuroOperator/guide.html#ch2) | Each gap needs endpoint parity plus an even number of additional flips. Earliest and latest schedules bound room for an extra pair. Upward-only spacing misses short 010 runs. Quantization must preserve signs. Task 2 asks for independent witnesses. |
+| Joint grid constraints, application with unresolved priority | Nested raw grids and valid common targets. [Convex projection](https://web.stanford.edu/~boyd/cvxbook/) | Project compatible expectations under stated loss and weighting. Aggregate improvement can coexist with larger error at a single resolution. Test simultaneous sign probabilities separately in task 5. |
+
+[Theorem audit](https://satviksaluja.github.io/NeuroOperator/guide.html#ch9) · [Independent assignments](review/QUESTIONS.md)

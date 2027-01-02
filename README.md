@@ -1,4 +1,11 @@
-# NeuroOperator · Neural surrogates for biophysical neurons
+# NeuroOperator · Neuronal reconstruction and scientific inference
+
+At 3 mV noise, the sparse analysis covered the true gain pair in 99.35% of 10,000 simulated trials. Treating A10 reconstructions as independent readings reduced coverage to 91.78% despite 99.95% assigned probability. On the separate voltage reconstruction benchmark the point MLP beat A10 on 8,326 of 10,000 profiles.
+
+**[Run the CPU demo and inspect the evidence](validation/README.md)** · [Website](https://satviksaluja.github.io/NeuroOperator/) · [Theorem scope](validation/NOVELTY.md) · [Blind review](validation/review/README.md)
+
+## Earlier simulation and fitting studies
+
 
 A GRU [accelerated short synthetic traces](phase13/breakeven.csv) in a [CPU benchmark](phase13/speed.py), but [NEURON refinement](phase13/inverse.py) was crucial for [accurate parameter fitting](phase13/inference.csv).
 

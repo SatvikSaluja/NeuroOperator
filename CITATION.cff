@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the exact revision used in your analysis."
+title: "NeuroOperator — neuronal simulation, reconstruction and inference"
+authors:
+  - family-names: Saluja
+    given-names: Satvik
+repository-code: "https://github.com/SatvikSaluja/NeuroOperator"
+type: software

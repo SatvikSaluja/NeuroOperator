@@ -1,0 +1,21 @@
+name: Synthetic validation
+on:
+  push:
+    paths: ['validation/**', '.github/workflows/validation.yml']
+  pull_request:
+    paths: ['validation/**', '.github/workflows/validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r validation/requirements.txt
+      - run: bash validation/run.sh
